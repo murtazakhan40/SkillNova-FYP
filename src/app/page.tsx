@@ -87,7 +87,9 @@ export default async function HomePage() {
     <div suppressHydrationWarning className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <Navbar />
 
