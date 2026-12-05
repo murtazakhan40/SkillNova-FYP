@@ -11,7 +11,11 @@ import {
   Sparkles,
   BookOpen,
   HelpCircle,
-  History
+  History,
+  Flag,
+  AlertCircle,
+  LayoutList,
+  Layers
 } from "lucide-react";
 import { submitQuizAttempt } from "@/app/actions/learning";
 import { formatDate } from "@/lib/utils";
@@ -62,6 +66,10 @@ export function QuizClient({
   previousAttempts = [],
 }: QuizClientProps) {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
+  const [flaggedIds, setFlaggedIds] = useState<Record<string, boolean>>({});
+  const [viewMode, setViewMode] = useState<"ALL" | "FOCUS">("ALL");
+  const [focusedIndex, setFocusedIndex] = useState(0);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
     score: number;
@@ -73,19 +81,48 @@ export function QuizClient({
   } | null>(null);
 
   const answeredCount = Object.keys(selectedAnswers).length;
-  const progressPercent = Math.round((answeredCount / questions.length) * 100);
+  const progressPercent = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
 
   const handleSelect = (questionId: string, optionIndex: number) => {
     if (result) return; // Locked once evaluated
+    setErrorBanner(null);
     setSelectedAnswers((prev) => ({
       ...prev,
       [questionId]: optionIndex,
     }));
   };
 
+  const toggleFlag = (questionId: string) => {
+    setFlaggedIds((prev) => ({
+      ...prev,
+      [questionId]: !prev[questionId],
+    }));
+  };
+
+  const jumpToQuestion = (index: number) => {
+    if (viewMode === "FOCUS") {
+      setFocusedIndex(index);
+    } else {
+      const targetId = questions[index]?.id;
+      if (targetId) {
+        document.getElementById(`quiz-q-${targetId}`)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    }
+  };
+
   const handleSubmit = async () => {
+    setErrorBanner(null);
     if (answeredCount < questions.length) {
-      alert(`Please answer all ${questions.length} questions before submitting (currently answered ${answeredCount}/${questions.length}).`);
+      const firstMissingIndex = questions.findIndex((q) => selectedAnswers[q.id] === undefined);
+      setErrorBanner(
+        `Please answer all ${questions.length} questions before submitting (${answeredCount}/${questions.length} answered). Jumping to Question ${firstMissingIndex + 1}.`
+      );
+      if (firstMissingIndex >= 0) {
+        jumpToQuestion(firstMissingIndex);
+      }
       return;
     }
 
@@ -93,10 +130,11 @@ export function QuizClient({
     try {
       const res = await submitQuizAttempt(quiz.id, selectedAnswers);
       setResult(res);
+      setViewMode("ALL");
       // Smoothly scroll to the top of the evaluation banner
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      alert("Failed to submit assignment assessment. Please check your connection and try again.");
+      setErrorBanner("Failed to submit assessment. Please check your connection and try again.");
     } finally {
       setSubmitting(false);
     }
@@ -104,6 +142,9 @@ export function QuizClient({
 
   const handleRetake = () => {
     setSelectedAnswers({});
+    setFlaggedIds({});
+    setFocusedIndex(0);
+    setErrorBanner(null);
     setResult(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -193,22 +234,95 @@ export function QuizClient({
           </div>
         </div>
 
-        {/* Progress Bar before submission */}
+        {/* Progress Bar & Question Navigator before submission */}
         {!result && (
-          <div className="mt-6 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-              <span>Completion Progress</span>
-              <span>{progressPercent}% Complete</span>
+          <div className="mt-6 space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                <span>Completion Progress</span>
+                <span>{progressPercent}% Complete</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-[#FF6B00] to-amber-400 transition-all duration-300 rounded-full"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#FF6B00] to-amber-400 transition-all duration-300 rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
+
+            {/* Interactive Question Navigator + View Mode Switcher */}
+            <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-bold text-slate-400 mr-1">Jump to:</span>
+                {questions.map((q, idx) => {
+                  const isAnswered = selectedAnswers[q.id] !== undefined;
+                  const isFlagged = Boolean(flaggedIds[q.id]);
+                  const isFocused = viewMode === "FOCUS" && focusedIndex === idx;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => jumpToQuestion(idx)}
+                      title={
+                        isFlagged
+                          ? `Question ${idx + 1} (Flagged for review)`
+                          : isAnswered
+                          ? `Question ${idx + 1} (Answered)`
+                          : `Question ${idx + 1} (Unanswered)`
+                      }
+                      className={`relative w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                        isFocused
+                          ? "ring-2 ring-[#FF6B00] ring-offset-1 bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          : isFlagged
+                          ? "bg-amber-100 text-amber-900 border-amber-400"
+                          : isAnswered
+                          ? "bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-fit shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("ALL")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                    viewMode === "ALL" ? "bg-white text-[#0B1B3D] shadow-2xs" : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  <LayoutList className="w-3.5 h-3.5" />
+                  <span>All Questions</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("FOCUS")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                    viewMode === "FOCUS" ? "bg-white text-[#0B1B3D] shadow-2xs" : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Focus Mode</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
       </div>
+
+      {/* Inline Validation Alert Banner */}
+      {errorBanner && (
+        <div
+          role="alert"
+          className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2.5 shadow-xs animate-in fade-in"
+        >
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <span>{errorBanner}</span>
+        </div>
+      )}
 
       {/* =========================================================================
           3. RESULT BANNER: PROMINENT PASS / FAIL EVALUATION CARD
@@ -295,21 +409,28 @@ export function QuizClient({
           ========================================================================= */}
       <div className="space-y-6">
         {questions.map((q, qIndex) => {
+          if (!result && viewMode === "FOCUS" && qIndex !== focusedIndex) {
+            return null;
+          }
           const qResult = resultMap.get(q.id);
           const studentPicked = selectedAnswers[q.id];
+          const isFlagged = Boolean(flaggedIds[q.id]);
 
           return (
             <div
               key={q.id}
+              id={`quiz-q-${q.id}`}
               className={`bg-white p-6 sm:p-7 rounded-3xl border-2 transition-all shadow-xs ${
                 result
                   ? qResult?.isCorrect
                     ? "border-emerald-300 bg-emerald-50/10"
                     : "border-red-300 bg-red-50/10"
+                  : isFlagged
+                  ? "border-amber-300 bg-amber-50/10"
                   : "border-slate-200/90"
               }`}
             >
-              {/* Question Header & Pass/Fail Badge */}
+              {/* Question Header & Pass/Fail / Flag Badge */}
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-start gap-3">
                   <span
@@ -327,6 +448,21 @@ export function QuizClient({
                     {q.text}
                   </h3>
                 </div>
+
+                {!result && (
+                  <button
+                    type="button"
+                    onClick={() => toggleFlag(q.id)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors shrink-0 cursor-pointer ${
+                      isFlagged
+                        ? "bg-amber-100 text-amber-900 border-amber-300"
+                        : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    <Flag className={`w-3 h-3 ${isFlagged ? "fill-amber-600 text-amber-600" : ""}`} />
+                    <span>{isFlagged ? "Flagged" : "Flag"}</span>
+                  </button>
+                )}
 
                 {/* Per-Question Pass/Fail Badge if evaluated */}
                 {result && qResult && (
@@ -431,6 +567,33 @@ export function QuizClient({
             </div>
           );
         })}
+
+        {/* Focus Mode Prev/Next Controls */}
+        {!result && viewMode === "FOCUS" && questions.length > 1 && (
+          <div className="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-xs">
+            <button
+              type="button"
+              disabled={focusedIndex === 0}
+              onClick={() => setFocusedIndex((i) => Math.max(0, i - 1))}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Previous Question</span>
+            </button>
+            <span className="text-xs font-bold text-slate-500">
+              Question {focusedIndex + 1} of {questions.length}
+            </span>
+            <button
+              type="button"
+              disabled={focusedIndex >= questions.length - 1}
+              onClick={() => setFocusedIndex((i) => Math.min(questions.length - 1, i + 1))}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            >
+              <span>Next Question</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00]" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* =========================================================================

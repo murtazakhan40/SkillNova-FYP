@@ -76,7 +76,7 @@ export default async function TrainerProfilePage() {
         </div>
 
         {/* Academic Portfolio Summary */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div id="account-settings" className="grid grid-cols-1 sm:grid-cols-2 gap-4 scroll-mt-6">
           <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between">
             <div className="space-y-1">
               <span className="text-[10px] uppercase font-bold text-slate-400">

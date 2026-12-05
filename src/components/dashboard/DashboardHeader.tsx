@@ -30,6 +30,8 @@ interface DashboardHeaderProps {
   notifications?: DashboardNotification[];
   onToggleMobileSidebar: () => void;
   isMobileSidebarOpen: boolean;
+  isNotifOpenExternal?: boolean;
+  onNotifOpenChange?: (open: boolean) => void;
 }
 
 export function DashboardHeader({
@@ -37,23 +39,37 @@ export function DashboardHeader({
   notifications = [],
   onToggleMobileSidebar,
   isMobileSidebarOpen,
+  isNotifOpenExternal,
+  onNotifOpenChange,
 }: DashboardHeaderProps) {
-  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [internalNotifOpen, setInternalNotifOpen] = useState(false);
+  const isNotifOpen = isNotifOpenExternal !== undefined ? isNotifOpenExternal : internalNotifOpen;
+  const setIsNotifOpen = (next: boolean) => {
+    setInternalNotifOpen(next);
+    if (onNotifOpenChange) {
+      onNotifOpenChange(next);
+    }
+  };
   const [unreadList, setUnreadList] = useState<DashboardNotification[]>(notifications);
   const notifRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setUnreadList(notifications);
+  }, [notifications]);
 
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
-        setIsNotifOpen(false);
+        setInternalNotifOpen(false);
+        if (onNotifOpenChange) onNotifOpenChange(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [onNotifOpenChange]);
 
-  // Hydrate persistent read state from localStorage
+  // Hydrate persistent read state from localStorage for derived alerts
   useEffect(() => {
     try {
       const raw = localStorage.getItem(`sn_read_notifs_${user.id}`);
@@ -76,6 +92,11 @@ export function DashboardHeader({
       } catch {}
       return prev.map((n) => ({ ...n, unread: false }));
     });
+    fetch("/api/notifications", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ markAll: true }),
+    }).catch(() => {});
   };
 
   const markItemRead = (id: string) => {
@@ -90,6 +111,11 @@ export function DashboardHeader({
       } catch {}
       return prev.map((n) => (n.id === id ? { ...n, unread: false } : n));
     });
+    fetch("/api/notifications", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ notificationId: id }),
+    }).catch(() => {});
   };
 
   // Header Subtitle tag (matching "ADMISSIONS" in screenshot)

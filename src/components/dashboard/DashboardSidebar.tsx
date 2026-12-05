@@ -28,10 +28,17 @@ interface DashboardSidebarProps {
     role: "STUDENT" | "TRAINER" | "ADMIN" | string;
     avatar?: string | null;
   };
+  unreadNotifications?: number;
+  onOpenNotifications?: () => void;
   onCloseMobile?: () => void;
 }
 
-export function DashboardSidebar({ user, onCloseMobile }: DashboardSidebarProps) {
+export function DashboardSidebar({
+  user,
+  unreadNotifications = 0,
+  onOpenNotifications,
+  onCloseMobile,
+}: DashboardSidebarProps) {
   const pathname = usePathname();
 
   // 2-Letter Initials for yellow circle
@@ -46,8 +53,8 @@ export function DashboardSidebar({ user, onCloseMobile }: DashboardSidebarProps)
   // Role-specific Navigation Groups
   const studentLinks = [
     { label: "Dashboard", href: "/dashboard/student", icon: LayoutDashboard },
-    { label: "Programs", href: "/dashboard/student/courses", icon: BookOpen },
-    { label: "My applications", href: "/dashboard/student/quizzes", icon: HelpCircle },
+    { label: "My Courses", href: "/dashboard/student/courses", icon: BookOpen },
+    { label: "Quizzes & Assessments", href: "/dashboard/student/quizzes", icon: HelpCircle },
     { label: "Certificates", href: "/dashboard/student/certificates", icon: Award },
   ];
 
@@ -174,17 +181,35 @@ export function DashboardSidebar({ user, onCloseMobile }: DashboardSidebarProps)
           <span>My profile</span>
         </Link>
 
-        <Link
-          href={accountHref}
-          onClick={handleLinkClick}
-          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#132752]/60 hover:text-white transition-all duration-150"
-        >
-          <Bell className="w-4 h-4 text-slate-400" />
-          <span>Notifications</span>
-        </Link>
+        {onOpenNotifications ? (
+          <button
+            type="button"
+            onClick={onOpenNotifications}
+            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#132752]/60 hover:text-white transition-all duration-150 cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <Bell className="w-4 h-4 text-slate-400" />
+              <span>Notifications</span>
+            </div>
+            {unreadNotifications > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF6B00] text-white">
+                {unreadNotifications}
+              </span>
+            )}
+          </button>
+        ) : (
+          <Link
+            href={accountHref}
+            onClick={handleLinkClick}
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#132752]/60 hover:text-white transition-all duration-150"
+          >
+            <Bell className="w-4 h-4 text-slate-400" />
+            <span>Notifications</span>
+          </Link>
+        )}
 
         <Link
-          href={accountHref}
+          href={user.role === "ADMIN" ? "/dashboard/admin/settings" : `${accountHref}#account-settings`}
           onClick={handleLinkClick}
           className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#132752]/60 hover:text-white transition-all duration-150"
         >

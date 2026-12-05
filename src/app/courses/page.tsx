@@ -6,8 +6,9 @@ import { Prisma } from "@prisma/client";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CourseCard } from "@/components/course/CourseCard";
+import { CourseCatalogFilters } from "@/components/course/CourseCatalogFilters";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { Search, Filter, BookOpen, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookOpen, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Academic Course Catalog | SkillNova Academy",
@@ -24,6 +25,8 @@ interface CoursesPageProps {
     level?: string;
     q?: string;
     page?: string;
+    sort?: string;
+    pricing?: string;
   }>;
 }
 
@@ -34,6 +37,8 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   const categorySlug = params.category;
   const levelParam = params.level;
   const searchQuery = params.q;
+  const sortParam = params.sort || "newest";
+  const pricingParam = params.pricing;
   const currentPage = Math.max(1, parseInt(params.page || "1", 10) || 1);
 
   // Build where conditions
@@ -47,13 +52,27 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
     where.level = levelParam.toUpperCase();
   }
 
+  if (pricingParam === "free") {
+    where.price = 0;
+  }
+
   if (searchQuery) {
     where.OR = [
-      { title: { contains: searchQuery } },
-      { description: { contains: searchQuery } },
-      { subtitle: { contains: searchQuery } },
+      { title: { contains: searchQuery, mode: "insensitive" } },
+      { description: { contains: searchQuery, mode: "insensitive" } },
+      { subtitle: { contains: searchQuery, mode: "insensitive" } },
+      { instructor: { name: { contains: searchQuery, mode: "insensitive" } } },
     ];
   }
+
+  const orderBy: Prisma.CourseOrderByWithRelationInput =
+    sortParam === "price_asc"
+      ? { price: "asc" }
+      : sortParam === "price_desc"
+      ? { price: "desc" }
+      : sortParam === "top_rated"
+      ? { reviews: { _count: "desc" } }
+      : { createdAt: "desc" };
 
   const [totalCount, courses, categories] = await Promise.all([
     db.course.count({ where }),
@@ -76,7 +95,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
       },
       skip: (currentPage - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
-      orderBy: { createdAt: "desc" },
+      orderBy,
     }),
     db.category.findMany({
       include: {
@@ -88,6 +107,17 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   ]);
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+  const buildPageHref = (pageNum: number) => {
+    const sp = new URLSearchParams();
+    sp.set("page", String(pageNum));
+    if (categorySlug) sp.set("category", categorySlug);
+    if (levelParam) sp.set("level", levelParam);
+    if (searchQuery) sp.set("q", searchQuery);
+    if (sortParam && sortParam !== "newest") sp.set("sort", sortParam);
+    if (pricingParam) sp.set("pricing", pricingParam);
+    return `/courses?${sp.toString()}`;
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
@@ -114,82 +144,15 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
 
       {/* Main Catalog Area */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
-        {/* Filters and Search Bar */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-            <Link
-              href="/courses"
-              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                !categorySlug
-                  ? "bg-[#0B1B3D] text-white"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              All Topics
-            </Link>
-
-            {categories.map((cat) => {
-              const isActive = categorySlug === cat.slug;
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/courses?category=${cat.slug}${levelParam ? `&level=${levelParam}` : ""}`}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "bg-[#FF6B00] text-white shadow-sm"
-                      : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-                  }`}
-                >
-                  {cat.name} ({cat._count.courses})
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Search Form */}
-          <form method="GET" action="/courses" className="relative min-w-[280px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              name="q"
-              defaultValue={searchQuery || ""}
-              placeholder="Search topics or skills..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent"
-            />
-            {categorySlug && <input type="hidden" name="category" value={categorySlug} />}
-            {levelParam && <input type="hidden" name="level" value={levelParam} />}
-          </form>
-        </div>
-
-        {/* Level Filters bar */}
-        <div className="flex items-center gap-3 mb-6 text-xs text-slate-600">
-          <span className="font-semibold flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
-            Level:
-          </span>
-          {["All", "Beginner", "Intermediate", "Advanced"].map((lvl) => {
-            const isAll = lvl === "All";
-            const isMatch = isAll ? !levelParam : levelParam === lvl.toUpperCase();
-            const href = isAll
-              ? `/courses${categorySlug ? `?category=${categorySlug}` : ""}`
-              : `/courses?level=${lvl.toUpperCase()}${categorySlug ? `&category=${categorySlug}` : ""}`;
-
-            return (
-              <Link
-                key={lvl}
-                href={href}
-                className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                  isMatch
-                    ? "bg-[#0B1B3D] text-white"
-                    : "text-slate-600 hover:bg-slate-200/60"
-                }`}
-              >
-                {lvl}
-              </Link>
-            );
-          })}
-        </div>
+        {/* Interactive Filters, Live Search & Sorting */}
+        <CourseCatalogFilters
+          categories={categories}
+          activeCategory={categorySlug}
+          activeLevel={levelParam}
+          activeQuery={searchQuery || ""}
+          activeSort={sortParam}
+          activePricing={pricingParam}
+        />
 
         {/* Courses Listing */}
         {courses.length > 0 ? (
@@ -218,7 +181,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
               <div className="mt-12 flex items-center justify-center gap-2">
                 {currentPage > 1 ? (
                   <Link
-                    href={`/courses?page=${currentPage - 1}${categorySlug ? `&category=${categorySlug}` : ""}${levelParam ? `&level=${levelParam}` : ""}${searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ""}`}
+                    href={buildPageHref(currentPage - 1)}
                     className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -238,7 +201,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
                     return (
                       <Link
                         key={pageNum}
-                        href={`/courses?page=${pageNum}${categorySlug ? `&category=${categorySlug}` : ""}${levelParam ? `&level=${levelParam}` : ""}${searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ""}`}
+                        href={buildPageHref(pageNum)}
                         className={`w-9 h-9 rounded-xl text-xs font-bold flex items-center justify-center transition-colors ${
                           isCurrent
                             ? "bg-[#0B1B3D] text-white shadow-xs"
@@ -253,7 +216,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
 
                 {currentPage < totalPages ? (
                   <Link
-                    href={`/courses?page=${currentPage + 1}${categorySlug ? `&category=${categorySlug}` : ""}${levelParam ? `&level=${levelParam}` : ""}${searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : ""}`}
+                    href={buildPageHref(currentPage + 1)}
                     className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
                   >
                     <span>Next</span>

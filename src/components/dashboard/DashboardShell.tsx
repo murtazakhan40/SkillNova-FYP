@@ -23,12 +23,19 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+
+  const unreadCount = notifications.filter((n) => n.unread).length;
 
   return (
     <div className="h-screen max-h-screen flex bg-[#F8FAFC] overflow-hidden">
       {/* Desktop Persistent Sidebar */}
       <div className="hidden lg:flex lg:flex-col shrink-0 h-full overflow-hidden">
-        <DashboardSidebar user={user} />
+        <DashboardSidebar
+          user={user}
+          unreadNotifications={unreadCount}
+          onOpenNotifications={() => setIsNotifOpen(true)}
+        />
       </div>
 
       {/* Mobile Drawer Backdrop & Drawer */}
@@ -43,6 +50,11 @@ export function DashboardShell({
           >
             <DashboardSidebar
               user={user}
+              unreadNotifications={unreadCount}
+              onOpenNotifications={() => {
+                setIsMobileSidebarOpen(false);
+                setIsNotifOpen(true);
+              }}
               onCloseMobile={() => setIsMobileSidebarOpen(false)}
             />
           </div>
@@ -56,6 +68,8 @@ export function DashboardShell({
           notifications={notifications}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
           isMobileSidebarOpen={isMobileSidebarOpen}
+          isNotifOpenExternal={isNotifOpen}
+          onNotifOpenChange={setIsNotifOpen}
         />
 
         <main className="flex-1 min-h-0 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto overscroll-contain">

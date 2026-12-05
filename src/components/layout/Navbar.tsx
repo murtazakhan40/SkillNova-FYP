@@ -6,9 +6,11 @@ import {
   BookOpen, 
   Sparkles, 
   LogOut,
-  LayoutDashboard
+  LayoutDashboard,
+  ShieldCheck
 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
+import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
 
 export async function Navbar() {
   const user = await getCurrentUser();
@@ -44,6 +46,13 @@ export async function Navbar() {
             <span>Explore Courses</span>
           </Link>
           <Link
+            href="/verify"
+            className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
+          >
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <span>Verify Credential</span>
+          </Link>
+          <Link
             href="/about"
             className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
           >
@@ -52,9 +61,9 @@ export async function Navbar() {
         </nav>
 
         {/* Right CTA / User Status */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {user ? (
-            <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3">
               <Link
                 href={getDashboardLink()}
                 className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] btn-lift shadow-sm border border-slate-700/50"
@@ -94,7 +103,7 @@ export async function Navbar() {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3">
               <Link
                 href="/login"
                 className="text-sm font-bold text-slate-700 hover:text-[#0B1B3D] px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-all"
@@ -110,6 +119,12 @@ export async function Navbar() {
               </Link>
             </div>
           )}
+
+          {/* Mobile Hamburger Drawer */}
+          <MobileNavMenu
+            user={user ? { name: user.name, role: user.role } : null}
+            dashboardLink={getDashboardLink()}
+          />
         </div>
       </div>
     </header>

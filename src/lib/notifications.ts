@@ -453,3 +453,22 @@ export async function markNotificationAsRead(
     },
   });
 }
+
+/**
+ * Mark all notifications for a user as read
+ */
+export async function markAllNotificationsAsRead(
+  userId: string,
+  dbClient: PrismaClient = db as PrismaClient
+) {
+  return await dbClient.notification.updateMany({
+    where: {
+      userId,
+      isRead: false,
+    },
+    data: {
+      isRead: true,
+      readAt: new Date(),
+    },
+  });
+}

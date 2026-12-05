@@ -5,6 +5,7 @@ import {
   getTrainerNotifications,
   getAdminNotifications,
   markNotificationAsRead,
+  markAllNotificationsAsRead,
   type DashboardNotification,
 } from "@/lib/notifications";
 
@@ -62,7 +63,15 @@ export async function PATCH(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { notificationId } = body;
+    const { notificationId, markAll } = body;
+
+    if (markAll === true) {
+      await markAllNotificationsAsRead(user.id);
+      return NextResponse.json({
+        success: true,
+        message: "All notifications marked as read.",
+      });
+    }
 
     if (!notificationId) {
       return NextResponse.json(

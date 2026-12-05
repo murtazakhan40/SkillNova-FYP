@@ -39,15 +39,31 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
   const [isPending, startTransition] = useTransition();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [passwordValue, setPasswordValue] = useState("");
+  const [confirmPasswordValue, setConfirmPasswordValue] = useState("");
 
   // Student specific state
   const [studentAge, setStudentAge] = useState<string>("");
   const isMinor = Boolean(studentAge && Number(studentAge) > 0 && Number(studentAge) < 18);
 
+  // Live password strength computation
+  const passwordChecks = {
+    minLength: passwordValue.length >= 8,
+    hasUpper: /[A-Z]/.test(passwordValue),
+    hasNumberOrSymbol: /[0-9!@#$%^&*(),.?":{}|<>_\-+=]/.test(passwordValue),
+  };
+  const passwordStrengthScore =
+    (passwordChecks.minLength ? 1 : 0) +
+    (passwordChecks.hasUpper ? 1 : 0) +
+    (passwordChecks.hasNumberOrSymbol ? 1 : 0);
+  const passwordsMatch =
+    confirmPasswordValue.length === 0 || passwordValue === confirmPasswordValue;
+
   // Form IDs for accessibility
   const nameId = useId();
   const emailId = useId();
   const passwordId = useId();
+  const confirmPasswordId = useId();
   const phoneId = useId();
   const ageId = useId();
   const headlineId = useId();
@@ -59,6 +75,11 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    if (passwordValue !== confirmPasswordValue) {
+      setErrorMessage("Passwords do not match. Please re-enter your confirmation password.");
+      return;
+    }
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -209,7 +230,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
           </div>
         </div>
 
-        {/* Row: Password & Phone */}
+        {/* Row: Password & Confirm Password */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={passwordId} className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -223,6 +244,8 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 name="password"
                 required
                 minLength={8}
+                value={passwordValue}
+                onChange={(e) => setPasswordValue(e.target.value)}
                 disabled={isPending}
                 placeholder="Min 8 characters"
                 className="w-full pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
@@ -236,24 +259,105 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+
+            {/* Live Password Strength Meter */}
+            {passwordValue.length > 0 && (
+              <div className="mt-2 space-y-1">
+                <div className="grid grid-cols-3 gap-1 h-1.5">
+                  <div
+                    className={`rounded-full transition-colors ${
+                      passwordStrengthScore >= 1
+                        ? passwordStrengthScore === 1
+                          ? "bg-red-500"
+                          : passwordStrengthScore === 2
+                          ? "bg-amber-500"
+                          : "bg-emerald-500"
+                        : "bg-slate-200"
+                    }`}
+                  />
+                  <div
+                    className={`rounded-full transition-colors ${
+                      passwordStrengthScore >= 2
+                        ? passwordStrengthScore === 2
+                          ? "bg-amber-500"
+                          : "bg-emerald-500"
+                        : "bg-slate-200"
+                    }`}
+                  />
+                  <div
+                    className={`rounded-full transition-colors ${
+                      passwordStrengthScore >= 3 ? "bg-emerald-500" : "bg-slate-200"
+                    }`}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span
+                    className={`font-bold ${
+                      passwordStrengthScore <= 1
+                        ? "text-red-600"
+                        : passwordStrengthScore === 2
+                        ? "text-amber-600"
+                        : "text-emerald-600"
+                    }`}
+                  >
+                    {passwordStrengthScore <= 1
+                      ? "Weak password"
+                      : passwordStrengthScore === 2
+                      ? "Fair strength"
+                      : "Strong password"}
+                  </span>
+                  <span className="text-slate-400">8+ chars, A-Z, 0-9</span>
+                </div>
+              </div>
+            )}
           </div>
 
           <div>
-            <label htmlFor={phoneId} className="block text-xs font-bold text-slate-700 mb-1.5">
-              Contact Phone / WhatsApp {role === "TRAINER" && <span className="text-red-500">*</span>}
+            <label htmlFor={confirmPasswordId} className="block text-xs font-bold text-slate-700 mb-1.5">
+              Confirm Password <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
-                id={phoneId}
-                type="tel"
-                name="phone"
-                required={role === "TRAINER"}
+                id={confirmPasswordId}
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={8}
+                value={confirmPasswordValue}
+                onChange={(e) => setConfirmPasswordValue(e.target.value)}
                 disabled={isPending}
-                placeholder="+92 300 1234567"
-                className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                placeholder="Re-enter password"
+                className={`w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border focus:outline-none focus:ring-2 focus:border-transparent transition-all disabled:opacity-60 bg-white ${
+                  !passwordsMatch
+                    ? "border-red-400 focus:ring-red-500"
+                    : "border-slate-300 focus:ring-[#FF6B00]"
+                }`}
               />
             </div>
+            {!passwordsMatch && (
+              <p className="text-[10px] font-semibold text-red-600 mt-1">
+                Passwords do not match.
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Contact Phone */}
+        <div>
+          <label htmlFor={phoneId} className="block text-xs font-bold text-slate-700 mb-1.5">
+            Contact Phone / WhatsApp {role === "TRAINER" && <span className="text-red-500">*</span>}
+          </label>
+          <div className="relative">
+            <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              id={phoneId}
+              type="tel"
+              name="phone"
+              required={role === "TRAINER"}
+              disabled={isPending}
+              placeholder="+92 300 1234567"
+              className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+            />
           </div>
         </div>
 
