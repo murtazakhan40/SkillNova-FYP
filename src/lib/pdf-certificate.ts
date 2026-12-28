@@ -42,8 +42,8 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
     certificateType = "APPRECIATION",
     academyName = "SKILLNOVA ACADEMY",
     tagline = "THE DIGITAL LEARNING PLATFORM",
-    signerTitle = "FOUNDER & CEO",
-    signerName = "Murtaza Wazir",
+    signerTitle = "ACADEMIC DIRECTOR",
+    signerName = "SkillNova Academy",
   } = payload;
 
   const formattedDate =

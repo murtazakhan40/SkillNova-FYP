@@ -548,9 +548,9 @@ export async function quickDemoLogin(
     typeof customEmailOrFormData === "string" ? customEmailOrFormData : undefined;
 
   const emailMap = {
-    STUDENT: customEmail || "murtazwazir.edu@gmail.com",
-    TRAINER: customEmail || "trainer@skillnova.com",
-    ADMIN: customEmail || "admin@skillnova.com",
+    STUDENT: customEmail || "student@skillnova.edu",
+    TRAINER: customEmail || "trainer@skillnova.edu",
+    ADMIN: customEmail || "admin@skillnova.edu",
   };
 
   const targetEmail = customEmail || emailMap[role];

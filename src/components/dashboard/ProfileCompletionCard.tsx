@@ -32,7 +32,7 @@ export function ProfileCompletionCard({
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Compute 2-letter initials (e.g., "MK" for Murtaza Khan, just like in screenshot!)
+  // Compute 2-letter initials from the user's full name
   const initials = user.name
     .split(" ")
     .filter(Boolean)

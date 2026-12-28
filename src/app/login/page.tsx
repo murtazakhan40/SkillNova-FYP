@@ -2,12 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { SkillNovaLogo } from "@/components/brand/SkillNovaLogo";
 import { HeroParticles } from "@/components/animations/HeroParticles";
-import { quickDemoLogin, loginWithFacultyEmail } from "@/app/actions/auth";
 import { LoginForm } from "@/components/auth/LoginForm";
-import { 
-  Sparkles,
-  GraduationCap
-} from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 export default async function LoginPage({
   searchParams,
@@ -48,129 +44,9 @@ export default async function LoginPage({
         <div className="liquid-glass-elevated py-8 px-6 rounded-[28px] sm:px-10 animate-in zoom-in-95">
           {errorParam && (
             <div className="mb-4 p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">
-              {errorParam === "demo_disabled_in_production" 
-                ? "Demo shortcuts are disabled in production mode. Please use your email credentials."
-                : errorParam === "user_not_found"
-                ? "Requested demo account could not be found."
-                : "Authentication required to proceed."}
+              Authentication required to proceed.
             </div>
           )}
-
-          {/* Quick Demo Switcher for FYP Presentation */}
-          <div className="mb-6 p-4 rounded-2xl bg-orange-50/80 border border-orange-200 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-heading font-bold text-[#0B1B3D] mb-2.5">
-              <Sparkles className="w-4 h-4 text-[#FF6B00]" />
-              <span>FYP Evaluator One-Click Sign In:</span>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2">
-              <form action={quickDemoLogin.bind(null, "STUDENT", undefined, redirect)}>
-                <button
-                  type="submit"
-                  className="w-full py-2 px-2 rounded-xl text-[11px] font-heading font-bold bg-white text-blue-700 hover:bg-blue-50 border border-blue-200/80 shadow-sm btn-lift cursor-pointer text-center"
-                >
-                  Student (Murtaza)
-                </button>
-              </form>
-
-              <form action={quickDemoLogin.bind(null, "TRAINER", undefined, redirect)}>
-                <button
-                  type="submit"
-                  className="w-full py-2 px-2 rounded-xl text-[11px] font-heading font-bold bg-white text-orange-700 hover:bg-orange-50 border border-orange-200/80 shadow-sm btn-lift cursor-pointer text-center"
-                >
-                  Trainer Studio
-                </button>
-              </form>
-
-              <form action={quickDemoLogin.bind(null, "ADMIN", undefined, redirect)}>
-                <button
-                  type="submit"
-                  className="w-full py-2 px-2 rounded-xl text-[11px] font-heading font-bold bg-white text-purple-700 hover:bg-purple-50 border border-purple-200/80 shadow-sm btn-lift cursor-pointer text-center"
-                >
-                  Admin Console
-                </button>
-              </form>
-            </div>
-
-            {/* Course Faculty Directory */}
-            <details className="mt-3 text-left">
-              <summary className="text-[11px] font-bold text-[#0B1B3D] hover:text-[#FF6B00] cursor-pointer select-none">
-                ▸ View Course Instructors & Demo Logins
-              </summary>
-              <div className="mt-2 pt-2 border-t border-orange-200/80 space-y-1.5 text-[11px]">
-                <form action={loginWithFacultyEmail.bind(null, "adeel.qasir@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer border border-orange-100">
-                    <span>🎨 <strong>Adeel Qasir</strong> (Lead UI/UX Design)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "misbah.ullah@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer border border-blue-100">
-                    <span>💻 <strong>Misbah Ullah</strong> (MERN & Next.js)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "muhammad.ibrahim@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer border border-emerald-100">
-                    <span>📱 <strong>Muhammad Ibrahim</strong> (Mobile & Flutter)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "ayesha.malik@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer">
-                    <span>🧠 <strong>Dr. Ayesha Malik</strong> (AI / PyTorch)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "tariq.mahmood@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer">
-                    <span>☁️ <strong>Prof. Tariq Mahmood</strong> (Cloud / Go)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "hamza.farooq@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer">
-                    <span>🛡️ <strong>Hamza Farooq</strong> (Cybersecurity)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "zainab.ahmed@skillnova.com")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer">
-                    <span>💾 <strong>Dr. Zainab Ahmed</strong> (Databases)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-
-                <form action={loginWithFacultyEmail.bind(null, "fatima.noor@skillnova.edu")}>
-                  <button type="submit" className="w-full text-left p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 flex justify-between items-center transition-colors cursor-pointer">
-                    <span>🎓 <strong>Fatima Noor</strong> (AI Scholar)</span>
-                    <span className="text-[10px] text-[#FF6B00] font-bold">1-Click Login →</span>
-                  </button>
-                </form>
-              </div>
-            </details>
-
-            <div className="mt-2 text-[10px] text-slate-500 text-center font-medium">
-              Demo passwords: <span className="font-bold text-[#0B1B3D]">student123</span> / <span className="font-bold text-[#0B1B3D]">trainer123</span> / <span className="font-bold text-[#0B1B3D]">admin123</span>
-            </div>
-          </div>
-
-          <div className="relative mb-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="px-3 bg-white text-slate-400 uppercase tracking-wider font-semibold">
-                Or Sign In with Email
-              </span>
-            </div>
-          </div>
 
           {/* Interactive Secure Client Login Form */}
           <LoginForm initialRedirect={redirect} />

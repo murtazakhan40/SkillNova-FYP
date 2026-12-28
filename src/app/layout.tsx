@@ -53,25 +53,24 @@ export const metadata: Metadata = {
     template: "%s | SkillNova Academy",
   },
   description:
-    "A full-stack, state-of-the-art Web-based Learning Management Platform engineered for modern computer science education. Lead Instructor: Murtaza Wazir. BS CS Final Year Project.",
+    "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
   keywords: [
     "SkillNova Academy",
     "SkillNova",
     "Learning Management System",
     "LMS",
     "Computer Science Courses",
-    "Web Development",
-    "Full-Stack Next.js",
-    "Murtaza Wazir",
+    "Online Academy",
+    "Class 1 to 12",
     "Pakistan",
   ],
   authors: [
     {
-      name: "Murtaza Wazir",
+      name: "SkillNova Academy",
       url: `${appUrl}/about`,
     },
   ],
-  creator: "Murtaza Wazir",
+  creator: "SkillNova Academy",
   publisher: "SkillNova Academy",
   openGraph: {
     type: "website",
@@ -80,22 +79,13 @@ export const metadata: Metadata = {
     siteName: "SkillNova Academy",
     title: "SkillNova Academy | Web-Based Learning Management Platform",
     description:
-      "A full-stack, state-of-the-art Web-based Learning Management Platform engineered for modern computer science education.",
-    images: [
-      {
-        url: "/murtaza-wazir.jpg",
-        width: 800,
-        height: 800,
-        alt: "SkillNova Academy - Murtaza Wazir",
-      },
-    ],
+      "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
   },
   twitter: {
     card: "summary_large_image",
     title: "SkillNova Academy | Web-Based Learning Management Platform",
     description:
-      "A full-stack, state-of-the-art Web-based Learning Management Platform engineered for modern computer science education.",
-    images: ["/murtaza-wazir.jpg"],
+      "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
   },
   alternates: {
     canonical: appUrl,

@@ -51,7 +51,7 @@ export function getPaymentAccounts(): PaymentAccountDetail[] {
       method: "JAZZCASH",
       title: "JazzCash",
       accountTitle: process.env.JAZZCASH_ACCOUNT_TITLE || "SkillNova Academy",
-      accountNumber: process.env.JAZZCASH_ACCOUNT_NUMBER || "0302-9983146",
+      accountNumber: process.env.JAZZCASH_ACCOUNT_NUMBER || "Configure JAZZCASH_ACCOUNT_NUMBER in .env",
       instructions:
         "Send the exact course fee to our JazzCash mobile account, copy the TID / Transaction ID from the SMS confirmation, and upload a screenshot or PDF receipt below.",
       badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
@@ -60,7 +60,7 @@ export function getPaymentAccounts(): PaymentAccountDetail[] {
       method: "EASYPAISA",
       title: "Easypaisa",
       accountTitle: process.env.EASYPAISA_ACCOUNT_TITLE || "SkillNova Academy",
-      accountNumber: process.env.EASYPAISA_ACCOUNT_NUMBER || "0302-9983146",
+      accountNumber: process.env.EASYPAISA_ACCOUNT_NUMBER || "Configure EASYPAISA_ACCOUNT_NUMBER in .env",
       instructions:
         "Transfer the exact fee via Easypaisa app or USSD, note the Transaction ID (TID), and attach the payment screenshot or receipt PDF below.",
       badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",

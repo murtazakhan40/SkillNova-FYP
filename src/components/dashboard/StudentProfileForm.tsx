@@ -329,7 +329,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            placeholder="e.g. Murtaza Wazir"
+            placeholder="e.g. Your Full Name"
             disabled={isPending}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white"
           />

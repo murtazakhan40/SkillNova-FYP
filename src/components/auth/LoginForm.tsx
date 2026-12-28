@@ -150,7 +150,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
               autoFocus
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. murtazwazir.edu@gmail.com"
+              placeholder="e.g. you@skillnova.edu"
               disabled={isPending}
               aria-invalid={!!errorMessage}
               className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed bg-white"

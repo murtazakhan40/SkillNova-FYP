@@ -119,32 +119,28 @@ export function Footer() {
         {/* Contact info */}
         <div>
           <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-            Academic & Contact
+            Support & Contact
           </h3>
           <ul className="space-y-3 text-xs text-slate-400">
             <li className="flex items-center gap-2.5">
-              <img
-                src="/murtaza-wazir.jpg"
-                alt="Murtaza Wazir"
-                className="w-6 h-6 rounded-full object-cover border border-[#FF6B00] shadow-sm shrink-0"
-              />
-              <span className="font-semibold text-white">Murtaza Wazir (Lead Developer)</span>
+              <div className="w-6 h-6 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                SN
+              </div>
+              <span className="font-semibold text-white">SkillNova Academy Support</span>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <a href="mailto:murtazwazir.edu@gmail.com" className="hover:text-[#FF6B00] transition-colors">
-                murtazwazir.edu@gmail.com
+              <a href="mailto:support@skillnova.edu" className="hover:text-[#FF6B00] transition-colors">
+                support@skillnova.edu
               </a>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <a href="tel:03029983146" className="hover:text-[#FF6B00] transition-colors">
-                0302-9983146 (+92 302 9983146)
-              </a>
+              <span>Official helpline configured in Admin</span>
             </li>
             <li className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <span>Dept. of Computer Science & IT</span>
+              <span>Online · Recorded · Practical Campuses</span>
             </li>
           </ul>
         </div>
@@ -153,7 +149,7 @@ export function Footer() {
       {/* Bottom Copyright */}
       <div className="border-t border-slate-800 py-6 bg-[#060E1E]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 SkillNova Academy. All rights reserved. University Final Year Project.</p>
+          <p>© 2026 SkillNova Academy. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Privacy Policy</span>
             <span>Terms of Service</span>

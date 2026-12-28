@@ -218,7 +218,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 name="name"
                 required
                 disabled={isPending}
-                placeholder={role === "STUDENT" ? "e.g. Murtaza Wazir" : "e.g. Dr. Sarah Jenkins"}
+                placeholder={role === "STUDENT" ? "e.g. Student Full Name" : "e.g. Instructor Full Name"}
                 className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
               />
             </div>

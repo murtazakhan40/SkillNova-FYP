@@ -142,7 +142,6 @@ export default async function HomePage() {
         logo: `${appUrl}/brand/logo.png`,
         description:
           "SkillNova Academy provides Online Live classes, Recorded Lectures, and Practical In-Person training in software development, artificial intelligence, and cloud engineering with verified credentials.",
-        sameAs: ["https://github.com/murtazakhan40/SkillNova-FYP"],
       },
       {
         "@type": "WebSite",
@@ -854,10 +853,10 @@ export default async function HomePage() {
                         Email Address
                       </div>
                       <a
-                        href="mailto:murtazwazir.edu@gmail.com"
+                        href="mailto:support@skillnova.edu"
                         className="text-xs sm:text-sm font-bold text-white hover:text-[#FFA566] transition-colors truncate block"
                       >
-                        murtazwazir.edu@gmail.com
+                        support@skillnova.edu
                       </a>
                     </div>
                   </div>
@@ -870,12 +869,9 @@ export default async function HomePage() {
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         Phone & WhatsApp
                       </div>
-                      <a
-                        href="tel:03029983146"
-                        className="text-xs sm:text-sm font-bold text-white hover:text-[#FFA566] transition-colors"
-                      >
-                        0302-9983146 (+92 302 9983146)
-                      </a>
+                      <span className="text-xs sm:text-sm font-bold text-white">
+                        Configure in Admin Settings
+                      </span>
                     </div>
                   </div>
 

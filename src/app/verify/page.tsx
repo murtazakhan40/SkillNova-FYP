@@ -248,8 +248,8 @@ export default async function VerifyCertificatePage({
                     isRevoked={false}
                     academyName="SKILLNOVA ACADEMY"
                     tagline="THE DIGITAL LEARNING PLATFORM"
-                    signerTitle="FOUNDER & CEO"
-                    signerName="Murtaza Wazir"
+                    signerTitle="ACADEMIC DIRECTOR"
+                    signerName="SkillNova Academy"
                   />
                 </div>
 

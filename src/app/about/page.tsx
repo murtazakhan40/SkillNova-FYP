@@ -117,18 +117,18 @@ export default function AboutPage() {
               <div className="md:col-span-8 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#FF6B00]/20 text-[#FFA566] border border-[#FF6B00]/30">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Project Author & Lead Engineer</span>
+                  <span>SkillNova Academy Administration</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white tracking-tight">
-                  Murtaza Wazir
+                  SkillNova Academy Team
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed max-w-2xl font-normal">
-                  BS Computer Science final year student and lead architect of SkillNova Academy. Engineered the end-to-end full-stack Next.js architecture, relational 3NF database schema, role-based access control, interactive classroom, and cryptographic certificate verification system.
+                  SkillNova Academy delivers structured Online Live classes, Recorded Lectures, Practical Labs, and Pakistani School Education (Class 1–12) with verified admissions, parent monitoring, and cryptographic certificate verification.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <a 
-                    href="mailto:murtazwazir.edu@gmail.com"
+                    href="mailto:support@skillnova.edu"
                     className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 btn-lift group"
                   >
                     <div className="w-10 h-10 rounded-lg bg-[#FF6B00]/20 text-[#FF6B00] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -136,37 +136,34 @@ export default function AboutPage() {
                     </div>
                     <div className="overflow-hidden">
                       <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Official Email</div>
-                      <div className="text-xs font-semibold text-white truncate">murtazwazir.edu@gmail.com</div>
+                      <div className="text-xs font-semibold text-white truncate">support@skillnova.edu</div>
                     </div>
                   </a>
 
-                  <a 
-                    href="tel:03029983146"
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 btn-lift group"
+                  <div 
+                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div className="overflow-hidden">
                       <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Phone / WhatsApp</div>
-                      <div className="text-xs font-semibold text-white truncate">0302-9983146 (+92 302 9983146)</div>
+                      <div className="text-xs font-semibold text-white truncate">Configured in Admin Settings</div>
                     </div>
-                  </a>
+                  </div>
                 </div>
               </div>
 
               <div className="md:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                <div className="w-28 h-28 rounded-2xl bg-gradient-to-tr from-[#FF6B00] to-amber-400 p-1 mb-4 shadow-xl shadow-orange-500/30 overflow-hidden animate-float-slow">
-                  <img
-                    src="/murtaza-wazir.jpg"
-                    alt="Murtaza Wazir"
-                    className="w-full h-full rounded-xl object-cover"
-                  />
+                <div className="w-28 h-28 rounded-2xl bg-gradient-to-tr from-[#FF6B00] to-amber-400 p-1 mb-4 shadow-xl shadow-orange-500/30 overflow-hidden animate-float-slow flex items-center justify-center">
+                  <div className="w-full h-full rounded-xl bg-[#0B1B3D] flex items-center justify-center text-white font-heading font-extrabold text-3xl">
+                    SN
+                  </div>
                 </div>
-                <h4 className="font-heading font-bold text-white text-base">Murtaza Wazir</h4>
-                <p className="text-xs text-[#FF8533] font-semibold mt-0.5">Final Year Project Lead</p>
+                <h4 className="font-heading font-bold text-white text-base">SkillNova Academy</h4>
+                <p className="text-xs text-[#FF8533] font-semibold mt-0.5">Academic Operations</p>
                 <div className="mt-3 px-3 py-1 rounded-full text-[10px] font-bold bg-white/10 text-slate-300 border border-white/15">
-                  Dept. of Computer Science & IT
+                  Online · Recorded · Practical
                 </div>
               </div>
             </div>
