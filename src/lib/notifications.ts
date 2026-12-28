@@ -46,6 +46,48 @@ export async function getStudentNotifications(
     // Graceful fallback if table is newly provisioned
   }
 
+  // 0.5. Upcoming Live Class Reminders (within next 24 hours for enrolled courses)
+  try {
+    const enrolledCourseIds = (
+      await dbClient.enrollment.findMany({
+        where: { userId },
+        select: { courseId: true },
+      })
+    ).map((e) => e.courseId);
+
+    if (enrolledCourseIds.length > 0) {
+      const now = new Date();
+      const soon = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+      const upcomingSessions = await dbClient.liveClassSession.findMany({
+        where: {
+          courseId: { in: enrolledCourseIds },
+          status: { in: ["SCHEDULED", "LIVE"] },
+          scheduledAt: {
+            gte: new Date(now.getTime() - 15 * 60 * 1000),
+            lte: soon,
+          },
+        },
+        include: { course: { select: { title: true } } },
+        orderBy: { scheduledAt: "asc" },
+        take: 3,
+      });
+
+      upcomingSessions.forEach((s) => {
+        notifications.unshift({
+          id: `live-rem-${s.id}`,
+          type: "ACADEMIC",
+          title: s.status === "LIVE" ? "Live Class Happening Now!" : "Upcoming Live Class Reminder",
+          message: `"${s.title}" (${s.course.title}) on ${s.platform === "ZOOM" ? "Zoom" : "Google Meet"} — ${s.scheduledAt.toLocaleString("en-PK", { dateStyle: "short", timeStyle: "short" })}.`,
+          link: "/dashboard/student/live-classes",
+          timestamp: s.status === "LIVE" ? "Live Now" : "Within 24h",
+          unread: true,
+        });
+      });
+    }
+  } catch {
+    // Graceful fallback if table is newly provisioned
+  }
+
   // 1. Pending Deliverables & Recent Assignment Submissions
   const assignmentSubmissions = await dbClient.assignmentSubmission.findMany({
     where: { userId },
@@ -209,7 +251,30 @@ export async function getAdminNotifications(
 ): Promise<DashboardNotification[]> {
   const notifications: DashboardNotification[] = [];
 
-  // 0. Active Broadcast Announcements
+  // 0. Pending Admission Applications for Admin Review
+  try {
+    const pendingAdmissions = await dbClient.admissionApplication.findMany({
+      where: { status: "PENDING" },
+      include: { course: { select: { title: true } } },
+      orderBy: { createdAt: "desc" },
+      take: 4,
+    });
+    pendingAdmissions.forEach((app) => {
+      notifications.push({
+        id: `admin-adm-${app.id}`,
+        type: "ENROLLMENT",
+        title: "Pending Admission Application",
+        message: `${app.fullName} applied for "${app.course.title}" (${app.applicationCode}).`,
+        timestamp: formatDate(app.createdAt),
+        link: "/dashboard/admin/admissions",
+        unread: true,
+      });
+    });
+  } catch {
+    // Graceful fallback if table is newly provisioned
+  }
+
+  // 1. Active Broadcast Announcements
   try {
     const broadcasts = await dbClient.auditLog.findMany({
       where: { action: "BROADCAST_ANNOUNCEMENT" },

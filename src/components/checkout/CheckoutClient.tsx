@@ -1,20 +1,41 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { 
-  ShieldCheck, 
-  CreditCard, 
-  Smartphone, 
-  CheckCircle2, 
-  Sparkles, 
-  Lock, 
-  Loader2, 
-  HelpCircle,
-  XCircle
-} from "lucide-react";
-import { processSimulatedPaymentAction, cancelOrderAction } from "@/app/actions/checkout";
+import { submitManualPaymentAction } from "@/app/actions/manual-payments";
+import {
+  ManualPaymentMethod,
+  PaymentAccountDetail,
+  getManualPaymentMethodLabel,
+  getManualPaymentStatusMeta,
+} from "@/lib/manual-payments";
 import { formatPrice } from "@/lib/utils";
+import {
+  ShieldCheck,
+  Lock,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  Clock,
+  Copy,
+  Check,
+  Loader2,
+  Download,
+  Smartphone,
+  Building2,
+  ArrowLeft,
+} from "lucide-react";
+
+export interface LatestManualPaymentInfo {
+  id: string;
+  method: string;
+  transactionId: string;
+  senderName: string;
+  status: string;
+  adminNote: string | null;
+  createdAtLabel: string;
+}
 
 interface CheckoutClientProps {
   course: {
@@ -36,303 +57,400 @@ interface CheckoutClientProps {
     name: string;
     email: string;
   };
+  accounts: PaymentAccountDetail[];
+  latestSubmission: LatestManualPaymentInfo | null;
 }
 
-export function CheckoutClient({ course, order, user }: CheckoutClientProps) {
+export function CheckoutClient({
+  course,
+  order,
+  user,
+  accounts,
+  latestSubmission,
+}: CheckoutClientProps) {
   const router = useRouter();
-  const [paymentMethod, setPaymentMethod] = useState<"CARD" | "WALLET">("CARD");
-  const [scenario, setScenario] = useState<"SUCCESS" | "DECLINED_INSUFFICIENT" | "DECLINED_VERIFICATION">("SUCCESS");
   const [isPending, startTransition] = useTransition();
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [selectedMethod, setSelectedMethod] = useState<ManualPaymentMethod>("JAZZCASH");
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [submittedTid, setSubmittedTid] = useState<string | null>(null);
 
-  const handlePay = (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage(null);
+  const activeAccount =
+    accounts.find((a) => a.method === selectedMethod) || accounts[0];
 
-    const formData = new FormData();
-    formData.set("orderNumber", order.orderNumber);
-    formData.set("paymentMethod", paymentMethod === "CARD" ? "DEMO_1LINK_CARD" : "DEMO_MOBILE_WALLET");
-    formData.set("scenario", scenario);
+  const isAwaitingVerification = latestSubmission?.status === "PENDING" || Boolean(submittedTid);
 
-    startTransition(async () => {
-      try {
-        const result = await processSimulatedPaymentAction(formData);
-
-        if (result.success) {
-          router.push(`/checkout/${course.slug}/result?order=${order.orderNumber}`);
-        } else if (result.error) {
-          setErrorMessage(result.error);
-        }
-      } catch (err: unknown) {
-        setErrorMessage(err instanceof Error ? err.message : "Payment processing error.");
-      }
-    });
+  const handleCopy = (label: string, value: string) => {
+    try {
+      navigator.clipboard.writeText(value);
+      setCopiedKey(label);
+      setTimeout(() => setCopiedKey(null), 2000);
+    } catch {}
   };
 
-  const handleCancel = () => {
-    if (!confirm("Are you sure you want to cancel this order?")) return;
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    fd.set("orderNumber", order.orderNumber);
+    fd.set("method", selectedMethod);
+
     startTransition(async () => {
-      await cancelOrderAction(order.orderNumber);
+      const res = await submitManualPaymentAction(fd);
+      if (!res.success) {
+        setError(res.error || "Unable to submit payment receipt.");
+        return;
+      }
+      setSubmittedTid(res.transactionId || "SUBMITTED");
+      form.reset();
+      router.refresh();
     });
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Prominent Academic Demo Sandbox Notice */}
-      <div className="p-4 bg-amber-50 border-2 border-amber-300 rounded-2xl flex items-start gap-3 shadow-xs">
-        <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-        <div className="text-xs text-amber-900 leading-relaxed">
-          <strong className="font-bold block text-sm text-amber-950 uppercase tracking-wider mb-0.5">
-            Academic FYP Demo Sandbox — No Real Monetary Charges
-          </strong>
-          This checkout simulator is engineered for evaluation and defense demonstrations. It models an end-to-end payment gateway transaction, including server-side price validation, atomic enrollment, and idempotency, without charging real funds or collecting sensitive banking credentials.
-        </div>
-      </div>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <Link
+        href={`/courses/${course.slug}`}
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0B1B3D] mb-6"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>Back to Course</span>
+      </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Payment Form (7 cols) */}
-        <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-          <div className="border-b border-slate-100 pb-4">
-            <h1 className="text-xl font-extrabold text-[#0B1B3D]">
-              Select Payment Instrument
-            </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Choose your test payment method and select a simulation scenario.
-            </p>
-          </div>
-
-          {errorMessage && (
-            <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs flex items-start gap-2.5">
-              <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+        {/* Left: Payment Methods & Receipt Submission */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="bg-white/85 backdrop-blur-md rounded-3xl border border-white/90 shadow-sm p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
               <div>
-                <strong className="block font-bold">Transaction Declined</strong>
-                <span>{errorMessage}</span>
+                <h1 className="text-2xl font-heading font-extrabold text-[#0B1B3D]">
+                  Complete Payment
+                </h1>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Pay via JazzCash, Easypaisa, or Bank Transfer and upload your receipt. Your course unlocks after admin verification.
+                </p>
               </div>
-            </div>
-          )}
-
-          <form onSubmit={handlePay} className="space-y-6">
-            {/* Payment Method Switcher */}
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("CARD")}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
-                  paymentMethod === "CARD"
-                    ? "border-[#FF6B00] bg-orange-50/40 ring-2 ring-orange-500/20"
-                    : "border-slate-200 hover:border-slate-300 bg-white"
-                }`}
-              >
-                <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                  <CreditCard className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#0B1B3D]">Credit / Debit Card</div>
-                  <div className="text-[10px] text-slate-400">1Link / PayPak / Visa</div>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("WALLET")}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
-                  paymentMethod === "WALLET"
-                    ? "border-[#FF6B00] bg-orange-50/40 ring-2 ring-orange-500/20"
-                    : "border-slate-200 hover:border-slate-300 bg-white"
-                }`}
-              >
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                  <Smartphone className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#0B1B3D]">Mobile Wallet</div>
-                  <div className="text-[10px] text-slate-400">Easypaisa / JazzCash</div>
-                </div>
-              </button>
-            </div>
-
-            {/* Test Simulation Scenario Selector */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5 text-[#FF6B00]" />
-                <span>Simulation Scenario (Evaluator Test Suite)</span>
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <label className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200 transition-colors">
-                  <input
-                    type="radio"
-                    name="scenario"
-                    checked={scenario === "SUCCESS"}
-                    onChange={() => setScenario("SUCCESS")}
-                    className="text-[#FF6B00] focus:ring-[#FF6B00]"
-                  />
-                  <div>
-                    <span className="font-bold text-emerald-700 block">
-                      Approved Transaction (Success Path)
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      Simulates successful bank authorization & instant course access.
-                    </span>
-                  </div>
-                </label>
-
-                <label className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200 transition-colors">
-                  <input
-                    type="radio"
-                    name="scenario"
-                    checked={scenario === "DECLINED_INSUFFICIENT"}
-                    onChange={() => setScenario("DECLINED_INSUFFICIENT")}
-                    className="text-[#FF6B00] focus:ring-[#FF6B00]"
-                  />
-                  <div>
-                    <span className="font-bold text-red-600 block">
-                      Declined: Insufficient Funds (Error Path)
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      Simulates bank decline. Order is marked failed with zero access.
-                    </span>
-                  </div>
-                </label>
-
-                <label className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200 transition-colors">
-                  <input
-                    type="radio"
-                    name="scenario"
-                    checked={scenario === "DECLINED_VERIFICATION"}
-                    onChange={() => setScenario("DECLINED_VERIFICATION")}
-                    className="text-[#FF6B00] focus:ring-[#FF6B00]"
-                  />
-                  <div>
-                    <span className="font-bold text-amber-700 block">
-                      Declined: OTP / 3DS Verification Failed
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      Simulates authorization failure. Order is marked failed.
-                    </span>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            {/* Simulated Card / Wallet Fields */}
-            <div className="space-y-3">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Account / Cardholder Name</label>
-                <input
-                  type="text"
-                  defaultValue={user.name}
-                  readOnly
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-semibold"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">
-                  {paymentMethod === "CARD" ? "Simulated Card Number" : "Simulated Wallet Account"}
-                </label>
-                <input
-                  type="text"
-                  defaultValue={paymentMethod === "CARD" ? "4000 0000 0000 0001 (Test Visa)" : "0300-1234567 (Test Wallet)"}
-                  readOnly
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-mono font-semibold"
-                />
-              </div>
-            </div>
-
-            {/* PCI-DSS Security Guarantee */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2 text-[11px] text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>
-                <strong>PCI-DSS Compliant:</strong> Real card numbers, CVVs, and bank passwords are never requested or stored.
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0">
+                <Lock className="w-3.5 h-3.5" />
+                <span>Verified Transfer</span>
               </span>
             </div>
 
-            {/* Submit Action */}
-            <div className="space-y-2 pt-2">
-              <button
-                type="submit"
-                disabled={isPending}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#EA580C] hover:opacity-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+            {/* Latest Submission Status Banner */}
+            {latestSubmission && (
+              <div
+                className={`p-4 rounded-2xl border text-xs space-y-2 ${
+                  latestSubmission.status === "REJECTED"
+                    ? "bg-rose-50 border-rose-200 text-rose-800"
+                    : "bg-amber-50 border-amber-200 text-amber-900"
+                }`}
               >
-                {isPending ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Processing Simulated Payment...</span>
-                  </>
-                ) : (
-                  <>
-                    <Lock className="w-4 h-4" />
-                    <span>Authorize & Complete Payment ({formatPrice(order.amount)})</span>
-                  </>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-bold">
+                    {latestSubmission.status === "REJECTED" ? (
+                      <AlertCircle className="w-4 h-4 text-rose-600" />
+                    ) : (
+                      <Clock className="w-4 h-4 text-amber-600" />
+                    )}
+                    <span>
+                      {getManualPaymentStatusMeta(latestSubmission.status).label}
+                    </span>
+                  </div>
+                  <span className="font-mono font-bold text-[11px]">
+                    TID: {latestSubmission.transactionId}
+                  </span>
+                </div>
+                <p>
+                  {getManualPaymentMethodLabel(latestSubmission.method)} • Submitted {latestSubmission.createdAtLabel}
+                </p>
+                {latestSubmission.adminNote && (
+                  <p className="font-semibold">
+                    Admin Note: {latestSubmission.adminNote}
+                  </p>
                 )}
-              </button>
+                <a
+                  href={`/api/payments/${latestSubmission.id}/receipt`}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold underline"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download My Uploaded Receipt</span>
+                </a>
+              </div>
+            )}
 
-              <button
-                type="button"
-                onClick={handleCancel}
-                disabled={isPending}
-                className="w-full py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:text-red-600 hover:bg-slate-50 transition-colors"
-              >
-                Cancel Order & Return to Course
-              </button>
-            </div>
-          </form>
+            {submittedTid && !latestSubmission && (
+              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  Receipt submitted! Transaction ID{" "}
+                  <span className="font-mono font-bold">{submittedTid}</span> is awaiting admin verification. Your course will unlock once approved.
+                </div>
+              </div>
+            )}
+
+            {!isAwaitingVerification && (
+              <>
+                {/* Method Selector Tabs */}
+                <div className="grid grid-cols-3 gap-2.5">
+                  {accounts.map((acc) => {
+                    const isActive = acc.method === selectedMethod;
+                    const Icon =
+                      acc.method === "BANK_TRANSFER" ? Building2 : Smartphone;
+                    return (
+                      <button
+                        key={acc.method}
+                        type="button"
+                        onClick={() => setSelectedMethod(acc.method)}
+                        className={`flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-[#0B1B3D] text-white border-[#0B1B3D] shadow-md"
+                            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                        }`}
+                      >
+                        <Icon
+                          className={`w-5 h-5 ${
+                            isActive ? "text-[#FF8533]" : "text-slate-500"
+                          }`}
+                        />
+                        <span>{acc.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Account Details Card */}
+                <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${activeAccount.badgeClass}`}>
+                      {activeAccount.title} Account Details
+                    </span>
+                    <span className="text-xs font-extrabold text-[#0B1B3D]">
+                      Pay Exact: {formatPrice(order.amount)}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {activeAccount.instructions}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                    {activeAccount.bankName && (
+                      <div className="p-3 rounded-xl bg-white border border-slate-200/70">
+                        <div className="text-[10px] font-bold uppercase text-slate-400">
+                          Bank Name
+                        </div>
+                        <div className="font-bold text-[#0B1B3D] mt-0.5">
+                          {activeAccount.bankName}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-3 rounded-xl bg-white border border-slate-200/70">
+                      <div className="text-[10px] font-bold uppercase text-slate-400">
+                        Account Title
+                      </div>
+                      <div className="font-bold text-[#0B1B3D] mt-0.5">
+                        {activeAccount.accountTitle}
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-white border border-slate-200/70 flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[10px] font-bold uppercase text-slate-400">
+                          Account Number
+                        </div>
+                        <div className="font-mono font-bold text-[#0B1B3D] mt-0.5">
+                          {activeAccount.accountNumber}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy("acct", activeAccount.accountNumber)}
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+                        aria-label="Copy account number"
+                      >
+                        {copiedKey === "acct" ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    {activeAccount.iban && (
+                      <div className="sm:col-span-2 p-3 rounded-xl bg-white border border-slate-200/70 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-bold uppercase text-slate-400">
+                            IBAN
+                          </div>
+                          <div className="font-mono font-bold text-[#0B1B3D] mt-0.5 truncate">
+                            {activeAccount.iban}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy("iban", activeAccount.iban!)}
+                          className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer shrink-0"
+                          aria-label="Copy IBAN"
+                        >
+                          {copiedKey === "iban" ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {error && (
+                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                {/* Receipt Upload Form */}
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="sm:col-span-2 space-y-1.5">
+                      <label htmlFor="pay-tid" className="text-xs font-bold text-[#0B1B3D]">
+                        Transaction ID / TID / Bank Reference *
+                      </label>
+                      <input
+                        id="pay-tid"
+                        name="transactionId"
+                        type="text"
+                        required
+                        placeholder="e.g. 012345678912 (duplicate IDs are blocked)"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="pay-name" className="text-xs font-bold text-[#0B1B3D]">
+                        Sender Account Name *
+                      </label>
+                      <input
+                        id="pay-name"
+                        name="senderName"
+                        type="text"
+                        required
+                        defaultValue={user.name}
+                        placeholder="Name on sending account"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="pay-acct" className="text-xs font-bold text-[#0B1B3D]">
+                        Sender Number (Optional)
+                      </label>
+                      <input
+                        id="pay-acct"
+                        name="senderAccount"
+                        type="text"
+                        placeholder="e.g. 0300-1234567"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 space-y-1.5">
+                      <label
+                        htmlFor="pay-receipt"
+                        className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-[#FF6B00]" />
+                        <span>Upload Payment Receipt Screenshot / PDF *</span>
+                      </label>
+                      <input
+                        id="pay-receipt"
+                        name="receipt"
+                        type="file"
+                        required
+                        accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B1B3D] file:text-white file:text-[11px] file:font-bold hover:file:bg-[#132752]"
+                      />
+                      <p className="text-[10px] text-slate-400">
+                        PDF, JPG, PNG, or WebP • Max 5 MB • Stored privately for admin verification only
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isPending}
+                    className="btn-primary w-full"
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Submitting Receipt...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-4 h-4" />
+                        <span>Submit Receipt for Verification</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Right Column: Order Summary (5 cols) */}
-        <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5 sticky top-24">
-          <div className="border-b border-slate-100 pb-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
-              Academic Order Summary
-            </span>
-            <div className="text-xs text-slate-400 font-mono mt-0.5">
-              Ref: {order.orderNumber}
-            </div>
-          </div>
+        {/* Right: Order Summary */}
+        <div className="lg:col-span-5">
+          <div className="sticky top-28 bg-white/85 backdrop-blur-md rounded-3xl border border-white/90 shadow-lg overflow-hidden">
+            {course.thumbnail && (
+              <div className="aspect-video bg-slate-900">
+                <img
+                  src={course.thumbnail}
+                  alt={course.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <div className="p-6 space-y-4">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                  {course.category.name}
+                </span>
+                <h2 className="text-base font-extrabold text-[#0B1B3D] mt-0.5">
+                  {course.title}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Instructor: {course.instructor.name}
+                </p>
+              </div>
 
-          <div className="flex gap-3">
-            <img
-              src={course.thumbnail || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"}
-              alt={course.title}
-              className="w-20 h-16 rounded-xl object-cover shrink-0 border border-slate-100"
-            />
-            <div>
-              <span className="text-[10px] font-bold text-[#FF6B00] uppercase">
-                {course.category.name}
-              </span>
-              <h3 className="text-xs font-bold text-[#0B1B3D] line-clamp-2">
-                {course.title}
-              </h3>
-              <div className="text-[11px] text-slate-400 mt-0.5">
-                Faculty: {course.instructor.name}
+              <div className="pt-4 border-t border-slate-100 space-y-2 text-xs">
+                <div className="flex justify-between text-slate-600">
+                  <span>Order Reference</span>
+                  <span className="font-mono font-bold text-[#0B1B3D]">
+                    {order.orderNumber}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>Student</span>
+                  <span className="font-semibold text-[#0B1B3D]">{user.email}</span>
+                </div>
+                <div className="flex justify-between text-sm font-extrabold text-[#0B1B3D] pt-2 border-t border-slate-100">
+                  <span>Total Payable</span>
+                  <span className="text-[#FF6B00]">{formatPrice(order.amount)}</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600 flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  Duplicate Transaction IDs are automatically blocked. Your receipt is private and reviewed only by SkillNova administrators before unlocking the course.
+                </span>
               </div>
             </div>
-          </div>
-
-          <div className="space-y-2 pt-3 border-t border-slate-100 text-xs">
-            <div className="flex justify-between text-slate-600">
-              <span>Standard Curriculum Fee:</span>
-              <span className="font-semibold">{formatPrice(order.amount)}</span>
-            </div>
-            <div className="flex justify-between text-slate-600">
-              <span>Academic License & Platform Tax:</span>
-              <span className="text-emerald-600 font-semibold">Included (0.00)</span>
-            </div>
-            <div className="flex justify-between text-sm font-extrabold text-[#0B1B3D] pt-2 border-t border-slate-100">
-              <span>Total Payable:</span>
-              <span className="text-base text-[#FF6B00]">{formatPrice(order.amount)}</span>
-            </div>
-          </div>
-
-          <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-[11px] text-emerald-800 space-y-1">
-            <div className="font-bold flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Full Lifetime Curriculum Access</span>
-            </div>
-            <p className="text-[10px] text-emerald-700">
-              Includes classroom player, downloadable lab materials, capstone project grading, and verified credential generation upon 100% completion.
-            </p>
           </div>
         </div>
       </div>

@@ -227,7 +227,24 @@ export const UserProfileSchema = z
     headline: z.string().trim().max(120).optional().nullable(),
     bio: z.string().trim().max(800).optional().nullable(),
     phone: z.string().trim().max(30, "Phone number cannot exceed 30 characters.").optional().nullable(),
-    avatar: z.string().optional().nullable(),
+    avatar: z
+      .string()
+      .trim()
+      .optional()
+      .nullable()
+      .refine(
+        (val) => {
+          if (!val) return true;
+          if (val.startsWith("/uploads/") || val.startsWith("/brand/")) return true;
+          try {
+            const parsed = new URL(val);
+            return parsed.protocol === "https:";
+          } catch {
+            return false;
+          }
+        },
+        "Avatar must be an uploaded image path or a valid HTTPS URL."
+      ),
     age: z
       .preprocess((val) => (val === "" || val === null || val === undefined ? null : Number(val)), z.number().int().min(5, "Age must be at least 5 years.").max(120, "Please enter a valid age."))
       .optional()

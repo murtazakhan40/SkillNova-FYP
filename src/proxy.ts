@@ -20,8 +20,8 @@ export function proxy(request: NextRequest) {
       user.role === "ADMIN"
         ? "/dashboard/admin"
         : user.role === "TRAINER"
-        ? "/dashboard/trainer"
-        : "/dashboard/student";
+          ? "/dashboard/trainer"
+          : "/dashboard/student";
     return NextResponse.redirect(new URL(targetDashboard, request.url));
   }
 
@@ -54,6 +54,22 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // 3B. Parent Portal: Strictly requires PARENT or ADMIN role
+  if (pathname.startsWith("/dashboard/parent")) {
+    if (!user) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    if (user.role !== "PARENT" && user.role !== "ADMIN") {
+      const fallbackUrl = new URL(
+        user.role === "TRAINER" ? "/dashboard/trainer" : "/dashboard/student",
+        request.url
+      );
+      return NextResponse.redirect(fallbackUrl);
+    }
+  }
+
   // 4. Student Dashboard & Checkout: Requires authenticated session
   if (pathname.startsWith("/dashboard/student") || pathname.startsWith("/checkout")) {
     if (!user) {
@@ -63,8 +79,8 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // 5. Learning Classroom: Requires authenticated session
-  if (pathname.includes("/learn/")) {
+  // 5. Learning Classroom & Quizzes: Requires authenticated session
+  if (pathname.includes("/learn/") || pathname.includes("/quiz/")) {
     if (!user) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("redirect", pathname);
@@ -88,5 +104,6 @@ export const config = {
     "/login",
     "/register",
     "/courses/:slug/learn/:path*",
+    "/courses/:slug/quiz/:path*",
   ],
 };

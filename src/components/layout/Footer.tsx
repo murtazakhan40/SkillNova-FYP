@@ -7,10 +7,10 @@ export function Footer() {
   return (
     <footer className="bg-[#0B1B3D] text-slate-300 border-t border-slate-800">
       {/* Top Banner Feature Strip */}
-      <div className="border-b border-slate-800/80 bg-[#060E1E]/60 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#FF6B00]">
+      <div className="border-b border-white/10 bg-[#060E1E]/65 backdrop-blur-xl py-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-[#FF6B00] shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
@@ -19,8 +19,8 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0">
               <Award className="w-6 h-6" />
             </div>
             <div>
@@ -29,8 +29,8 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
               <Shield className="w-6 h-6" />
             </div>
             <div>

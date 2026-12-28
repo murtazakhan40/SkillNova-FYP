@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SkillNovaLogo } from "@/components/brand/SkillNovaLogo";
 import { HeroParticles } from "@/components/animations/HeroParticles";
 import { RegisterForm } from "@/components/auth/RegisterForm";
-import { 
-  ShieldCheck, 
-  Sparkles, 
+import {
+  ShieldCheck,
+  Sparkles,
   CheckCircle2,
   Loader2
 } from "lucide-react";
@@ -21,14 +21,14 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-[#0B1B3D] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background Interactive Elements */}
       <HeroParticles particleCount={30} />
-      <div 
-        className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none animate-pulse-glow" 
-        aria-hidden="true" 
+      <div
+        className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none animate-pulse-glow"
+        aria-hidden="true"
       />
-      <div 
-        className="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/15 blur-3xl pointer-events-none animate-pulse-glow" 
-        style={{ animationDelay: "2s" }} 
-        aria-hidden="true" 
+      <div
+        className="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/15 blur-3xl pointer-events-none animate-pulse-glow"
+        style={{ animationDelay: "2s" }}
+        aria-hidden="true"
       />
 
       {/* Header Container */}
@@ -66,7 +66,7 @@ export default function RegisterPage() {
 
       {/* Registration Card */}
       <div className="sm:mx-auto sm:w-full sm:max-w-2xl relative z-10">
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-2xl rounded-3xl border border-slate-100 backdrop-blur-sm">
+        <div className="liquid-glass-elevated py-8 px-6 sm:px-10 rounded-[28px] animate-in zoom-in-95">
           <Suspense
             fallback={
               <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-500">

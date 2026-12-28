@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CourseCard } from "@/components/course/CourseCard";
 import { CourseCatalogFilters } from "@/components/course/CourseCatalogFilters";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { isValidLearningType, normalizeLearningType } from "@/lib/course-types";
 import { BookOpen, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ interface CoursesPageProps {
   searchParams: Promise<{
     category?: string;
     level?: string;
+    type?: string;
     q?: string;
     page?: string;
     sort?: string;
@@ -36,6 +38,9 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   const params = await searchParams;
   const categorySlug = params.category;
   const levelParam = params.level;
+  const typeParam = isValidLearningType(params.type)
+    ? normalizeLearningType(params.type)
+    : undefined;
   const searchQuery = params.q;
   const sortParam = params.sort || "newest";
   const pricingParam = params.pricing;
@@ -50,6 +55,10 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
 
   if (levelParam) {
     where.level = levelParam.toUpperCase();
+  }
+
+  if (typeParam) {
+    where.learningType = typeParam;
   }
 
   if (pricingParam === "free") {
@@ -85,6 +94,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
         subtitle: true,
         price: true,
         level: true,
+        learningType: true,
         thumbnail: true,
         category: { select: { name: true, slug: true } },
         instructor: { select: { name: true, avatar: true } },
@@ -113,6 +123,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
     sp.set("page", String(pageNum));
     if (categorySlug) sp.set("category", categorySlug);
     if (levelParam) sp.set("level", levelParam);
+    if (typeParam) sp.set("type", typeParam);
     if (searchQuery) sp.set("q", searchQuery);
     if (sortParam && sortParam !== "newest") sp.set("sort", sortParam);
     if (pricingParam) sp.set("pricing", pricingParam);
@@ -149,6 +160,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           categories={categories}
           activeCategory={categorySlug}
           activeLevel={levelParam}
+          activeType={typeParam}
           activeQuery={searchQuery || ""}
           activeSort={sortParam}
           activePricing={pricingParam}

@@ -108,7 +108,7 @@ export function CertificateGalleryClient({
           </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="liquid-glass p-6 rounded-[24px] flex items-center justify-between">
           <div>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -121,12 +121,12 @@ export function CertificateGalleryClient({
               256-bit instant QR validation
             </div>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-500/12 text-emerald-600 flex items-center justify-center border border-emerald-500/15 shadow-xs">
             <ShieldCheck className="w-7 h-7" />
           </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="liquid-glass p-6 rounded-[24px] flex items-center justify-between">
           <div>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-[#FF6B00]" />
@@ -139,7 +139,7 @@ export function CertificateGalleryClient({
               Complete modules to unlock next diploma
             </div>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center border border-orange-100 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center border border-orange-500/15 shadow-xs">
             <BookOpen className="w-7 h-7" />
           </div>
         </div>
@@ -479,11 +479,11 @@ export function CertificateGalleryClient({
       {/* Certificate Modal Viewer */}
       {selectedCert && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 liquid-glass-backdrop flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-5xl w-full shadow-2xl overflow-hidden border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200"
+            className="liquid-glass-elevated rounded-[28px] max-w-5xl w-full overflow-hidden relative animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Controls */}

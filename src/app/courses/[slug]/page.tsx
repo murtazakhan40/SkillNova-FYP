@@ -6,19 +6,20 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { 
-  Star, 
-  BookOpen, 
-  Award, 
-  CheckCircle2, 
-  PlayCircle, 
-  HelpCircle, 
+import {
+  Star,
+  BookOpen,
+  Award,
+  CheckCircle2,
+  PlayCircle,
+  HelpCircle,
   Lock,
   Sparkles
 } from "lucide-react";
 import { formatPrice, formatDate } from "@/lib/utils";
 import { CourseEnrollmentButton } from "@/components/enrollment/CourseEnrollmentButton";
 import { submitCourseReview } from "@/app/actions/learning";
+import { isAdmissionRequired, getAdmissionStatusMeta } from "@/lib/admissions";
 
 interface CourseDetailPageProps {
   params: Promise<{
@@ -87,7 +88,15 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     where: { slug },
     include: {
       category: true,
-      instructor: true,
+      instructor: {
+        select: {
+          id: true,
+          name: true,
+          avatar: true,
+          headline: true,
+          bio: true,
+        },
+      },
       sections: {
         orderBy: { order: "asc" },
         include: {
@@ -124,6 +133,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
   let isAllCleared = false;
 
   let fullStudentUser = null;
+  let latestAdmission: { status: string; applicationCode: string } | null = null;
   if (user) {
     fullStudentUser = await db.user.findUnique({
       where: { id: user.id },
@@ -139,15 +149,23 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
       },
     });
 
-    const enrollment = await db.enrollment.findUnique({
-      where: {
-        userId_courseId: {
-          userId: user.id,
-          courseId: course.id,
+    const [enrollment, admission] = await Promise.all([
+      db.enrollment.findUnique({
+        where: {
+          userId_courseId: {
+            userId: user.id,
+            courseId: course.id,
+          },
         },
-      },
-    });
+      }),
+      db.admissionApplication.findFirst({
+        where: { userId: user.id, courseId: course.id },
+        select: { status: true, applicationCode: true },
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
     isEnrolled = !!enrollment;
+    latestAdmission = admission;
 
     if (isEnrolled) {
       const allLessonIds = course.sections.flatMap((s) => s.lessons.map((l) => l.id));
@@ -191,9 +209,9 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
   const avgRating =
     course.reviews.length > 0
       ? (
-          course.reviews.reduce((acc, r) => acc + r.rating, 0) /
-          course.reviews.length
-        ).toFixed(1)
+        course.reviews.reduce((acc, r) => acc + r.rating, 0) /
+        course.reviews.length
+      ).toFixed(1)
       : "5.0";
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://skillnovaacademy.com";
@@ -230,14 +248,14 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     educationalCredentialAwarded: "SkillNova Verified Digital Certificate",
     ...(course.reviews.length > 0
       ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: avgRating,
-            reviewCount: course.reviews.length,
-            bestRating: "5",
-            worstRating: "1",
-          },
-        }
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: avgRating,
+          reviewCount: course.reviews.length,
+          bestRating: "5",
+          worstRating: "1",
+        },
+      }
       : {}),
   };
 
@@ -681,26 +699,58 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   <span className="text-3xl font-heading font-extrabold text-[#0B1B3D]">
                     {course.price > 0 ? formatPrice(course.price) : "Free Access"}
                   </span>
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-md border ${
-                    course.price > 0
+                  <span className={`text-xs font-bold px-2.5 py-1 rounded-md border ${course.price > 0
                       ? "text-emerald-700 bg-emerald-50 border-emerald-200"
                       : "text-blue-700 bg-blue-50 border-blue-200"
-                  }`}>
+                    }`}>
                     {course.price > 0 ? "Full Academic License" : "Free Foundation Track"}
                   </span>
                 </div>
 
-                <CourseEnrollmentButton
-                  course={{
-                    id: course.id,
-                    title: course.title,
-                    slug: course.slug,
-                    price: course.price,
-                    firstLessonId: course.sections[0]?.lessons[0]?.id || "",
-                  }}
-                  currentUser={fullStudentUser}
-                  isEnrolled={isEnrolled}
-                />
+                {!isEnrolled && isAdmissionRequired(course.learningType) ? (
+                  <div className="space-y-3">
+                    {latestAdmission?.status === "PENDING" ? (
+                      <Link
+                        href="/dashboard/student/admissions"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-md text-sm transition-all"
+                      >
+                        <span>Application Pending • Track Status</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/dashboard/student/admissions?course=${course.slug}`}
+                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white shadow-lg shadow-orange-500/25 btn-lift text-sm transition-all"
+                      >
+                        <Sparkles className="w-4 h-4" />
+                        <span>
+                          {latestAdmission?.status === "REJECTED"
+                            ? "Reapply for Admission"
+                            : "Apply for Admission"}
+                        </span>
+                      </Link>
+                    )}
+                    {latestAdmission && (
+                      <div className={`text-center text-[11px] font-bold px-3 py-1.5 rounded-lg border ${getAdmissionStatusMeta(latestAdmission.status).badgeClass}`}>
+                        Status: {getAdmissionStatusMeta(latestAdmission.status).label} ({latestAdmission.applicationCode})
+                      </div>
+                    )}
+                    <p className="text-[11px] text-center text-slate-500">
+                      CNIC / B-Form & document verification required for {course.learningType === "ONLINE" ? "Online Live" : "Practical Lab"} cohorts.
+                    </p>
+                  </div>
+                ) : (
+                  <CourseEnrollmentButton
+                    course={{
+                      id: course.id,
+                      title: course.title,
+                      slug: course.slug,
+                      price: course.price,
+                      firstLessonId: course.sections[0]?.lessons[0]?.id || "",
+                    }}
+                    currentUser={fullStudentUser}
+                    isEnrolled={isEnrolled}
+                  />
+                )}
 
                 {/* Features included */}
                 <div className="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-600">

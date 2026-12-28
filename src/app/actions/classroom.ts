@@ -11,11 +11,12 @@ import { evaluateAndIssueCertificate } from "@/lib/certificates";
 // File upload constraints
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 Megabytes
 
+// Strictly disallow SVG (stored XSS vector) in lesson & assignment file uploads
 const ALLOWED_FILE_EXTENSIONS = new Set([
   ".pdf", ".zip", ".rar", ".7z", ".tar", ".gz",
   ".doc", ".docx", ".txt", ".md", ".json", ".csv",
   ".py", ".js", ".ts", ".tsx", ".jsx", ".java", ".cpp", ".c", ".cs",
-  ".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ipynb",
+  ".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".ipynb",
 ]);
 
 const DISALLOWED_DANGEROUS_EXTENSIONS = new Set([
@@ -41,11 +42,21 @@ function sanitizeText(raw: string): string {
     .trim();
 }
 
-/**
- * -----------------------------------------------------------------------------
- * 1. ASSIGNMENTS: Student Submits Solution
- * -----------------------------------------------------------------------------
- */
+function sanitizeEmbedUrl(rawUrl: string | null | undefined): string | null {
+  if (!rawUrl || !rawUrl.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:") {
+      throw new Error("Video embed URL must use secure HTTPS protocol.");
+    }
+    return parsed.toString();
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("HTTPS")) {
+      throw err;
+    }
+    throw new Error("Please enter a valid HTTPS video embed URL.");
+  }
+}
 export async function submitAssignmentAction(formData: FormData) {
   const user = await requireAuth();
 
@@ -95,16 +106,19 @@ export async function submitAssignmentAction(formData: FormData) {
     }
 
     const safeName = sanitizeFileName(file.name);
-    const storageDir = path.join(process.cwd(), "uploads", "assignments", assignmentId);
+    const storageDir = path.resolve(process.cwd(), "uploads", "assignments", assignment.id);
     await fs.mkdir(storageDir, { recursive: true });
 
     const storedFileName = `${user.id}_${Date.now()}_${safeName}`;
-    const destinationPath = path.join(storageDir, storedFileName);
+    const destinationPath = path.resolve(storageDir, storedFileName);
+    if (!destinationPath.startsWith(storageDir + path.sep)) {
+      throw new Error("Security Violation: Invalid file destination.");
+    }
 
     const buffer = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(destinationPath, buffer);
 
-    fileUrl = `/uploads/assignments/${assignmentId}/${storedFileName}`;
+    fileUrl = `/uploads/assignments/${assignment.id}/${storedFileName}`;
     fileName = safeName;
     fileSize = file.size;
   }
@@ -304,11 +318,14 @@ export async function uploadLessonResourceAction(formData: FormData) {
   }
 
   const safeFileName = sanitizeFileName(file.name);
-  const storageDir = path.join(process.cwd(), "uploads", "resources", lessonId);
+  const storageDir = path.resolve(process.cwd(), "uploads", "resources", lesson.id);
   await fs.mkdir(storageDir, { recursive: true });
 
   const storedFileName = `${Date.now()}_${safeFileName}`;
-  const destinationPath = path.join(storageDir, storedFileName);
+  const destinationPath = path.resolve(storageDir, storedFileName);
+  if (!destinationPath.startsWith(storageDir + path.sep)) {
+    throw new Error("Security Violation: Invalid resource destination.");
+  }
 
   const buffer = Buffer.from(await file.arrayBuffer());
   await fs.writeFile(destinationPath, buffer);
@@ -319,7 +336,7 @@ export async function uploadLessonResourceAction(formData: FormData) {
     data: {
       title,
       fileName: safeFileName,
-      fileUrl: `/uploads/resources/${lessonId}/${storedFileName}`,
+      fileUrl: `/uploads/resources/${lesson.id}/${storedFileName}`,
       fileSize: file.size,
       fileType: file.type || "application/octet-stream",
       lessonId,
@@ -365,7 +382,7 @@ export async function deleteLessonResourceAction(resourceId: string) {
     const uploadsRoot = path.resolve(process.cwd(), "uploads");
     const relativePath = resource.fileUrl.replace(/^\/?uploads\/?/, "");
     const filePath = path.resolve(uploadsRoot, relativePath);
-    if (filePath.startsWith(uploadsRoot)) {
+    if (filePath.startsWith(uploadsRoot + path.sep)) {
       await fs.unlink(filePath);
     }
   } catch {
@@ -440,7 +457,7 @@ export async function postLessonDiscussionAction(formData: FormData) {
  * -----------------------------------------------------------------------------
  */
 export async function reportLessonDiscussionAction(discussionId: string) {
-  await requireAuth();
+  const user = await requireAuth();
 
   const discussion = await db.lessonDiscussion.findUnique({
     where: { id: discussionId },
@@ -457,6 +474,11 @@ export async function reportLessonDiscussionAction(discussionId: string) {
 
   if (!discussion) {
     throw new Error("Discussion entry not found.");
+  }
+
+  // Enforce enrollment, course instructor, or admin authorization
+  if (user.role !== "ADMIN" && discussion.lesson.section.course.instructorId !== user.id) {
+    await requireCourseEnrollment(user.id, discussion.lesson.section.course.id);
   }
 
   await db.lessonDiscussion.update({
@@ -793,7 +815,7 @@ export async function createCourseLessonAction(
 
   const title = sanitizeText(titleRaw);
   const duration = durationRaw || "10 mins";
-  const videoUrl = videoUrlRaw || null;
+  const videoUrl = sanitizeEmbedUrl(videoUrlRaw);
   const content = contentRaw ? sanitizeText(contentRaw) : null;
   const nextOrder = section.lessons.length + 1;
 

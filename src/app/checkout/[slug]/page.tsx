@@ -7,6 +7,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CheckoutClient } from "@/components/checkout/CheckoutClient";
 import { initiateCourseOrderAction } from "@/app/actions/checkout";
+import { getPaymentAccounts } from "@/lib/manual-payments";
+import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Secure Checkout | SkillNova Academy",
@@ -59,6 +61,23 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   // Retrieve or create canonical order with database price
   const orderData = await initiateCourseOrderAction(course.id);
 
+  // Fetch latest manual payment submission for this order (if any)
+  const latestSubmission = await db.manualPayment.findFirst({
+    where: { orderId: orderData.orderId, userId: user.id },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      method: true,
+      transactionId: true,
+      senderName: true,
+      status: true,
+      adminNote: true,
+      createdAt: true,
+    },
+  });
+
+  const accounts = getPaymentAccounts();
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <Navbar />
@@ -84,6 +103,20 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
             name: user.name,
             email: user.email,
           }}
+          accounts={accounts}
+          latestSubmission={
+            latestSubmission
+              ? {
+                  id: latestSubmission.id,
+                  method: latestSubmission.method,
+                  transactionId: latestSubmission.transactionId,
+                  senderName: latestSubmission.senderName,
+                  status: latestSubmission.status,
+                  adminNote: latestSubmission.adminNote,
+                  createdAtLabel: formatDate(latestSubmission.createdAt),
+                }
+              : null
+          }
         />
       </main>
 

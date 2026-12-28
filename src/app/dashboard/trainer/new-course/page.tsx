@@ -48,9 +48,69 @@ export default async function NewCoursePage() {
           </p>
         </div>
 
-        {/* Form Card */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-xs">
+            {/* Form Card */}
+        <div className="liquid-glass rounded-[28px] p-6 sm:p-8">
           <form action={createCourseAction} className="space-y-6">
+            {/* Course Learning Type Selector */}
+            <div>
+              <label className="block text-xs font-bold text-[#0B1B3D] mb-2">
+                Course Delivery Type *
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label className="cursor-pointer rounded-2xl p-3.5 border border-slate-200/80 bg-white/75 hover:bg-white transition-all has-[:checked]:border-[#FF6B00] has-[:checked]:bg-orange-50/70 has-[:checked]:shadow-sm flex items-start gap-2.5">
+                  <input
+                    type="radio"
+                    name="learningType"
+                    value="ONLINE"
+                    className="mt-0.5 accent-[#FF6B00]"
+                  />
+                  <div>
+                    <span className="text-xs font-bold text-[#0B1B3D] block">
+                      Online (Live)
+                    </span>
+                    <span className="text-[11px] text-slate-500 leading-snug block mt-0.5">
+                      Scheduled live classes & real-time Q&amp;A.
+                    </span>
+                  </div>
+                </label>
+
+                <label className="cursor-pointer rounded-2xl p-3.5 border border-slate-200/80 bg-white/75 hover:bg-white transition-all has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/70 has-[:checked]:shadow-sm flex items-start gap-2.5">
+                  <input
+                    type="radio"
+                    name="learningType"
+                    value="RECORDED"
+                    defaultChecked
+                    className="mt-0.5 accent-blue-600"
+                  />
+                  <div>
+                    <span className="text-xs font-bold text-[#0B1B3D] block">
+                      Recorded
+                    </span>
+                    <span className="text-[11px] text-slate-500 leading-snug block mt-0.5">
+                      Self-paced HD lectures & quizzes 24/7.
+                    </span>
+                  </div>
+                </label>
+
+                <label className="cursor-pointer rounded-2xl p-3.5 border border-slate-200/80 bg-white/75 hover:bg-white transition-all has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/70 has-[:checked]:shadow-sm flex items-start gap-2.5">
+                  <input
+                    type="radio"
+                    name="learningType"
+                    value="PRACTICAL"
+                    className="mt-0.5 accent-emerald-600"
+                  />
+                  <div>
+                    <span className="text-xs font-bold text-[#0B1B3D] block">
+                      Practical (In-Person)
+                    </span>
+                    <span className="text-[11px] text-slate-500 leading-snug block mt-0.5">
+                      Hands-on campus labs & project reviews.
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
             {/* Course Title */}
             <div>
               <label className="block text-xs font-bold text-[#0B1B3D] mb-1.5">

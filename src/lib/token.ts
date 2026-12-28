@@ -4,12 +4,13 @@ export interface SessionUser {
   id: string;
   name: string;
   email: string;
-  role: "STUDENT" | "TRAINER" | "ADMIN";
+  role: "STUDENT" | "TRAINER" | "ADMIN" | "PARENT";
   avatar?: string | null;
   headline?: string | null;
   phone?: string | null;
   age?: number | null;
   parentEmail?: string | null;
+  sessionVersion?: number;
 }
 
 export interface SessionPayload extends SessionUser {
@@ -117,7 +118,7 @@ export function verifySessionToken(token: string | null | undefined): SessionUse
     }
 
     // Verify role integrity
-    if (!["STUDENT", "TRAINER", "ADMIN"].includes(payload.role)) {
+    if (!["STUDENT", "TRAINER", "ADMIN", "PARENT"].includes(payload.role)) {
       return null;
     }
 
@@ -129,6 +130,9 @@ export function verifySessionToken(token: string | null | undefined): SessionUse
       avatar: payload.avatar,
       headline: payload.headline,
       phone: payload.phone,
+      age: payload.age,
+      parentEmail: payload.parentEmail,
+      sessionVersion: payload.sessionVersion ?? 1,
     };
   } catch {
     return null;

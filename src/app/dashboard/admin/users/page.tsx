@@ -20,12 +20,31 @@ export default async function AdminUsersPage() {
     getAdminNotifications(),
     db.user.findMany({
       orderBy: { createdAt: "desc" },
-      include: {
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        avatar: true,
+        headline: true,
+        bio: true,
+        phone: true,
+        age: true,
+        parentName: true,
+        parentEmail: true,
+        parentPhone: true,
+        parentRelationship: true,
+        trainerApprovalStatus: true,
+        createdAt: true,
         enrollments: {
-          include: { course: true },
+          select: {
+            id: true,
+            progress: true,
+            course: { select: { id: true, title: true } },
+          },
         },
-        certificates: true,
-        coursesTaught: true,
+        certificates: { select: { id: true } },
+        coursesTaught: { select: { id: true } },
       },
     }),
   ]);
@@ -44,6 +63,7 @@ export default async function AdminUsersPage() {
     parentEmail: u.parentEmail,
     parentPhone: u.parentPhone,
     parentRelationship: u.parentRelationship,
+    trainerApprovalStatus: u.trainerApprovalStatus,
     createdAt: formatDate(u.createdAt),
     enrollmentsCount: u.enrollments.length,
     certificatesCount: u.certificates.length,

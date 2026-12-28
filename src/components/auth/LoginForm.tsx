@@ -132,9 +132,9 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
         <div>
           <label 
             htmlFor={emailInputId} 
-            className="block text-xs font-heading font-bold text-slate-700 mb-1.5"
+            className="block text-xs font-heading font-bold text-[#0B1B3D] mb-1.5"
           >
-            Institutional / Personal Email
+            Email Address
           </label>
           <div className="relative">
             <Mail 
@@ -264,12 +264,12 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center liquid-glass-backdrop p-4 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
           aria-labelledby="forgot-modal-title"
         >
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 relative">
+          <div className="liquid-glass-elevated rounded-[26px] max-w-sm w-full p-6 relative animate-in zoom-in-95">
             <button
               onClick={() => {
                 setShowForgotModal(false);

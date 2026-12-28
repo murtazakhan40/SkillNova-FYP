@@ -2,15 +2,15 @@ import React from "react";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { SkillNovaLogo } from "@/components/brand/SkillNovaLogo";
-import { 
-  BookOpen, 
-  Sparkles, 
+import {
+  Sparkles,
   LogOut,
   LayoutDashboard,
-  ShieldCheck
 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
+import { DesktopNavLinks } from "@/components/layout/DesktopNavLinks";
+import { PreferencesToggle } from "@/components/layout/PreferencesToggle";
 
 export async function Navbar() {
   const user = await getCurrentUser();
@@ -23,50 +23,24 @@ export async function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 w-full overflow-x-clip bg-white/82 backdrop-blur-2xl saturate-180 border-b border-white/80 shadow-[0_8px_32px_-8px_rgba(11,27,61,0.08)] transition-all">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand Logo */}
         <div className="flex-shrink-0">
           <SkillNovaLogo size="md" />
         </div>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
-          <Link
-            href="/"
-            className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
-          >
-            <span>Home</span>
-          </Link>
-          <Link
-            href="/courses"
-            className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
-          >
-            <BookOpen className="w-4 h-4 text-slate-400 group-hover:text-[#FF6B00]" />
-            <span>Explore Courses</span>
-          </Link>
-          <Link
-            href="/verify"
-            className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
-          >
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Verify Credential</span>
-          </Link>
-          <Link
-            href="/about"
-            className="py-1 flex items-center gap-1.5 transition-colors duration-200 hover:text-[#0B1B3D] relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
-          >
-            <span>About Academy</span>
-          </Link>
-        </nav>
+        {/* Desktop Liquid Glass Segmented Navigation Pill with Active Highlight */}
+        <DesktopNavLinks />
 
         {/* Right CTA / User Status */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <PreferencesToggle />
           {user ? (
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2.5">
               <Link
                 href={getDashboardLink()}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] btn-lift shadow-sm border border-slate-700/50"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] btn-lift shadow-md shadow-slate-900/15 border border-white/15 whitespace-nowrap"
               >
                 <LayoutDashboard className="w-4 h-4 text-[#FF6B00]" />
                 <span>
@@ -78,8 +52,8 @@ export async function Navbar() {
                 </span>
               </Link>
 
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-                <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-[#0B1B3D] font-bold border border-slate-200 text-sm overflow-hidden shadow-sm">
+              <div className="flex items-center gap-1.5 p-1 rounded-full liquid-glass-pill">
+                <div className="w-8 h-8 rounded-full bg-amber-400/90 flex items-center justify-center text-[#0B1B3D] font-extrabold text-xs overflow-hidden shadow-xs ring-1 ring-white">
                   {user.avatar ? (
                     <img
                       src={user.avatar}
@@ -87,7 +61,7 @@ export async function Navbar() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    user.name.charAt(0)
+                    user.name.charAt(0).toUpperCase()
                   )}
                 </div>
 
@@ -95,7 +69,7 @@ export async function Navbar() {
                   <button
                     type="submit"
                     title="Sign Out"
-                    className="p-2 text-slate-400 hover:text-red-600 transition-colors rounded-lg hover:bg-slate-100 cursor-pointer"
+                    className="p-2 text-slate-500 hover:text-red-600 transition-colors rounded-full hover:bg-white/90 cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -103,24 +77,24 @@ export async function Navbar() {
               </div>
             </div>
           ) : (
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2">
               <Link
                 href="/login"
-                className="text-sm font-bold text-slate-700 hover:text-[#0B1B3D] px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-all"
+                className="text-xs font-bold text-slate-700 hover:text-[#0B1B3D] px-3.5 py-2 rounded-full hover:bg-slate-900/[0.05] transition-all whitespace-nowrap"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 text-sm font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white px-5 py-2.5 rounded-xl shadow-md shadow-orange-500/25 btn-lift group"
+                className="inline-flex items-center gap-1.5 text-xs font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white px-4 py-2.5 rounded-full shadow-lg shadow-orange-500/25 btn-lift group border border-orange-300/40 whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
-                <span>Enroll Free</span>
+                <Sparkles className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" />
+                <span>Apply Now</span>
               </Link>
             </div>
           )}
 
-          {/* Mobile Hamburger Drawer */}
+          {/* Mobile & Tablet Hamburger Drawer */}
           <MobileNavMenu
             user={user ? { name: user.name, role: user.role } : null}
             dashboardLink={getDashboardLink()}

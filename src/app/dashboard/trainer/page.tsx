@@ -40,6 +40,7 @@ export default async function TrainerDashboardPage() {
         headline: true,
         bio: true,
         phone: true,
+        trainerApprovalStatus: true,
       },
     }),
     db.course.findMany({
@@ -100,9 +101,85 @@ export default async function TrainerDashboardPage() {
     dbUser?.headline ||
     `Instruction: Lead Instructor · Systems & Web Engineering · ${courses.length} Active Curricula`;
 
+  const trainerApprovalStatus = isAdmin ? "APPROVED" : dbUser?.trainerApprovalStatus || "APPROVED";
+
   return (
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
+        {/* Trainer Admin Approval Status Banner */}
+        {!isAdmin && trainerApprovalStatus !== "APPROVED" && (
+          <div
+            role="status"
+            className={`p-5 rounded-3xl border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs ${
+              trainerApprovalStatus === "REJECTED"
+                ? "bg-rose-50 border-rose-200 text-rose-900"
+                : "bg-amber-50 border-amber-200 text-amber-950"
+            }`}
+          >
+            <div>
+              <div className="font-extrabold">
+                {trainerApprovalStatus === "REJECTED"
+                  ? "Trainer Application Declined"
+                  : "Trainer Account Pending Admin Approval"}
+              </div>
+              <p className="mt-1 opacity-90">
+                {trainerApprovalStatus === "REJECTED"
+                  ? "Your trainer application was not approved. Please contact SkillNova administration if you believe this is an error."
+                  : "An administrator is reviewing your faculty profile. Once approved, you will be able to create courses, schedule live Zoom/Meet classes, and host practical lab sessions."}
+              </p>
+            </div>
+            <span
+              className={`px-3 py-1 rounded-full text-[11px] font-bold border shrink-0 w-fit ${
+                trainerApprovalStatus === "REJECTED"
+                  ? "bg-rose-100 border-rose-300 text-rose-800"
+                  : "bg-amber-100 border-amber-300 text-amber-900"
+              }`}
+            >
+              {trainerApprovalStatus}
+            </span>
+          </div>
+        )}
+
+        {/* Quick Action Shortcuts */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <Link
+            href="/dashboard/trainer/new-course"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <PlusCircle className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Create New Course</div>
+              <div className="text-[11px] text-slate-500">Online, Recorded, or Practical</div>
+            </div>
+          </Link>
+          <Link
+            href="/dashboard/trainer/live-classes"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#0B1B3D]/10 text-[#0B1B3D] flex items-center justify-center shrink-0">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Live Classes</div>
+              <div className="text-[11px] text-slate-500">Zoom / Meet &amp; attendance</div>
+            </div>
+          </Link>
+          <Link
+            href="/dashboard/trainer/practicals"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <Users className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Practical Labs</div>
+              <div className="text-[11px] text-slate-500">Venues, seats &amp; attendance</div>
+            </div>
+          </Link>
+        </div>
+
         {/* =================================================================== */}
         {/* TOP ROW: Profile completion (left) + Pending actions (right)        */}
         {/* =================================================================== */}
@@ -131,54 +208,53 @@ export default async function TrainerDashboardPage() {
         </div>
 
         {/* =================================================================== */}
-        {/* QUICK METRICS OVERVIEW (Clean Pill Style)                           */}
-        {/* =================================================================== */}
+        {/* QUICK METRICS OVERVIEW (Liquid Glass Pill Style) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Active Curricula</div>
+              <div className="text-[11px] font-bold text-slate-500">Active Curricula</div>
               <div className="text-xl font-black text-[#0B1B3D]">{courses.length}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Enrolled Students</div>
+              <div className="text-[11px] font-bold text-slate-500">Enrolled Students</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.enrolledLearnersCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Pending Reviews</div>
+              <div className="text-[11px] font-bold text-slate-500">Pending Reviews</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.pendingReviewsCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/15 text-amber-600 flex items-center justify-center">
               <HelpCircle className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Certified Graduates</div>
+              <div className="text-[11px] font-bold text-slate-500">Certified Graduates</div>
               <div className="text-xl font-black text-emerald-600">{analytics.completedGraduatesCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
         </div>
 
         {/* =================================================================== */}
-        {/* BOTTOM ROW: Course Programs Table (Matching Screenshot Style)       */}
+        {/* BOTTOM ROW: Course Programs Table                                   */}
         {/* =================================================================== */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6">
+        <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
               My courses & programs
@@ -276,7 +352,7 @@ export default async function TrainerDashboardPage() {
                         <td className="py-4 pl-4 text-right whitespace-nowrap">
                           <Link
                             href="/dashboard/trainer/courses"
-                            className="text-xs font-bold text-[#6D28D9] hover:text-[#5B21B6] hover:underline"
+                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
                           >
                             Manage
                           </Link>

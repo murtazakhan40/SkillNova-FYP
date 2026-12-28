@@ -87,7 +87,7 @@ export function ProfileCompletionCard({
       : "Governance: Lead Administrator · System Security & Verification · Clearance Level 1");
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6 flex flex-col justify-between">
+    <div className="liquid-glass rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_18px_40px_-14px_rgba(11,27,61,0.14)]">
       <div>
         {/* Card Header Title */}
         <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight mb-5">

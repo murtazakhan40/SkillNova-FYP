@@ -17,7 +17,8 @@ import {
   AlertCircle,
   Heart
 } from "lucide-react";
-import { updateUserRoleAction } from "@/app/actions/admin";
+import { updateUserRoleAction, reviewTrainerApprovalAction } from "@/app/actions/admin";
+import { getTrainerApprovalMeta } from "@/lib/trainer-approval";
 
 export interface UserDirectoryItem {
   id: string;
@@ -33,6 +34,7 @@ export interface UserDirectoryItem {
   parentEmail?: string | null;
   parentPhone?: string | null;
   parentRelationship?: string | null;
+  trainerApprovalStatus?: string | null;
   createdAt: string;
   enrollmentsCount: number;
   certificatesCount: number;
@@ -122,6 +124,25 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
     }
   };
 
+  const handleTrainerApproval = async (userItem: UserDirectoryItem, decision: "APPROVED" | "REJECTED") => {
+    setIsUpdating(true);
+    setToast(null);
+    try {
+      await reviewTrainerApprovalAction(userItem.id, decision);
+      setToast({
+        type: "success",
+        message: `Trainer ${userItem.name} has been ${decision === "APPROVED" ? "approved" : "rejected"}.`,
+      });
+    } catch (err: unknown) {
+      setToast({
+        type: "error",
+        message: err instanceof Error ? err.message : "Failed to update trainer approval status.",
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Toast Feedback */}
@@ -159,6 +180,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
             <input
               type="text"
               value={searchQuery}
+              aria-label="Search users by name, email, or title"
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
@@ -299,9 +321,20 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                       </td>
 
                       <td className="py-4 px-6">
-                        <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${roleBadgeClass}`}>
-                          {u.role}
-                        </span>
+                        <div className="flex flex-col items-start gap-1">
+                          <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${roleBadgeClass}`}>
+                            {u.role}
+                          </span>
+                          {u.role === "TRAINER" && u.trainerApprovalStatus && u.trainerApprovalStatus !== "APPROVED" && (
+                            <span
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                                getTrainerApprovalMeta(u.trainerApprovalStatus).badgeClass
+                              }`}
+                            >
+                              {getTrainerApprovalMeta(u.trainerApprovalStatus).label}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       <td className="py-4 px-6 text-[11px] text-slate-500">
@@ -323,11 +356,34 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                       </td>
 
                       <td className="py-4 px-6 text-right">
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center justify-end gap-2 flex-wrap">
+                          {u.role === "TRAINER" && u.trainerApprovalStatus === "PENDING" && (
+                            <>
+                              <button
+                                type="button"
+                                disabled={isUpdating}
+                                onClick={() => handleTrainerApproval(u, "APPROVED")}
+                                aria-label={`Approve trainer ${u.name}`}
+                                className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer disabled:opacity-50"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isUpdating}
+                                onClick={() => handleTrainerApproval(u, "REJECTED")}
+                                aria-label={`Reject trainer ${u.name}`}
+                                className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors cursor-pointer disabled:opacity-50"
+                              >
+                                Reject
+                              </button>
+                            </>
+                          )}
                           <button
                             type="button"
                             onClick={() => setInspectUser(u)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                            aria-label={`Inspect ${u.name}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5 text-slate-400" />
                             <span>Inspect</span>
@@ -336,6 +392,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                           {/* Role Selection Dropdown */}
                           <select
                             value={u.role}
+                            aria-label={`Change role for ${u.name}`}
                             onChange={(e) => {
                               const newRole = e.target.value;
                               if (newRole !== u.role) {

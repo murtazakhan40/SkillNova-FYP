@@ -1,5 +1,6 @@
 "use server";
 
+import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
@@ -10,6 +11,35 @@ import {
 import { db } from "@/lib/db";
 import { evaluateAndIssueCertificate } from "@/lib/certificates";
 import { sendParentAcademicReport } from "@/lib/parent-reports";
+import { normalizeLearningType } from "@/lib/course-types";
+
+const DEFAULT_COURSE_THUMBNAIL =
+  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800";
+
+function sanitizeSafeImageUrl(raw: string | null | undefined, fallback: string): string {
+  if (!raw || !raw.trim()) return fallback;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+  } catch {
+    // Fall through to fallback
+  }
+  return fallback;
+}
+
+function sanitizeReviewText(raw: string): string {
+  return raw
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
+    .replace(/javascript:/gi, "")
+    .trim();
+}
 
 /**
  * Mark a lesson as completed, calculate course progress, and auto-issue certificate at 100%.
@@ -287,8 +317,11 @@ export async function submitCourseReview(formData: FormData) {
 
   const courseId = formData.get("courseId") as string;
   const courseSlug = formData.get("courseSlug") as string;
-  const rating = parseInt(formData.get("rating") as string, 10) || 5;
-  const comment = (formData.get("comment") as string)?.trim();
+  const parsedRating = parseInt(formData.get("rating") as string, 10);
+  const rating = Number.isFinite(parsedRating)
+    ? Math.max(1, Math.min(5, parsedRating))
+    : 5;
+  const comment = sanitizeReviewText((formData.get("comment") as string) || "");
 
   if (!courseId || !comment) {
     return;
@@ -327,26 +360,45 @@ export async function submitCourseReview(formData: FormData) {
 export async function createCourseAction(formData: FormData): Promise<void> {
   const user = await requireRole(["TRAINER", "ADMIN"]);
 
+  if (user.role === "TRAINER") {
+    const dbTrainer = await db.user.findUnique({
+      where: { id: user.id },
+      select: { trainerApprovalStatus: true },
+    });
+    if (dbTrainer?.trainerApprovalStatus !== "APPROVED") {
+      redirect("/dashboard/trainer?approval=pending");
+    }
+  }
+
   const title = (formData.get("title") as string)?.trim();
   const subtitle = (formData.get("subtitle") as string)?.trim();
   const description = (formData.get("description") as string)?.trim();
   const categoryId = formData.get("categoryId") as string;
-  const level = (formData.get("level") as string) || "BEGINNER";
-  const price = parseFloat(formData.get("price") as string) || 0;
-  const thumbnail =
-    (formData.get("thumbnail") as string) ||
-    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800";
+  const rawLevel = ((formData.get("level") as string) || "BEGINNER").toUpperCase();
+  const level = ["BEGINNER", "INTERMEDIATE", "ADVANCED"].includes(rawLevel)
+    ? rawLevel
+    : "BEGINNER";
+  const learningType = normalizeLearningType(
+    formData.get("learningType") as string,
+    "RECORDED"
+  );
+  const parsedPrice = parseFloat(formData.get("price") as string);
+  const price = Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0;
+  const thumbnail = sanitizeSafeImageUrl(
+    formData.get("thumbnail") as string,
+    DEFAULT_COURSE_THUMBNAIL
+  );
 
   if (!title || !description || !categoryId) {
     return;
   }
 
-  // Generate unique slug
+  // Generate unique slug with cryptographic randomness
   const baseSlug = title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  const slug = `${baseSlug}-${Math.random().toString(36).substring(2, 6)}`;
+  const slug = `${baseSlug}-${crypto.randomBytes(3).toString("hex")}`;
 
   // Create course with default introductory section and lesson
   const newCourse = await db.course.create({
@@ -357,6 +409,7 @@ export async function createCourseAction(formData: FormData): Promise<void> {
       description,
       price,
       level,
+      learningType,
       thumbnail,
       published: true,
       instructorId: user.id,
@@ -371,7 +424,7 @@ export async function createCourseAction(formData: FormData): Promise<void> {
                 title: "Welcome to the Course & Environment Setup",
                 duration: "12 mins",
                 content: "Detailed walkthrough of course tools, repositories, and learning objectives.",
-                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                videoUrl: null,
                 isFree: true,
                 order: 1,
               },
@@ -508,8 +561,17 @@ export async function updateCourseDetailsAction(courseId: string, formData: Form
   const title = (formData.get("title") as string)?.trim();
   const subtitle = (formData.get("subtitle") as string)?.trim() || null;
   const description = (formData.get("description") as string)?.trim();
-  const level = (formData.get("level") as string) || course.level;
-  const price = parseFloat(formData.get("price") as string) || course.price;
+  const rawLevel = ((formData.get("level") as string) || course.level).toUpperCase();
+  const level = ["BEGINNER", "INTERMEDIATE", "ADVANCED"].includes(rawLevel)
+    ? rawLevel
+    : course.level;
+  const learningType = normalizeLearningType(
+    (formData.get("learningType") as string) || course.learningType,
+    normalizeLearningType(course.learningType)
+  );
+  const parsedPrice = parseFloat(formData.get("price") as string);
+  const price =
+    Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : course.price;
   const categoryId = (formData.get("categoryId") as string) || course.categoryId;
 
   if (!title || !description) {
@@ -523,6 +585,7 @@ export async function updateCourseDetailsAction(courseId: string, formData: Form
       subtitle,
       description,
       level,
+      learningType,
       price,
       categoryId,
     },

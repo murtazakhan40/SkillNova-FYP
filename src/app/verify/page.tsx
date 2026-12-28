@@ -6,10 +6,10 @@ import { getCurrentUser } from "@/lib/auth";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroParticles } from "@/components/animations/HeroParticles";
-import { 
-  Award, 
-  CheckCircle2, 
-  Search, 
+import {
+  Award,
+  CheckCircle2,
+  Search,
   ShieldCheck,
   ShieldAlert,
   Sparkles,
@@ -48,7 +48,15 @@ export default async function VerifyCertificatePage({
           },
         },
         course: {
-          include: { instructor: true },
+          include: {
+            instructor: {
+              select: {
+                id: true,
+                name: true,
+                headline: true,
+              },
+            },
+          },
         },
       },
     });

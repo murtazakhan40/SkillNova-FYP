@@ -30,6 +30,9 @@ export default async function AdminDashboardPage() {
     dbUser,
     courses,
     pendingCourses,
+    pendingAdmissionsCount,
+    pendingPaymentsCount,
+    pendingTrainersCount,
   ] = await Promise.all([
     getAdminNotifications(),
     getAdminAnalytics(),
@@ -59,18 +62,62 @@ export default async function AdminDashboardPage() {
       },
       take: 5,
     }),
+    db.admissionApplication.count({ where: { status: "PENDING" } }),
+    db.manualPayment.count({ where: { status: "PENDING" } }),
+    db.user.count({ where: { role: "TRAINER", trainerApprovalStatus: "PENDING" } }),
   ]);
 
-  // Pending Actions for Administrator
-  const pendingActions: PendingActionItem[] = pendingCourses.map((c) => ({
-    id: `course-${c.id}`,
-    title: `Course Moderation: ${c.title}`,
-    subtitle: `Instructor: ${c.instructor.name}`,
-    badge: "Pending Review",
-    badgeColor: "orange",
-    actionLabel: "Inspect",
-    actionHref: "/dashboard/admin/courses",
-  }));
+  // Pending Actions for Administrator (real actionable queues)
+  const pendingActions: PendingActionItem[] = [
+    ...(pendingAdmissionsCount > 0
+      ? [
+          {
+            id: "pending-admissions",
+            title: `${pendingAdmissionsCount} Admission Application${pendingAdmissionsCount === 1 ? "" : "s"} Pending`,
+            subtitle: "Verify CNIC/B-Form documents and approve or reject",
+            badge: "Needs Review",
+            badgeColor: "orange" as const,
+            actionLabel: "Review",
+            actionHref: "/dashboard/admin/admissions",
+          },
+        ]
+      : []),
+    ...(pendingPaymentsCount > 0
+      ? [
+          {
+            id: "pending-payments",
+            title: `${pendingPaymentsCount} Payment Receipt${pendingPaymentsCount === 1 ? "" : "s"} to Verify`,
+            subtitle: "Check JazzCash, Easypaisa, or Bank transfer TIDs",
+            badge: "Verify Fee",
+            badgeColor: "orange" as const,
+            actionLabel: "Verify",
+            actionHref: "/dashboard/admin/payments",
+          },
+        ]
+      : []),
+    ...(pendingTrainersCount > 0
+      ? [
+          {
+            id: "pending-trainers",
+            title: `${pendingTrainersCount} Trainer Account${pendingTrainersCount === 1 ? "" : "s"} Pending Approval`,
+            subtitle: "Approve faculty before they can create courses",
+            badge: "Approval",
+            badgeColor: "blue" as const,
+            actionLabel: "Review",
+            actionHref: "/dashboard/admin/users",
+          },
+        ]
+      : []),
+    ...pendingCourses.map((c) => ({
+      id: `course-${c.id}`,
+      title: `Course Moderation: ${c.title}`,
+      subtitle: `Instructor: ${c.instructor.name}`,
+      badge: "Pending Review",
+      badgeColor: "orange" as const,
+      actionLabel: "Inspect",
+      actionHref: "/dashboard/admin/courses",
+    })),
+  ];
 
   const adminDetails =
     dbUser?.headline ||
@@ -107,54 +154,53 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* =================================================================== */}
-        {/* QUICK METRICS OVERVIEW (Clean Pill Style)                           */}
-        {/* =================================================================== */}
+        {/* QUICK METRICS OVERVIEW (Liquid Glass Pill Style) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Total Users</div>
+              <div className="text-[11px] font-bold text-slate-500">Total Users</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.totalUsers}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Active Courses</div>
+              <div className="text-[11px] font-bold text-slate-500">Active Courses</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.courseCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Enrollments</div>
+              <div className="text-[11px] font-bold text-slate-500">Enrollments</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.enrollmentCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <Layers className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">System State</div>
+              <div className="text-[11px] font-bold text-slate-500">System State</div>
               <div className="text-xs font-black text-emerald-600">Operational</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <Activity className="w-4 h-4" />
             </div>
           </div>
         </div>
 
         {/* =================================================================== */}
-        {/* BOTTOM ROW: Platform Applications & Courses Table (Screenshot Style)*/}
+        {/* BOTTOM ROW: Platform Applications & Courses Table                   */}
         {/* =================================================================== */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6">
+        <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
               Platform applications & programs
@@ -162,7 +208,7 @@ export default async function AdminDashboardPage() {
 
             <Link
               href="/dashboard/admin/courses"
-              className="text-xs font-bold text-[#6D28D9] hover:underline"
+              className="text-xs font-bold text-[#FF6B00] hover:underline"
             >
               View all programs
             </Link>
@@ -171,7 +217,7 @@ export default async function AdminDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 text-[11px] font-bold text-slate-400">
+                <tr className="border-b border-slate-100 text-[11px] font-bold text-slate-500">
                   <th className="pb-3 pr-4 font-bold">Program</th>
                   <th className="pb-3 px-4 font-bold">Instructor</th>
                   <th className="pb-3 px-4 font-bold">Created</th>
@@ -231,7 +277,7 @@ export default async function AdminDashboardPage() {
                       <td className="py-4 pl-4 text-right whitespace-nowrap">
                         <Link
                           href="/dashboard/admin/courses"
-                          className="text-xs font-bold text-[#6D28D9] hover:text-[#5B21B6] hover:underline"
+                          className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
                         >
                           Inspect
                         </Link>

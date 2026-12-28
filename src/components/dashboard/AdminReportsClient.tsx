@@ -241,7 +241,7 @@ export function AdminReportsClient({
             <BarChart3 className="w-4 h-4 text-purple-600" />
             <span>Course Enrollment & Academic Progression Breakdown</span>
           </h2>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs font-medium text-slate-500">
             {filteredCourses.length} Curricula evaluated
           </span>
         </div>

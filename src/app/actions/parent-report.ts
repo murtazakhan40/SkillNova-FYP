@@ -70,6 +70,39 @@ export async function trainerDispatchParentReportAction(
     return { success: false, message: "Unauthorized. Faculty or administrator credentials required." };
   }
 
+  const course = await db.course.findUnique({
+    where: { id: courseId },
+    select: { id: true, instructorId: true },
+  });
+
+  if (!course) {
+    return { success: false, message: "Target course was not found." };
+  }
+
+  if (user.role !== "ADMIN" && course.instructorId !== user.id) {
+    return {
+      success: false,
+      message: "Authorization Violation: You can only send parent reports for your own assigned courses.",
+    };
+  }
+
+  const enrollment = await db.enrollment.findUnique({
+    where: {
+      userId_courseId: {
+        userId: studentId,
+        courseId,
+      },
+    },
+    select: { id: true },
+  });
+
+  if (!enrollment) {
+    return {
+      success: false,
+      message: "Target student is not enrolled in this course.",
+    };
+  }
+
   const result = await sendParentAcademicReport({
     studentId,
     courseId,

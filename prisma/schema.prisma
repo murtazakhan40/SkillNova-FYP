@@ -29,6 +29,10 @@ model User {
   parentRelationship String? // e.g. "Father", "Mother", "Legal Guardian"
   parentConsentGiven Boolean   @default(false)
   parentConsentAt    DateTime?
+  trainerApprovalStatus String @default("APPROVED") // "PENDING" | "APPROVED" | "REJECTED" (only enforced for role="TRAINER")
+  emailVerified      Boolean   @default(false)
+  emailVerifiedAt    DateTime?
+  sessionVersion     Int       @default(1) // Incrementing invalidates all devices
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
@@ -45,6 +49,19 @@ model User {
   notifications         Notification[]
   orders                Order[]
   parentReports         ParentReport[]   @relation("StudentParentReports")
+  admissionApplications AdmissionApplication[] @relation("StudentAdmissions")
+  reviewedAdmissions    AdmissionApplication[] @relation("AdmissionReviewer")
+  liveClassesTaught     LiveClassSession[]     @relation("TrainerLiveClasses")
+  liveAttendance        LiveAttendance[]       @relation("StudentLiveAttendance")
+  lessonNotes           LessonNote[]
+  practicalSessionsTaught PracticalSession[]   @relation("TrainerPracticalSessions")
+  practicalBookings       PracticalBooking[]   @relation("StudentPracticalBookings")
+  manualPaymentsSubmitted ManualPayment[]      @relation("StudentManualPayments")
+  manualPaymentsReviewed  ManualPayment[]      @relation("AdminManualPaymentReviewer")
+  schoolAdmissions        SchoolAdmission[]    @relation("StudentSchoolAdmissions")
+  schoolAdmissionsReviewed SchoolAdmission[]   @relation("AdminSchoolAdmissionReviewer")
+  linkedChildren          ParentStudentLink[]  @relation("ParentChildren")
+  linkedParents           ParentStudentLink[]  @relation("StudentParents")
 
   @@index([role])
   @@index([createdAt])
@@ -70,6 +87,7 @@ model Course {
   description  String
   price        Float        @default(0.0)
   level        String       @default("BEGINNER") // "BEGINNER", "INTERMEDIATE", "ADVANCED"
+  learningType String       @default("RECORDED") // "ONLINE", "RECORDED", "PRACTICAL"
   language     String       @default("English")
   thumbnail    String?
   published    Boolean      @default(false)
@@ -93,12 +111,17 @@ model Course {
   assignments  Assignment[]
   orders       Order[]
   parentReports ParentReport[]
+  admissionApplications AdmissionApplication[]
+  liveClassSessions     LiveClassSession[]
+  practicalSessions     PracticalSession[]
 
   @@index([instructorId])
   @@index([categoryId])
   @@index([published])
   @@index([featured])
+  @@index([learningType])
   @@index([published, createdAt])
+  @@index([published, learningType, createdAt])
 }
 
 // Curriculum Section
@@ -129,6 +152,7 @@ model Lesson {
   progress    LessonProgress[]
   resources   LessonResource[]
   discussions LessonDiscussion[]
+  notes       LessonNote[]
 
   @@index([sectionId])
   @@index([order])
@@ -158,11 +182,13 @@ model Enrollment {
 
 // Progress for individual lessons
 model LessonProgress {
-  id          String    @id @default(uuid())
-  userId      String
-  lessonId    String
-  isCompleted Boolean   @default(false)
-  completedAt DateTime?
+  id              String    @id @default(uuid())
+  userId          String
+  lessonId        String
+  isCompleted     Boolean   @default(false)
+  completedAt     DateTime?
+  lastWatchedAt   DateTime?
+  lastPositionSec Int       @default(0)
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
@@ -172,6 +198,69 @@ model LessonProgress {
   @@index([lessonId])
   @@index([isCompleted])
   @@index([userId, isCompleted, completedAt])
+  @@index([userId, lastWatchedAt])
+}
+
+// Private per-student lesson study notes stored in PostgreSQL (replaces localStorage)
+model LessonNote {
+  id        String   @id @default(uuid())
+  userId    String
+  lessonId  String
+  content   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@index([lessonId])
+}
+
+// In-person Practical Lab / Workshop Session with strict seat limit
+model PracticalSession {
+  id           String             @id @default(uuid())
+  courseId     String
+  instructorId String
+  title        String
+  description  String?
+  venue        String             // Campus lab / room location
+  scheduledAt  DateTime
+  durationMins Int                @default(120)
+  seatLimit    Int                // Strictly enforced via transaction row lock
+  status       String             @default("OPEN") // "OPEN" | "COMPLETED" | "CANCELLED"
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  course       Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  instructor   User               @relation("TrainerPracticalSessions", fields: [instructorId], references: [id], onDelete: Cascade)
+  bookings     PracticalBooking[]
+
+  @@index([courseId])
+  @@index([instructorId])
+  @@index([scheduledAt])
+  @@index([status, scheduledAt])
+}
+
+// Student seat booking & attendance record for a practical session
+model PracticalBooking {
+  id               String           @id @default(uuid())
+  sessionId        String
+  userId           String
+  status           String           @default("BOOKED") // "BOOKED" | "CANCELLED"
+  attendanceStatus String?          // "PRESENT" | "LATE" | "ABSENT" | null
+  bookedAt         DateTime         @default(now())
+  cancelledAt      DateTime?
+  attendanceNote   String?
+  updatedAt        DateTime         @updatedAt
+
+  session          PracticalSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user             User             @relation("StudentPracticalBookings", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, userId])
+  @@index([sessionId, status])
+  @@index([userId, status])
 }
 
 // Assessment Quiz
@@ -381,6 +470,7 @@ model Order {
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   course         Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
   payment        Payment?
+  manualPayments ManualPayment[]
 
   @@index([userId, status])
   @@index([courseId])
@@ -403,6 +493,358 @@ model Payment {
 
   @@index([providerTxnId])
   @@index([status])
+}
+
+// Manual Payment Receipt Submission (JazzCash, Easypaisa, Bank Transfer)
+// transactionId is strictly UNIQUE across all submissions to block duplicate/reused TIDs.
+model ManualPayment {
+  id              String    @id @default(uuid())
+  orderId         String
+  userId          String
+  courseId        String
+  method          String    // "JAZZCASH" | "EASYPAISA" | "BANK_TRANSFER"
+  transactionId   String    @unique // Normalized uppercase TID / reference number
+  senderName      String
+  senderAccount   String?   // Sender phone / last digits (optional)
+  amount          Float     // Canonical course fee copied from Order
+  currency        String    @default("PKR")
+  status          String    @default("PENDING") // "PENDING" | "VERIFIED" | "REJECTED"
+
+  // Private receipt file metadata (stored strictly outside /public)
+  receiptKey      String
+  receiptName     String
+  receiptSize     Int
+  receiptMime     String
+
+  // Admin Verification
+  adminNote       String?
+  reviewedById    String?
+  reviewedAt      DateTime?
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  order           Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user            User      @relation("StudentManualPayments", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer        User?     @relation("AdminManualPaymentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// PAKISTANI SCHOOL EDUCATION (Class 1 to 12) — Fully DB-Driven (No Hardcoding)
+// ============================================================================
+
+// Examination Board (e.g. FBISE, BISE Peshawar, BISE Lahore, BISE Karachi)
+model EducationBoard {
+  id          String          @id @default(uuid())
+  name        String          @unique
+  code        String          @unique
+  province    String          @default("Federal")
+  isActive    Boolean         @default(true)
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  subjects    SchoolSubject[]
+  admissions  SchoolAdmission[]
+
+  @@index([isActive, order])
+}
+
+// School Class / Grade (Class 1 to 12)
+model SchoolClass {
+  id          String          @id @default(uuid())
+  grade       Int             @unique // 1 to 12
+  name        String          @unique // e.g. "Class 9 (Matric Part-I)"
+  level       String          // "PRIMARY" | "MIDDLE" | "MATRIC" | "INTERMEDIATE"
+  isActive    Boolean         @default(true)
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  subjects    SchoolSubject[]
+  admissions  SchoolAdmission[]
+
+  @@index([level, grade])
+  @@index([isActive, order])
+}
+
+// Study Group / Stream for Matric (Science, Arts) and Intermediate (Pre-Medical, Pre-Engineering, ICS, I.Com, FA)
+model StudyGroup {
+  id          String          @id @default(uuid())
+  name        String
+  code        String          @unique // e.g. "MATRIC_SCIENCE", "INTER_PRE_MED"
+  level       String          // "MATRIC" | "INTERMEDIATE"
+  description String?
+  isActive    Boolean         @default(true)
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  subjects    SchoolSubject[]
+  admissions  SchoolAdmission[]
+
+  @@index([level, isActive])
+}
+
+// School Subject linked to Class, optional Study Group, and optional Board
+model SchoolSubject {
+  id           String          @id @default(uuid())
+  name         String
+  code         String          @unique
+  description  String?
+  isCompulsory Boolean         @default(true)
+  isActive     Boolean         @default(true)
+  order        Int             @default(0)
+  classId      String
+  groupId      String?
+  boardId      String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  schoolClass  SchoolClass     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studyGroup   StudyGroup?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  board        EducationBoard? @relation(fields: [boardId], references: [id], onDelete: SetNull)
+
+  @@index([classId])
+  @@index([groupId])
+  @@index([boardId])
+  @@index([isActive, order])
+}
+
+// School Admission Application (Class 1 to 12)
+// Approved students automatically receive a unique Roll Number.
+model SchoolAdmission {
+  id                   String          @id @default(uuid())
+  applicationCode      String          @unique
+  rollNumber           String?         @unique
+  userId               String
+  status               String          @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+
+  fullName             String
+  phone                String
+  city                 String
+  age                  Int
+  idType               String          // "CNIC" | "B_FORM"
+  idNumber             String          // Normalized XXXXX-XXXXXXX-X
+  medium               String          @default("ENGLISH") // "ENGLISH" | "URDU"
+  classType            String          @default("ONLINE") // "ONLINE" | "RECORDED" | "PRACTICAL"
+
+  classId              String
+  groupId              String?
+  boardId              String
+  selectedSubjectsJson String
+  previousResult       String
+
+  isMinor              Boolean         @default(false)
+  parentName           String?
+  parentEmail          String?
+  parentPhone          String?
+  parentRelationship   String?
+  parentConsentGiven   Boolean         @default(false)
+  parentConsentAt      DateTime?
+
+  idDocumentKey        String
+  idDocumentName       String
+  idDocumentSize       Int
+  idDocumentMime       String
+  resultDocumentKey    String?
+  resultDocumentName   String?
+  resultDocumentSize   Int?
+  resultDocumentMime   String?
+
+  adminNote            String?
+  reviewedById         String?
+  reviewedAt           DateTime?
+
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  user                 User            @relation("StudentSchoolAdmissions", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer             User?           @relation("AdminSchoolAdmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  schoolClass          SchoolClass     @relation(fields: [classId], references: [id], onDelete: Restrict)
+  studyGroup           StudyGroup?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  board                EducationBoard  @relation(fields: [boardId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([status])
+  @@index([classId])
+  @@index([boardId])
+  @@index([createdAt])
+}
+
+// Explicit link between a PARENT User account and their own STUDENT child account(s).
+// Enforces strict data isolation so parents can ONLY view their own linked children.
+model ParentStudentLink {
+  id           String   @id @default(uuid())
+  parentId     String
+  studentId    String
+  relationship String   @default("Parent")
+  createdAt    DateTime @default(now())
+
+  parent       User     @relation("ParentChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  student      User     @relation("StudentParents", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, studentId])
+  @@index([parentId])
+  @@index([studentId])
+}
+
+// Student Safety & Child Protection Report (visible only to reporter & ADMIN)
+model SafetyReport {
+  id          String    @id @default(uuid())
+  reporterId  String
+  category    String    // "INAPPROPRIATE_CONTENT" | "BULLYING" | "UNSAFE_BEHAVIOR" | "PRIVACY" | "OTHER"
+  description String
+  pageUrl     String?
+  status      String    @default("OPEN") // "OPEN" | "REVIEWED" | "RESOLVED"
+  adminNote   String?
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([reporterId])
+  @@index([status, createdAt])
+}
+
+// Class Batch (e.g. Class 9 Science - Morning Batch A)
+model ClassBatch {
+  id          String               @id @default(uuid())
+  name        String
+  classId     String
+  groupName   String?
+  medium      String               @default("ENGLISH") // "ENGLISH" | "URDU"
+  timing      String               // e.g. "Mon–Fri • 9:00 AM – 1:00 PM"
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  slots       BatchTimetableSlot[]
+  homework    SchoolHomework[]
+
+  @@index([classId, isActive])
+}
+
+// Weekly Timetable Slot for a Batch
+model BatchTimetableSlot {
+  id          String     @id @default(uuid())
+  batchId     String
+  dayOfWeek   String     // "Monday" .. "Saturday"
+  startTime   String     // e.g. "09:00"
+  endTime     String     // e.g. "09:45"
+  subjectName String
+  teacherName String
+  createdAt   DateTime   @default(now())
+
+  batch       ClassBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, dayOfWeek])
+}
+
+// Homework Assignment for a Batch
+model SchoolHomework {
+  id           String     @id @default(uuid())
+  batchId      String
+  subjectName  String
+  title        String
+  instructions String
+  dueDate      DateTime
+  createdAt    DateTime   @default(now())
+
+  batch        ClassBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, dueDate])
+}
+
+// Chapter Test & Monthly Exam Result (powers printable Result Cards)
+model SchoolExamResult {
+  id            String   @id @default(uuid())
+  studentEmail  String   // Matched to student account
+  studentName   String
+  className     String
+  subjectName   String
+  examType      String   // "CHAPTER_TEST" | "MONTHLY_EXAM"
+  title         String
+  marksObtained Float
+  totalMarks    Float
+  grade         String   // "A+", "A", "B", "C", "D", "F"
+  remarks       String?
+  examDate      DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  @@index([studentEmail])
+  @@index([examType, examDate])
+}
+
+// Monthly Fee Structure per School Class (Class 1 to 12)
+model ClassFeeStructure {
+  id            String   @id @default(uuid())
+  classId       String   @unique
+  className     String
+  monthlyFee    Float
+  dueDayOfMonth Int      @default(10) // e.g. 10th of each month
+  currency      String   @default("PKR")
+  updatedAt     DateTime @updatedAt
+}
+
+// Monthly Student Fee Invoice with Discount & Receipt Verification
+model FeeInvoice {
+  id             String    @id @default(uuid())
+  invoiceNumber  String    @unique // e.g. "FEE-2026-A1B2C3"
+  studentEmail   String
+  studentName    String
+  userId         String?
+  className      String
+  billingMonth   String    // e.g. "2026-12"
+  baseAmount     Float
+  discountAmount Float     @default(0)
+  discountReason String?
+  netAmount      Float
+  dueDate        DateTime
+  status         String    @default("UNPAID") // "UNPAID" | "PENDING_VERIFICATION" | "PAID" | "REJECTED"
+
+  // Payment submission details (JazzCash / Easypaisa / Bank Transfer)
+  method         String?
+  transactionId  String?   @unique // Strictly unique to block duplicate TIDs
+  receiptKey     String?
+  receiptName    String?
+  receiptMime    String?
+  adminNote      String?
+  paidAt         DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([studentEmail, billingMonth])
+  @@index([status, dueDate])
+}
+
+// Email Verification Token (single-use, expires in 24h)
+model EmailVerificationToken {
+  id        String   @id @default(uuid())
+  userId    String
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([email])
+}
+
+// Hashed 6-digit Two-Step Login Code for Admin accounts (never stores plaintext code)
+model AdminTwoStepCode {
+  id        String    @id @default(uuid())
+  userId    String
+  codeHash  String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
 }
 
 // User Notification Center (In-App real-time persistent notifications)
@@ -454,5 +896,109 @@ model ParentReport {
   @@index([courseId])
   @@index([sentAt])
   @@index([studentId, sentAt])
+}
+
+// Online Admission Application for ONLINE and PRACTICAL courses
+// Uploaded identity & academic documents are stored privately outside /public
+model AdmissionApplication {
+  id                   String    @id @default(uuid())
+  applicationCode      String    @unique // e.g. "ADM-2026-A1B2C3"
+  userId               String
+  courseId             String
+  learningType         String    // "ONLINE" | "PRACTICAL"
+  status               String    @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+
+  // Applicant & Identity Information
+  fullName             String
+  phone                String
+  idType               String    // "CNIC" | "B_FORM"
+  idNumber             String    // Normalized format: XXXXX-XXXXXXX-X
+  city                 String
+  educationLevel       String
+  motivation           String?
+
+  // Age & Under-18 Guardian Consent Snapshot
+  age                  Int
+  isMinor              Boolean   @default(false)
+  parentName           String?
+  parentEmail          String?
+  parentPhone          String?
+  parentRelationship   String?
+  parentConsentGiven   Boolean   @default(false)
+  parentConsentAt      DateTime?
+
+  // Private Document Storage Metadata (never under /public)
+  idDocumentUrl        String
+  idDocumentName       String
+  idDocumentSize       Int
+  idDocumentMime       String
+  academicDocumentUrl  String?
+  academicDocumentName String?
+  academicDocumentSize Int?
+  academicDocumentMime String?
+
+  // Admin Review
+  adminNote            String?
+  reviewedById         String?
+  reviewedAt           DateTime?
+
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  user                 User      @relation("StudentAdmissions", fields: [userId], references: [id], onDelete: Cascade)
+  course               Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  reviewer             User?     @relation("AdmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([courseId])
+  @@index([status])
+  @@index([userId, status])
+  @@index([createdAt])
+}
+
+// Live Class Session for ONLINE (and optional PRACTICAL) courses
+model LiveClassSession {
+  id           String           @id @default(uuid())
+  courseId     String
+  instructorId String
+  title        String
+  description  String?
+  platform     String           // "ZOOM" | "GOOGLE_MEET"
+  meetingUrl   String           // Strictly validated HTTPS Zoom or Google Meet URL
+  scheduledAt  DateTime
+  durationMins Int              @default(60)
+  status       String           @default("SCHEDULED") // "SCHEDULED" | "LIVE" | "COMPLETED" | "CANCELLED"
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  course       Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  instructor   User             @relation("TrainerLiveClasses", fields: [instructorId], references: [id], onDelete: Cascade)
+  attendances  LiveAttendance[]
+
+  @@index([courseId])
+  @@index([instructorId])
+  @@index([scheduledAt])
+  @@index([status, scheduledAt])
+}
+
+// Student attendance record for a live class session
+model LiveAttendance {
+  id         String           @id @default(uuid())
+  sessionId  String
+  userId     String
+  status     String           @default("PRESENT") // "PRESENT" | "LATE" | "ABSENT"
+  joinedAt   DateTime?
+  markedBy   String           @default("STUDENT_JOIN") // "STUDENT_JOIN" | "TRAINER" | "ADMIN"
+  notes      String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  session    LiveClassSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user       User             @relation("StudentLiveAttendance", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, userId])
+  @@index([sessionId])
+  @@index([userId])
+  @@index([status])
 }
 

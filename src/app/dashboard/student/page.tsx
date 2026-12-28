@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { FirstTimeGuideBanner } from "@/components/dashboard/FirstTimeGuideBanner";
 import { ProfileCompletionCard } from "@/components/dashboard/ProfileCompletionCard";
 import { PendingActionsCard, PendingActionItem } from "@/components/dashboard/PendingActionsCard";
 import { getStudentNotifications } from "@/lib/notifications";
@@ -158,9 +159,85 @@ export default async function StudentDashboardPage() {
     dbUser?.headline ||
     "Education: Current student · BS · Computer Science · The University of Agriculture, Peshawar · semester 7";
 
+  const latestEnrollment = enrollments[0] || null;
+  const latestFirstLessonId = latestEnrollment?.course.sections[0]?.lessons[0]?.id || null;
+
   return (
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
+        {/* Friendly First-Time Guide */}
+        <FirstTimeGuideBanner role="STUDENT" />
+
+        {/* Continue Learning Card */}
+        <div className="liquid-glass-dark rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              {latestEnrollment ? "Continue Learning" : "Get Started"}
+            </div>
+            <h2 className="text-lg sm:text-xl font-heading font-extrabold">
+              {latestEnrollment ? latestEnrollment.course.title : "Pick your first course today"}
+            </h2>
+            <p className="text-xs text-slate-300">
+              {latestEnrollment
+                ? `Your progress: ${Math.round(latestEnrollment.progress)}% complete`
+                : "Browse Online Live, Recorded Lectures, Practical Labs, or School (Class 1–12)."}
+            </p>
+          </div>
+          <Link
+            href={
+              latestEnrollment
+                ? latestFirstLessonId
+                  ? `/courses/${latestEnrollment.course.slug}/learn/${latestFirstLessonId}`
+                  : `/courses/${latestEnrollment.course.slug}`
+                : "/courses"
+            }
+            className="btn-primary shrink-0"
+          >
+            <span>{latestEnrollment ? "Continue Learning" : "Explore Courses"}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* Quick Action Shortcuts */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <Link
+            href="/dashboard/student/admissions"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Admissions</div>
+              <div className="text-[11px] text-slate-500">Apply &amp; track status</div>
+            </div>
+          </Link>
+          <Link
+            href="/dashboard/student/live-classes"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#0B1B3D]/10 text-[#0B1B3D] flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Live Classes</div>
+              <div className="text-[11px] text-slate-500">Timetable &amp; Join links</div>
+            </div>
+          </Link>
+          <Link
+            href="/dashboard/student/practicals"
+            className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-[#0B1B3D]">Practical Labs</div>
+              <div className="text-[11px] text-slate-500">Book or cancel lab seats</div>
+            </div>
+          </Link>
+        </div>
+
         {/* =================================================================== */}
         {/* TOP ROW: Profile completion (left) + Pending actions (right)        */}
         {/* =================================================================== */}
@@ -193,54 +270,53 @@ export default async function StudentDashboardPage() {
         </div>
 
         {/* =================================================================== */}
-        {/* QUICK METRICS OVERVIEW (Clean Pill Style)                           */}
-        {/* =================================================================== */}
+        {/* QUICK METRICS OVERVIEW (Liquid Glass Pill Style) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Enrolled Programs</div>
+              <div className="text-[11px] font-bold text-slate-500">Enrolled Programs</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.totalEnrolled}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">In Progress</div>
+              <div className="text-[11px] font-bold text-slate-500">In Progress</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.inProgressCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Completed</div>
+              <div className="text-[11px] font-bold text-slate-500">Completed</div>
               <div className="text-xl font-black text-[#0B1B3D]">{analytics.completedCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex items-center justify-between">
+          <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              <div className="text-[11px] font-bold text-slate-400">Credentials</div>
+              <div className="text-[11px] font-bold text-slate-500">Credentials</div>
               <div className="text-xl font-black text-amber-600">{analytics.certificatesCount}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/15 text-amber-600 flex items-center justify-center">
               <Award className="w-4 h-4" />
             </div>
           </div>
         </div>
 
         {/* =================================================================== */}
-        {/* BOTTOM ROW: My applications Table (Matching Screenshot Exactly!)   */}
+        {/* BOTTOM ROW: My applications Table                                   */}
         {/* =================================================================== */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6">
+        <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
               My applications
@@ -345,7 +421,7 @@ export default async function StudentDashboardPage() {
                         <td className="py-4 pl-4 text-right whitespace-nowrap">
                           <Link
                             href={`/courses/${enr.course.slug}/learn`}
-                            className="text-xs font-bold text-[#6D28D9] hover:text-[#5B21B6] hover:underline"
+                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
                           >
                             View
                           </Link>
@@ -363,7 +439,7 @@ export default async function StudentDashboardPage() {
         {/* QUICK ACCESS: Verified Credentials & Assessments                    */}
         {/* =================================================================== */}
         {certificates.length > 0 && (
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6">
+          <div className="liquid-glass rounded-[24px] p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-500" />
@@ -373,7 +449,7 @@ export default async function StudentDashboardPage() {
               </div>
               <Link
                 href="/dashboard/student/certificates"
-                className="text-xs font-bold text-[#6D28D9] hover:underline"
+                className="text-xs font-bold text-[#FF6B00] hover:underline"
               >
                 View all certificates
               </Link>

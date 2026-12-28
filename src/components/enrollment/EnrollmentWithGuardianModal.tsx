@@ -120,11 +120,11 @@ export function EnrollmentWithGuardianModal({
 
   return (
     <div 
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 liquid-glass-backdrop flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div 
-        className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative"
+        className="liquid-glass-elevated w-full max-w-lg rounded-[28px] overflow-hidden relative animate-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Playful Top Header */}

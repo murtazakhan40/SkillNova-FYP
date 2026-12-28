@@ -84,7 +84,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
 
     // 5. Generate Official PDF
-    const origin = request.nextUrl.origin || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const origin = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin || "http://localhost:3000";
+    const safeFilenameCode = certificate.certificateCode.replace(/[^A-Z0-9-]/gi, "");
     const pdfBytes = await generateCertificatePdf({
       studentName: certificate.user.name,
       courseTitle: certificate.course.title,
@@ -100,8 +101,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="SkillNova-Certificate-${certificate.certificateCode}.pdf"`,
+        "Content-Disposition": `attachment; filename="SkillNova-Certificate-${safeFilenameCode}.pdf"`,
         "Content-Length": pdfBytes.byteLength.toString(),
+        "X-Content-Type-Options": "nosniff",
         "Cache-Control": "private, no-cache, no-store, must-revalidate",
       },
     });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Plus_Jakarta_Sans, Great_Vibes, Cinzel } from "next/font/google";
+import { Inter, Outfit, Plus_Jakarta_Sans, Great_Vibes, Cinzel, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
+import { PreferencesProvider } from "@/components/providers/PreferencesProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -33,6 +34,13 @@ const cinzel = Cinzel({
   variable: "--font-cert-serif",
   subsets: ["latin"],
   weight: ["600", "700", "800", "900"],
+  display: "swap",
+});
+
+const notoUrdu = Noto_Nastaliq_Urdu({
+  variable: "--font-urdu",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -102,19 +110,33 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
       suppressHydrationWarning
-      className={`${inter.variable} ${outfit.variable} ${plusJakarta.variable} ${greatVibes.variable} ${cinzel.variable} h-full antialiased font-sans`}
+      className={`${inter.variable} ${outfit.variable} ${plusJakarta.variable} ${greatVibes.variable} ${cinzel.variable} ${notoUrdu.variable} h-full antialiased font-sans`}
     >
-      <head>
+      <head suppressHydrationWarning>
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  // 1. Filter out console errors triggered by Bitdefender / third-party browser extensions
-                  const origError = console.error;
-                  console.error = function(...args) {
-                    const msg = args
+                  var t = localStorage.getItem('sn_theme');
+                  if (t === 'dark') {
+                    document.documentElement.dataset.theme = 'dark';
+                    document.documentElement.classList.add('dark');
+                  }
+                  var l = localStorage.getItem('sn_lang');
+                  if (l === 'ur') {
+                    document.documentElement.lang = 'ur';
+                    document.documentElement.dir = 'rtl';
+                  }
+
+                  // Filter out hydration noise triggered by third-party browser extensions (e.g., bis_use / bis_skin_checked)
+                  var origError = console.error;
+                  console.error = function() {
+                    var args = Array.prototype.slice.call(arguments);
+                    var msg = args
                       .map(function(a) {
                         try {
                           return typeof a === 'object' ? JSON.stringify(a) : String(a);
@@ -127,6 +149,7 @@ export default function RootLayout({
                     if (
                       msg.includes('bis_skin_checked') ||
                       msg.includes('bis_register') ||
+                      msg.includes('bis_use') ||
                       msg.includes('__processed_')
                     ) {
                       return;
@@ -134,17 +157,17 @@ export default function RootLayout({
                     return origError.apply(console, args);
                   };
 
-                  // 2. MutationObserver to strip extension attributes from the DOM before React hydrates
-                  const cleanNode = function(node) {
+                  // MutationObserver to strip extension attributes before hydration settles
+                  var cleanNode = function(node) {
                     if (node && node.nodeType === 1) {
                       if (node.hasAttribute('bis_skin_checked')) node.removeAttribute('bis_skin_checked');
                       if (node.hasAttribute('bis_register')) node.removeAttribute('bis_register');
                     }
                   };
 
-                  const observer = new MutationObserver(function(mutations) {
-                    for (let i = 0; i < mutations.length; i++) {
-                      const m = mutations[i];
+                  var observer = new MutationObserver(function(mutations) {
+                    for (var i = 0; i < mutations.length; i++) {
+                      var m = mutations[i];
                       if (m.type === 'attributes') {
                         if (
                           m.attributeName === 'bis_skin_checked' ||
@@ -154,12 +177,12 @@ export default function RootLayout({
                           m.target.removeAttribute(m.attributeName);
                         }
                       } else if (m.type === 'childList') {
-                        for (let j = 0; j < m.addedNodes.length; j++) {
-                          const n = m.addedNodes[j];
+                        for (var j = 0; j < m.addedNodes.length; j++) {
+                          var n = m.addedNodes[j];
                           cleanNode(n);
                           if (n.querySelectorAll) {
-                            const sub = n.querySelectorAll('[bis_skin_checked], [bis_register]');
-                            for (let k = 0; k < sub.length; k++) {
+                            var sub = n.querySelectorAll('[bis_skin_checked], [bis_register]');
+                            for (var k = 0; k < sub.length; k++) {
                               cleanNode(sub[k]);
                             }
                           }
@@ -186,7 +209,9 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A]"
       >
-        {children}
+        <PreferencesProvider>
+          {children}
+        </PreferencesProvider>
       </body>
     </html>
   );

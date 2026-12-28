@@ -74,6 +74,74 @@ export async function updateUserRoleAction(
 }
 
 /**
+ * Admin: Approve or reject a newly registered Trainer account.
+ */
+export async function reviewTrainerApprovalAction(
+  userId: string,
+  decision: "APPROVED" | "REJECTED",
+  dbClient: PrismaClient = db as PrismaClient
+) {
+  const admin = await requireRole(["ADMIN"]);
+
+  if (decision !== "APPROVED" && decision !== "REJECTED") {
+    throw new Error("Invalid trainer approval decision.");
+  }
+
+  const targetUser = await dbClient.user.findUnique({
+    where: { id: userId },
+    select: { id: true, name: true, email: true, role: true },
+  });
+
+  if (!targetUser || targetUser.role !== "TRAINER") {
+    throw new Error("Trainer account not found.");
+  }
+
+  const updated = await dbClient.user.update({
+    where: { id: userId },
+    data: { trainerApprovalStatus: decision },
+    select: { id: true, name: true, email: true, trainerApprovalStatus: true },
+  });
+
+  await dbClient.notification.create({
+    data: {
+      userId,
+      type: "SYSTEM",
+      title:
+        decision === "APPROVED"
+          ? "Trainer Account Approved!"
+          : "Trainer Application Update",
+      message:
+        decision === "APPROVED"
+          ? `Congratulations ${targetUser.name}! Your trainer account has been approved by an administrator. You can now create courses, live classes, and practical labs.`
+          : `Your trainer application was not approved at this time. Please contact support for more details.`,
+      link: "/dashboard/trainer",
+    },
+  });
+
+  await dbClient.auditLog.create({
+    data: {
+      action:
+        decision === "APPROVED"
+          ? "TRAINER_ACCOUNT_APPROVED"
+          : "TRAINER_ACCOUNT_REJECTED",
+      entity: "User",
+      entityId: userId,
+      userId: admin.id,
+      details: JSON.stringify({
+        trainerEmail: targetUser.email,
+        decision,
+        reviewedBy: admin.email,
+      }),
+    },
+  });
+
+  revalidatePath("/dashboard/admin");
+  revalidatePath("/dashboard/admin/users");
+  revalidatePath("/dashboard/trainer");
+  return { success: true, trainer: updated };
+}
+
+/**
  * Admin: Update User Profile Metadata
  */
 export async function adminUpdateUserProfileAction(

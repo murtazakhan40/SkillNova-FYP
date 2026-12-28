@@ -71,8 +71,8 @@ export async function GET(request: NextRequest, { params }: RouteProps) {
     const relativePath = resource.fileUrl.replace(/^\/?uploads\/?/, "");
     const fullFilePath = path.resolve(uploadsRoot, relativePath);
 
-    // Defense-in-depth: Strict path traversal prevention
-    if (!fullFilePath.startsWith(uploadsRoot)) {
+    // Defense-in-depth: Strict path traversal prevention (require directory separator boundary)
+    if (!fullFilePath.startsWith(uploadsRoot + path.sep)) {
       return NextResponse.json(
         { error: "Access Denied: Path traversal detected." },
         { status: 403 }
@@ -84,10 +84,11 @@ export async function GET(request: NextRequest, { params }: RouteProps) {
     return new NextResponse(fileBuffer, {
       status: 200,
       headers: {
-        "Content-Type": resource.fileType || "application/octet-stream",
+        "Content-Type": "application/octet-stream",
         "Content-Disposition": `attachment; filename="${encodeURIComponent(resource.fileName)}"`,
         "Content-Length": fileBuffer.length.toString(),
         "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-cache, no-store, must-revalidate",
       },
     });
   } catch (error) {

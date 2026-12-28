@@ -57,7 +57,7 @@ export function DashboardHeader({
     setUnreadList(notifications);
   }, [notifications]);
 
-  // Close dropdown on outside click
+  // Close dropdown on outside click or Escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
@@ -65,8 +65,18 @@ export function DashboardHeader({
         if (onNotifOpenChange) onNotifOpenChange(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setInternalNotifOpen(false);
+        if (onNotifOpenChange) onNotifOpenChange(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [onNotifOpenChange]);
 
   // Hydrate persistent read state from localStorage for derived alerts
@@ -118,7 +128,6 @@ export function DashboardHeader({
     }).catch(() => {});
   };
 
-  // Header Subtitle tag (matching "ADMISSIONS" in screenshot)
   const headerTag = {
     STUDENT: "ADMISSIONS",
     TRAINER: "FACULTY STUDIO",
@@ -126,73 +135,75 @@ export function DashboardHeader({
   }[user.role as "STUDENT" | "TRAINER" | "ADMIN"] || "ADMISSIONS";
 
   return (
-    <header className="w-full bg-white border-b border-slate-200/90 shadow-2xs px-4 sm:px-8 py-3.5 shrink-0 z-20">
+    <header className="w-full liquid-glass rounded-[22px] px-4 sm:px-6 py-3 shrink-0 z-20">
       <div className="flex items-center justify-between gap-4">
-        {/* Left: Mobile Toggle + "ADMISSIONS" Subtitle + "Welcome, [Name]" */}
-        <div className="flex items-center gap-3">
+        {/* Left: Mobile Toggle + Portal Subtitle + Welcome Heading */}
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onToggleMobileSidebar}
             aria-label={isMobileSidebarOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-[#0B1B3D] hover:bg-slate-100 transition-colors"
+            className="lg:hidden p-2 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3D] transition-all cursor-pointer"
           >
             {isMobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <div>
-            <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#7C3AED]">
+          <div className="min-w-0">
+            <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#FF6B00]">
               {headerTag}
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-[#0B1B3D] tracking-tight leading-tight">
+            <h1 className="text-lg sm:text-xl font-black text-[#0B1B3D] tracking-tight leading-tight truncate">
               Welcome, {user.name}
             </h1>
           </div>
         </div>
 
-        {/* Right: Bell Icon + "View site" + "Log out" (exact match to screenshot!) */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Right: Notification Bell Pill + View Site + Log Out */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Notification Bell Dropdown */}
           <div className="relative" ref={notifRef}>
             <button
               type="button"
               onClick={() => setIsNotifOpen(!isNotifOpen)}
               aria-label="Notifications"
-              className="relative p-2 rounded-xl text-slate-600 hover:text-[#0B1B3D] hover:bg-slate-100 transition-colors"
+              className="relative p-2.5 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3D] hover:bg-white/90 transition-all cursor-pointer"
             >
-              <Bell className="w-5 h-5 text-slate-600" />
+              <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
               {unreadCount > 0 ? (
-                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#7C3AED] ring-2 ring-white" />
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-white shadow-xs">
+                  {unreadCount}
+                </span>
               ) : (
                 unreadList.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-500 ring-2 ring-white" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
                 )
               )}
             </button>
 
-            {/* Notification Dropdown Panel */}
+            {/* Liquid Glass Notification Dropdown Panel */}
             {isNotifOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-xl py-3 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
+              <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-[24px] liquid-glass-elevated py-3 z-50 animate-in zoom-in-95">
+                <div className="px-4 py-2.5 border-b border-slate-200/70 flex items-center justify-between">
                   <div>
                     <h3 className="text-xs font-extrabold text-[#0B1B3D]">
                       Activity Alerts & Updates
                     </h3>
-                    <p className="text-[10px] text-slate-400">
-                      Real-time database updates
+                    <p className="text-[10px] text-slate-500">
+                      Synchronized academic notifications
                     </p>
                   </div>
                   {unreadCount > 0 && (
                     <button
                       type="button"
                       onClick={markAllRead}
-                      className="text-[10px] font-bold text-[#FF6B00] hover:underline"
+                      className="text-[10px] font-bold text-[#FF6B00] hover:underline px-2 py-1 rounded-full hover:bg-orange-50/80 transition-colors cursor-pointer"
                     >
                       Mark all read
                     </button>
                   )}
                 </div>
 
-                <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                <div className="max-h-80 overflow-y-auto divide-y divide-slate-200/60">
                   {unreadList.length > 0 ? (
                     unreadList.map((item) => {
                       const icon = {
@@ -200,8 +211,8 @@ export function DashboardHeader({
                         QUIZ: <CheckCircle2 className="w-4 h-4 text-[#FF6B00]" />,
                         ENROLLMENT: <Clock className="w-4 h-4 text-blue-600" />,
                         ASSIGNMENT: <FileCheck2 className="w-4 h-4 text-emerald-600" />,
-                        ACADEMIC: <Sparkles className="w-4 h-4 text-purple-600" />,
-                        USER: <Users className="w-4 h-4 text-indigo-600" />,
+                        ACADEMIC: <Sparkles className="w-4 h-4 text-[#FF6B00]" />,
+                        USER: <Users className="w-4 h-4 text-[#0B1B3D]" />,
                         SYSTEM: <ShieldCheck className="w-4 h-4 text-emerald-600" />,
                       }[item.type] || <Sparkles className="w-4 h-4 text-slate-600" />;
 
@@ -213,16 +224,20 @@ export function DashboardHeader({
                             markItemRead(item.id);
                             setIsNotifOpen(false);
                           }}
-                          className={`flex items-start gap-3 p-3.5 hover:bg-slate-50 transition-colors block ${
-                            item.unread ? "bg-purple-50/30" : ""
+                          className={`flex items-start gap-3 p-3.5 hover:bg-white/80 transition-colors ${
+                            item.unread ? "bg-orange-50/45" : ""
                           }`}
                         >
-                          <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
+                          <div className="w-8 h-8 rounded-xl bg-white/90 border border-slate-200/70 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                             {icon}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1">
-                              <span className={`text-xs font-bold truncate ${item.unread ? "text-[#0B1B3D]" : "text-slate-700"}`}>
+                              <span
+                                className={`text-xs font-bold truncate ${
+                                  item.unread ? "text-[#0B1B3D]" : "text-slate-700"
+                                }`}
+                              >
                                 {item.title}
                               </span>
                               <span className="text-[10px] text-slate-400 shrink-0">
@@ -246,23 +261,23 @@ export function DashboardHeader({
             )}
           </div>
 
-          {/* "View site" link with Globe icon */}
+          {/* "View site" pill */}
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#6D28D9] hover:bg-slate-100 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-pill text-xs font-bold text-[#0B1B3D] hover:bg-white/90 transition-all"
           >
-            <Globe className="w-4 h-4 text-[#7C3AED]" />
+            <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
             <span>View site</span>
           </Link>
 
-          {/* "Log out" button with exit door icon */}
+          {/* "Log out" pill */}
           <form action={logoutAction}>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-pill text-xs font-bold text-slate-700 hover:text-red-600 hover:bg-red-50/90 hover:border-red-200 transition-all cursor-pointer"
             >
-              <LogOut className="w-4 h-4 text-slate-500" />
-              <span>Log out</span>
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Log out</span>
             </button>
           </form>
         </div>

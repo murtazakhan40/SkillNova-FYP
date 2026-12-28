@@ -37,6 +37,12 @@ import {
 } from "lucide-react";
 import { toggleLessonProgress, claimCertificateAction } from "@/app/actions/learning";
 import {
+  saveLessonNoteAction,
+  deleteLessonNoteAction,
+  recordLessonWatchAction,
+} from "@/app/actions/lesson-player";
+import { parseYouTubeUrl, isSafeEmbedUrl } from "@/lib/youtube";
+import {
   submitAssignmentAction,
   uploadLessonResourceAction,
   deleteLessonResourceAction,
@@ -142,6 +148,9 @@ export interface ClassroomPlayerProps {
   currentProgress: number;
   certificateCode: string | null;
   isInstructor: boolean;
+  initialNote?: string;
+  initialNoteUpdatedAt?: string | null;
+  continueWatchingLesson?: { id: string; title: string } | null;
 }
 
 export function ClassroomPlayer({
@@ -152,6 +161,9 @@ export function ClassroomPlayer({
   currentProgress,
   certificateCode,
   isInstructor,
+  initialNote = "",
+  initialNoteUpdatedAt = null,
+  continueWatchingLesson = null,
 }: ClassroomPlayerProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"NOTES" | "MY_NOTES" | "RESOURCES" | "ASSIGNMENT" | "QA">("NOTES");
@@ -173,26 +185,73 @@ export function ClassroomPlayer({
     }, 4000);
   };
 
-  // Personal student study notes persisted per lesson in localStorage
-  const notesStorageKey = `sn_lesson_notes_${course.id}_${currentLesson.id}`;
-  const [personalNotes, setPersonalNotes] = useState("");
-  const [notesSavedLabel, setNotesSavedLabel] = useState<string | null>(null);
+  // Personal student study notes persisted per lesson in PostgreSQL
+  const [personalNotes, setPersonalNotes] = useState(initialNote);
+  const [notesSavedLabel, setNotesSavedLabel] = useState<string | null>(
+    initialNoteUpdatedAt ? "Saved to account" : null
+  );
+  const [isSavingNote, setIsSavingNote] = useState(false);
+  const noteSaveTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(notesStorageKey);
-      setPersonalNotes(saved || "");
-      setNotesSavedLabel(saved ? "Saved locally" : null);
-    } catch {}
-  }, [notesStorageKey]);
+    setPersonalNotes(initialNote);
+    setNotesSavedLabel(initialNoteUpdatedAt ? "Saved to account" : null);
+  }, [currentLesson.id, initialNote, initialNoteUpdatedAt]);
+
+  // Record this lesson as the most recently watched for "Continue Watching"
+  useEffect(() => {
+    recordLessonWatchAction(currentLesson.id, 0).catch(() => {});
+  }, [currentLesson.id]);
+
+  const persistNoteToDb = async (val: string) => {
+    setIsSavingNote(true);
+    setNotesSavedLabel("Saving...");
+    const res = await saveLessonNoteAction(currentLesson.id, val);
+    setIsSavingNote(false);
+    if (res.success) {
+      setNotesSavedLabel("Saved to database");
+    } else {
+      setNotesSavedLabel("Save failed");
+      showToast("error", res.error || "Could not save note to database.");
+    }
+  };
 
   const handlePersonalNotesChange = (val: string) => {
     setPersonalNotes(val);
-    try {
-      localStorage.setItem(notesStorageKey, val);
-      setNotesSavedLabel("Saved just now");
-    } catch {}
+    setNotesSavedLabel("Unsaved changes...");
+    if (noteSaveTimerRef.current) clearTimeout(noteSaveTimerRef.current);
+    noteSaveTimerRef.current = setTimeout(() => {
+      persistNoteToDb(val);
+    }, 700);
   };
+
+  const handleClearPersonalNotes = async () => {
+    if (noteSaveTimerRef.current) clearTimeout(noteSaveTimerRef.current);
+    setPersonalNotes("");
+    setIsSavingNote(true);
+    const res = await deleteLessonNoteAction(currentLesson.id);
+    setIsSavingNote(false);
+    if (res.success) {
+      setNotesSavedLabel(null);
+      showToast("info", "Notes cleared from database.");
+    } else {
+      showToast("error", res.error || "Could not clear notes.");
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (noteSaveTimerRef.current) clearTimeout(noteSaveTimerRef.current);
+    };
+  }, []);
+
+  // Parse YouTube URLs into privacy-enhanced embeds with creator attribution
+  const youtubeVideo = parseYouTubeUrl(currentLesson.videoUrl);
+  const resolvedEmbedUrl = youtubeVideo
+    ? youtubeVideo.embedUrl
+    : isSafeEmbedUrl(currentLesson.videoUrl)
+    ? currentLesson.videoUrl
+    : null;
 
   // Next-lesson quick prompt after completion & celebration modal
   const [showNextLessonBanner, setShowNextLessonBanner] = useState(false);
@@ -595,14 +654,39 @@ export function ClassroomPlayer({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Player & Interactive Content (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
+            {/* Continue Watching Banner (when returning to a course) */}
+            {continueWatchingLesson && (
+              <div className="p-3.5 rounded-2xl bg-[#0B1B3D]/95 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md border border-white/10">
+                <div className="flex items-center gap-2.5 text-xs">
+                  <PlayCircle className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
+                      Continue Watching
+                    </span>
+                    <span className="font-semibold text-white">
+                      {continueWatchingLesson.title}
+                    </span>
+                  </div>
+                </div>
+                <Link
+                  href={`/courses/${course.slug}/learn/${continueWatchingLesson.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-colors shrink-0"
+                >
+                  <span>Resume Lesson</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            )}
+
             {/* Embedded Video Display */}
             <div className="bg-black rounded-2xl overflow-hidden shadow-xl aspect-video relative border border-slate-800">
-              {currentLesson.videoUrl ? (
+              {resolvedEmbedUrl ? (
                 <iframe
-                  src={currentLesson.videoUrl}
+                  src={resolvedEmbedUrl}
                   title={currentLesson.title}
                   className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               ) : (
@@ -625,6 +709,28 @@ export function ClassroomPlayer({
                 </div>
               )}
             </div>
+
+            {/* Video Creator Credit & Attribution Bar */}
+            {youtubeVideo && (
+              <div className="px-4 py-3 rounded-xl bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-slate-600">
+                  <PlayCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>
+                    <strong className="text-[#0B1B3D]">Creator Credit:</strong> Hosted on YouTube • Curated by{" "}
+                    <span className="font-semibold text-[#0B1B3D]">{course.instructor.name}</span>
+                  </span>
+                </div>
+                <a
+                  href={youtubeVideo.watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#FF6B00] hover:text-[#EA580C] transition-colors shrink-0"
+                >
+                  <span>Watch on YouTube</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
 
             {/* Transparent Self-Paced Completion Rule Banner */}
             <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-xl flex items-start gap-2.5 text-xs text-slate-700">
@@ -798,20 +904,33 @@ export function ClassroomPlayer({
                         <span>Personal Study Notes — {currentLesson.title}</span>
                       </h3>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Auto-saved privately in your browser for quick revision before quizzes.
+                        Auto-saved privately to your SkillNova account in PostgreSQL — available across devices.
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       {notesSavedLabel && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                          <Check className="w-3 h-3" />
+                          {isSavingNote ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <Check className="w-3 h-3" />
+                          )}
                           <span>{notesSavedLabel}</span>
                         </span>
                       )}
+                      <button
+                        type="button"
+                        disabled={isSavingNote}
+                        onClick={() => persistNoteToDb(personalNotes)}
+                        className="text-[11px] font-bold text-white bg-[#0B1B3D] hover:bg-[#132752] px-3 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        Save Now
+                      </button>
                       {personalNotes.trim().length > 0 && (
                         <button
                           type="button"
-                          onClick={() => handlePersonalNotesChange("")}
+                          disabled={isSavingNote}
+                          onClick={handleClearPersonalNotes}
                           className="text-[11px] font-semibold text-slate-500 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
                         >
                           Clear Notes

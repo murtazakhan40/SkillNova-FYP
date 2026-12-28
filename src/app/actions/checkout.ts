@@ -1,5 +1,6 @@
 "use server";
 
+import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAuth } from "@/lib/auth";
@@ -42,16 +43,14 @@ export async function initiateCourseOrderAction(courseId: string) {
     redirect(`/courses/${course.slug}/learn`);
   }
 
-  // Reuse existing pending order if created within the last 30 minutes
+  // Reuse existing active order (PENDING or AWAITING_VERIFICATION)
   const recentPendingOrder = await db.order.findFirst({
     where: {
       userId: user.id,
       courseId: course.id,
-      status: "PENDING",
-      createdAt: {
-        gte: new Date(Date.now() - 30 * 60 * 1000),
-      },
+      status: { in: ["PENDING", "AWAITING_VERIFICATION"] },
     },
+    orderBy: { createdAt: "desc" },
   });
 
   if (recentPendingOrder) {
@@ -65,9 +64,9 @@ export async function initiateCourseOrderAction(courseId: string) {
     };
   }
 
-  const orderSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+  const orderSuffix = crypto.randomBytes(4).toString("hex").toUpperCase();
   const orderNumber = `ORD-2026-${orderSuffix}`;
-  const idempotencyKey = `idemp_${user.id}_${course.id}_${Date.now()}`;
+  const idempotencyKey = `idemp_${user.id}_${course.id}_${crypto.randomUUID()}`;
 
   const newOrder = await db.order.create({
     data: {
@@ -100,6 +99,13 @@ export async function initiateCourseOrderAction(courseId: string) {
  * and grants enrollment inside an atomic ACID transaction.
  */
 export async function processSimulatedPaymentAction(formData: FormData) {
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ENABLE_DEMO_PAYMENTS !== "true"
+  ) {
+    return { error: "Simulated demo payments are disabled in production mode." };
+  }
+
   const user = await requireAuth();
 
   const orderNumber = (formData.get("orderNumber") as string)?.trim();
@@ -145,7 +151,7 @@ export async function processSimulatedPaymentAction(formData: FormData) {
         data: { status: "FAILED" },
       });
 
-      const failedTxnId = `TXN-FAIL-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+      const failedTxnId = `TXN-FAIL-${crypto.randomBytes(5).toString("hex").toUpperCase()}`;
       await tx.payment.create({
         data: {
           orderId: order.id,
@@ -173,7 +179,7 @@ export async function processSimulatedPaymentAction(formData: FormData) {
   }
 
   // Handle Successful Simulated Payment (Atomic ACID Transaction)
-  const txnId = `TXN-DEMO-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+  const txnId = `TXN-DEMO-${crypto.randomBytes(5).toString("hex").toUpperCase()}`;
 
   await db.$transaction(async (tx) => {
     // 1. Mark Order as COMPLETED

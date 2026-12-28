@@ -3,26 +3,60 @@ import crypto from "node:crypto";
 import { describe, it, expect } from "vitest";
 
 describe("Unit: Security Hardening & Vulnerability Guards", () => {
-  it("should block path traversal attempts when resolving download paths", () => {
+  it("should block path traversal AND sibling-prefix bypass attempts when resolving download paths", () => {
     const uploadsRoot = path.resolve(process.cwd(), "uploads");
     const maliciousPaths = [
       "../../etc/passwd",
       "../.env",
       "..\\..\\windows\\system32\\cmd.exe",
       "assignments/../../../secret.txt",
+      "../uploads_evil/secret.pdf",
     ];
 
     maliciousPaths.forEach((malPath) => {
       const cleanRelative = malPath.replace(/^\/?uploads\/?/, "");
       const resolved = path.resolve(uploadsRoot, cleanRelative);
-      const isContained = resolved.startsWith(uploadsRoot);
+      const isContained = resolved.startsWith(uploadsRoot + path.sep);
       expect(isContained).toBe(false);
     });
 
     // Legitimate path should pass
     const legitPath = "assignments/123/submission_file.pdf";
     const legitResolved = path.resolve(uploadsRoot, legitPath);
-    expect(legitResolved.startsWith(uploadsRoot)).toBe(true);
+    expect(legitResolved.startsWith(uploadsRoot + path.sep)).toBe(true);
+  });
+
+  it("should enforce HTTPS-only embed URLs and reject javascript/data URI injection", () => {
+    const isSafeHttpsUrl = (raw: string) => {
+      try {
+        const parsed = new URL(raw.trim());
+        return parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    };
+
+    expect(isSafeHttpsUrl("https://www.youtube.com/embed/abc123")).toBe(true);
+    expect(isSafeHttpsUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeHttpsUrl("data:text/html,<script>alert(1)</script>")).toBe(false);
+    expect(isSafeHttpsUrl("http://insecure.example.com/video")).toBe(false);
+  });
+
+  it("should reject unsafe avatar URL protocols in UserProfileSchema", async () => {
+    const { UserProfileSchema } = await import("@/lib/validations");
+    const badResult = UserProfileSchema.safeParse({
+      name: "Test User",
+      email: "test@example.com",
+      avatar: "javascript:alert(document.cookie)",
+    });
+    expect(badResult.success).toBe(false);
+
+    const goodRelative = UserProfileSchema.safeParse({
+      name: "Test User",
+      email: "test@example.com",
+      avatar: "/uploads/avatars/user-1.png",
+    });
+    expect(goodRelative.success).toBe(true);
   });
 
   it("should disallow SVG avatar uploads to prevent Stored XSS vectors", () => {

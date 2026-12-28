@@ -8,6 +8,7 @@ import {
   signSessionToken,
   verifySessionToken,
 } from "./token";
+import { isSessionVersionValid } from "./security-auth";
 
 export * from "./token";
 
@@ -43,12 +44,13 @@ export async function verifyCredentials(
     id: user.id,
     name: user.name,
     email: user.email,
-    role: user.role as "STUDENT" | "TRAINER" | "ADMIN",
+    role: user.role as "STUDENT" | "TRAINER" | "ADMIN" | "PARENT",
     avatar: user.avatar,
     headline: user.headline,
     phone: user.phone,
     age: user.age,
     parentEmail: user.parentEmail,
+    sessionVersion: user.sessionVersion ?? 1,
   };
 }
 
@@ -81,7 +83,21 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       return null;
     }
 
-    return verifySessionToken(sessionCookie.value);
+    const session = verifySessionToken(sessionCookie.value);
+    if (!session) {
+      return null;
+    }
+
+    // Enforce global logout by checking DB sessionVersion
+    const dbUser = await db.user.findUnique({
+      where: { id: session.id },
+      select: { sessionVersion: true },
+    });
+    if (!dbUser || !isSessionVersionValid(session.sessionVersion, dbUser.sessionVersion)) {
+      return null;
+    }
+
+    return session;
   } catch {
     return null;
   }
@@ -116,7 +132,7 @@ export async function requireAuth(): Promise<SessionUser> {
  * Server-Side Assertion: Require a specific user role.
  */
 export async function requireRole(
-  allowedRoles: ("STUDENT" | "TRAINER" | "ADMIN")[]
+  allowedRoles: ("STUDENT" | "TRAINER" | "ADMIN" | "PARENT")[]
 ): Promise<SessionUser> {
   const user = await requireAuth();
   if (!allowedRoles.includes(user.role)) {

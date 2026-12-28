@@ -110,6 +110,19 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
 
   return (
     <div className="w-full">
+      {/* Simple 3-Step Registration Indicator */}
+      <div className="grid grid-cols-3 gap-2 mb-5 text-[10px] sm:text-[11px] font-bold">
+        <div className="px-3 py-2 rounded-xl bg-[#0B1B3D] text-white text-center">
+          1. Choose Role
+        </div>
+        <div className="px-3 py-2 rounded-xl bg-orange-50 text-[#FF6B00] border border-orange-200 text-center">
+          2. Your Details
+        </div>
+        <div className="px-3 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-center">
+          {role === "TRAINER" ? "3. Admin Review" : "3. Start Learning"}
+        </div>
+      </div>
+
       {/* Role Selection Tabs */}
       <div className="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6 border border-slate-200/80">
         <button
@@ -168,10 +181,10 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
             </div>
             <div>
               <h3 className="text-xs font-bold text-[#0B1B3D] font-heading">
-                Faculty Instructor Onboarding
+                Trainer / Faculty Application
               </h3>
               <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                Register to author technical curricula, design student quizzes, review and evaluate assignment project submissions, and train prospective engineers.
+                New trainer accounts require <strong>admin approval</strong> before creating courses, live classes, or practical labs. You will be notified as soon as an admin reviews your profile.
               </p>
             </div>
           </>

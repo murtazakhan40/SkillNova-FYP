@@ -16,7 +16,7 @@ export function WeeklyActivityCard({
   const activeDays = activity.filter((a) => a.count > 0).length;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between h-full">
+    <div className="liquid-glass rounded-[24px] p-6 flex flex-col justify-between h-full transition-all duration-300 hover:shadow-[0_18px_40px_-14px_rgba(11,27,61,0.14)]">
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>

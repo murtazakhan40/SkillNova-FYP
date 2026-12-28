@@ -221,11 +221,11 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
       {/* Preview Report Modal */}
       {showPreview && previewReport && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 liquid-glass-backdrop flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setShowPreview(false)}
         >
           <div
-            className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden"
+            className="liquid-glass-elevated w-full max-w-xl rounded-[28px] overflow-hidden animate-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

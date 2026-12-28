@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Star, BookOpen, ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import { getLearningTypeMeta } from "@/lib/course-types";
 
 interface CourseCardProps {
   course: {
@@ -11,6 +12,7 @@ interface CourseCardProps {
     subtitle?: string | null;
     price: number;
     level: string;
+    learningType?: string | null;
     thumbnail?: string | null;
     category?: { name: string } | null;
     instructor?: { name: string; avatar?: string | null } | null;
@@ -20,14 +22,15 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course }: CourseCardProps) {
+  const typeMeta = getLearningTypeMeta(course.learningType);
   const lessonCount =
     course.sections?.reduce((acc, s) => acc + (s.lessons?.length || 0), 0) || 0;
 
-  const avgRating = course.reviews && course.reviews.length > 0
-    ? (course.reviews.reduce((acc, r) => acc + r.rating, 0) / course.reviews.length).toFixed(1)
-    : "5.0";
-
-  const reviewCount = course.reviews?.length || 1;
+  const reviewCount = course.reviews?.length || 0;
+  const avgRating =
+    reviewCount > 0 && course.reviews
+      ? (course.reviews.reduce((acc, r) => acc + r.rating, 0) / reviewCount).toFixed(1)
+      : null;
 
   const levelColor = {
     BEGINNER: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -66,6 +69,15 @@ export function CourseCard({ course }: CourseCardProps) {
           </div>
         )}
 
+        {/* Learning Type Badge (Bottom Left) */}
+        <div className="absolute bottom-3 left-3">
+          <span
+            className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full border backdrop-blur-md shadow-sm uppercase tracking-wider ${typeMeta.badgeClass}`}
+          >
+            {typeMeta.badgeText}
+          </span>
+        </div>
+
         {/* Price tag badge */}
         <div className="absolute bottom-3 right-3">
           <span className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white font-heading font-extrabold text-xs shadow-md tracking-tight">
@@ -79,11 +91,17 @@ export function CourseCard({ course }: CourseCardProps) {
         <div>
           {/* Rating & Lessons */}
           <div className="flex items-center justify-between text-xs text-slate-500 mb-2.5">
-            <div className="flex items-center gap-1 text-amber-500 font-semibold">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span className="font-bold">{avgRating}</span>
-              <span className="text-slate-400 font-normal">({reviewCount})</span>
-            </div>
+            {avgRating ? (
+              <div className="flex items-center gap-1 text-amber-500 font-semibold">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span className="font-bold">{avgRating}</span>
+                <span className="text-slate-400 font-normal">({reviewCount})</span>
+              </div>
+            ) : (
+              <span className="text-[11px] font-semibold text-slate-400">
+                No reviews yet
+              </span>
+            )}
             {lessonCount > 0 && (
               <div className="flex items-center gap-1 text-slate-500 font-medium">
                 <BookOpen className="w-3.5 h-3.5 text-slate-400" />
@@ -132,10 +150,12 @@ export function CourseCard({ course }: CourseCardProps) {
 
           <Link
             href={`/courses/${course.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B00] hover:text-[#EA580C] group/btn transition-colors"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] hover:bg-[#FF6B00] text-white shadow-xs transition-colors shrink-0 group/btn"
           >
-            <span>Details</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+            <span>
+              {typeMeta.value === "RECORDED" ? "Enroll" : "Apply"}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
           </Link>
         </div>
       </div>

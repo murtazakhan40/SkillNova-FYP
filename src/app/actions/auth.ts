@@ -70,6 +70,36 @@ function clearRateLimit(key: string) {
   loginAttempts.delete(key);
 }
 
+const resetRequests = new Map<string, { count: number; firstAttempt: number }>();
+const MAX_RESET_REQUESTS = 3;
+const RESET_WINDOW_MS = 15 * 60 * 1000;
+
+function checkResetRateLimit(key: string): boolean {
+  const now = Date.now();
+  const entry = resetRequests.get(key);
+  if (!entry || now - entry.firstAttempt > RESET_WINDOW_MS) {
+    resetRequests.set(key, { count: 1, firstAttempt: now });
+    return true;
+  }
+  if (entry.count >= MAX_RESET_REQUESTS) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
+function sanitizeLocalRedirect(rawRedirect: unknown): string | null {
+  if (
+    typeof rawRedirect === "string" &&
+    rawRedirect.startsWith("/") &&
+    !rawRedirect.startsWith("//") &&
+    !rawRedirect.startsWith("/\\")
+  ) {
+    return rawRedirect;
+  }
+  return null;
+}
+
 export async function loginAction(prevState: unknown, formData: FormData) {
   const parsed = LoginSchema.safeParse({
     email: formData.get("email"),
@@ -167,6 +197,8 @@ export async function loginAction(prevState: unknown, formData: FormData) {
     redirect("/dashboard/admin");
   } else if (user.role === "TRAINER") {
     redirect("/dashboard/trainer");
+  } else if (user.role === "PARENT") {
+    redirect("/dashboard/parent");
   } else {
     redirect("/dashboard/student");
   }
@@ -177,8 +209,14 @@ export async function loginAction(prevState: unknown, formData: FormData) {
  */
 export async function requestPasswordResetAction(prevState: unknown, formData: FormData) {
   const emailRaw = (formData.get("email") as string)?.toLowerCase().trim();
-  if (!emailRaw) {
-    return { error: "Please enter your registered email address." };
+  if (!emailRaw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) {
+    return { error: "Please enter a valid registered email address." };
+  }
+
+  if (!checkResetRateLimit(emailRaw)) {
+    return {
+      error: "Too many password recovery requests. Please wait 15 minutes before trying again.",
+    };
   }
 
   const user = await db.user.findUnique({
@@ -280,9 +318,8 @@ export async function registerAction(prevState: unknown, formData: FormData) {
 
     const passwordHash = await bcrypt.hash(password, 12);
     const formattedHeadline = `${headline} • ${experienceYears} Experience`;
-    const formattedBio = `${bio}\n\nPrimary Teaching Domain: ${teachingDomain}${
-      portfolioUrl ? `\nPortfolio/Profile: ${portfolioUrl}` : ""
-    }`;
+    const formattedBio = `${bio}\n\nPrimary Teaching Domain: ${teachingDomain}${portfolioUrl ? `\nPortfolio/Profile: ${portfolioUrl}` : ""
+      }`;
 
     const newTrainer = await db.user.create({
       data: {
@@ -290,27 +327,44 @@ export async function registerAction(prevState: unknown, formData: FormData) {
         email,
         passwordHash,
         role: "TRAINER",
+        trainerApprovalStatus: "PENDING",
         phone,
         headline: formattedHeadline,
         bio: formattedBio,
       },
     });
 
-    // In-app Welcome Notification
+    // Notify trainer (pending approval) & all admins
     try {
       await db.notification.create({
         data: {
           userId: newTrainer.id,
           type: "SYSTEM",
-          title: "Welcome to SkillNova Faculty!",
-          message: `Welcome aboard, Instructor ${newTrainer.name}! Your Trainer Studio is ready. You can now author new courses, design quizzes, and grade student submissions.`,
+          title: "Trainer Application Pending Approval",
+          message: `Thank you for applying, ${newTrainer.name}! An administrator must review and approve your faculty account before you can create courses or schedule classes.`,
           link: "/dashboard/trainer",
         },
       });
 
+      const admins = await db.user.findMany({
+        where: { role: "ADMIN" },
+        select: { id: true },
+      });
+      if (admins.length > 0) {
+        await db.notification.createMany({
+          data: admins.map((admin) => ({
+            userId: admin.id,
+            type: "USER",
+            title: "New Trainer Pending Approval",
+            message: `${newTrainer.name} (${newTrainer.email}) applied as a Trainer. Review and approve or reject in User Governance.`,
+            link: "/dashboard/admin/users",
+          })),
+        });
+      }
+
       await db.auditLog.create({
         data: {
-          action: "USER_REGISTERED_TRAINER",
+          action: "USER_REGISTERED_TRAINER_PENDING",
           entity: "User",
           entityId: newTrainer.id,
           userId: newTrainer.id,
@@ -319,6 +373,7 @@ export async function registerAction(prevState: unknown, formData: FormData) {
             headline: formattedHeadline,
             teachingDomain,
             experienceYears,
+            trainerApprovalStatus: "PENDING",
           }),
         },
       });
@@ -395,8 +450,8 @@ export async function registerAction(prevState: unknown, formData: FormData) {
   const formattedHeadline = educationLevel
     ? `${educationLevel}${fieldOfInterest ? ` • Focus: ${fieldOfInterest}` : ""}`
     : fieldOfInterest
-    ? `Student • Focus: ${fieldOfInterest}`
-    : "Student Learner";
+      ? `Student • Focus: ${fieldOfInterest}`
+      : "Student Learner";
 
   const newStudent = await db.user.create({
     data: {
@@ -524,8 +579,9 @@ export async function quickDemoLogin(
     phone: user.phone,
   });
 
-  if (redirectTo) {
-    redirect(redirectTo);
+  const safeRedirect = sanitizeLocalRedirect(redirectTo);
+  if (safeRedirect) {
+    redirect(safeRedirect);
   }
 
   if (user.role === "ADMIN") {

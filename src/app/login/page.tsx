@@ -45,7 +45,7 @@ export default async function LoginPage({
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-white py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-slate-100">
+        <div className="liquid-glass-elevated py-8 px-6 rounded-[28px] sm:px-10 animate-in zoom-in-95">
           {errorParam && (
             <div className="mb-4 p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">
               {errorParam === "demo_disabled_in_production" 

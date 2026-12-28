@@ -106,6 +106,39 @@ export default async function ClassroomPage({ params }: ClassroomPageProps) {
     notFound();
   }
 
+  // Fetch user's saved DB note for this lesson + most recently watched lesson for "Continue Watching"
+  const [savedNote, lastWatchedProgress] = await Promise.all([
+    db.lessonNote.findUnique({
+      where: {
+        userId_lessonId: {
+          userId: user.id,
+          lessonId: targetLesson.id,
+        },
+      },
+      select: { content: true, updatedAt: true },
+    }),
+    db.lessonProgress.findFirst({
+      where: {
+        userId: user.id,
+        lessonId: { in: allLessonIds },
+        lastWatchedAt: { not: null },
+      },
+      orderBy: { lastWatchedAt: "desc" },
+      select: {
+        lessonId: true,
+        lesson: { select: { title: true } },
+      },
+    }),
+  ]);
+
+  const continueWatchingLesson =
+    lastWatchedProgress && lastWatchedProgress.lessonId !== targetLesson.id
+      ? {
+          id: lastWatchedProgress.lessonId,
+          title: lastWatchedProgress.lesson.title,
+        }
+      : null;
+
   // Check if certificate exists for this user and course
   const certificate = await db.certificate.findUnique({
     where: {
@@ -266,6 +299,9 @@ export default async function ClassroomPage({ params }: ClassroomPageProps) {
         currentProgress={currentProgress}
         certificateCode={certificate?.certificateCode || null}
         isInstructor={isInstructor}
+        initialNote={savedNote?.content || ""}
+        initialNoteUpdatedAt={savedNote?.updatedAt ? savedNote.updatedAt.toISOString() : null}
+        continueWatchingLesson={continueWatchingLesson}
       />
 
       <Footer />

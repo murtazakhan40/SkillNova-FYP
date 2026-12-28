@@ -41,6 +41,9 @@ yarn-error.log*
 *test.db*
 *.bak
 /uploads
+/private_uploads
+/private_backups
+*.snbk
 
 # vercel
 .vercel

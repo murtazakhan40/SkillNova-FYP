@@ -112,6 +112,45 @@ function scanFile(filePath: string) {
         codeSnippet: trimmed,
       });
     }
+
+    // 6. Path traversal prefix check missing directory separator
+    if (/\.startsWith\(uploadsRoot\)/.test(trimmed)) {
+      findings.push({
+        file: relPath,
+        line: lineNum,
+        category: "Path Traversal",
+        severity: "HIGH",
+        description: "Path containment check missing + path.sep directory boundary.",
+        codeSnippet: trimmed,
+      });
+    }
+
+    // 7. Weak Math.random() in server actions / lib modules
+    if (
+      (relPath.includes(`actions${path.sep}`) || relPath.includes(`lib${path.sep}`) || relPath.includes(`api${path.sep}`)) &&
+      trimmed.includes("Math.random()")
+    ) {
+      findings.push({
+        file: relPath,
+        line: lineNum,
+        category: "Weak Randomness",
+        severity: "MEDIUM",
+        description: "Math.random() used in server-side code; prefer node:crypto.",
+        codeSnippet: trimmed,
+      });
+    }
+
+    // 8. SVG upload allowance check
+    if (trimmed.includes('".svg"') && content.includes("ALLOWED_FILE_EXTENSIONS")) {
+      findings.push({
+        file: relPath,
+        line: lineNum,
+        category: "Stored XSS",
+        severity: "HIGH",
+        description: "SVG files permitted in upload allowlist.",
+        codeSnippet: trimmed,
+      });
+    }
   });
 }
 
