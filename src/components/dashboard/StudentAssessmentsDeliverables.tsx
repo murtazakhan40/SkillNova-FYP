@@ -57,7 +57,7 @@ export function StudentAssessmentsDeliverables({
       {/* Header with Switcher Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
-          <h2 className="text-lg font-bold text-[#0B1B3D]">
+          <h2 className="text-lg font-bold text-[#0B1B3A]">
             Academic Deliverables & Assessment Center
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -72,11 +72,11 @@ export function StudentAssessmentsDeliverables({
             onClick={() => setActiveTab("ASSIGNMENTS")}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "ASSIGNMENTS"
-                ? "bg-white text-[#0B1B3D] shadow-xs"
-                : "text-slate-600 hover:text-[#0B1B3D]"
+                ? "bg-white text-[#0B1B3A] shadow-xs"
+                : "text-slate-600 hover:text-[#0B1B3A]"
             }`}
           >
-            <FileText className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <FileText className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Assignments ({assignments.length})</span>
           </button>
           <button
@@ -84,8 +84,8 @@ export function StudentAssessmentsDeliverables({
             onClick={() => setActiveTab("QUIZZES")}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "QUIZZES"
-                ? "bg-white text-[#0B1B3D] shadow-xs"
-                : "text-slate-600 hover:text-[#0B1B3D]"
+                ? "bg-white text-[#0B1B3A] shadow-xs"
+                : "text-slate-600 hover:text-[#0B1B3A]"
             }`}
           >
             <HelpCircle className="w-3.5 h-3.5 text-blue-600" />
@@ -132,7 +132,7 @@ export function StudentAssessmentsDeliverables({
                               Evaluated: {sub.score}/{item.maxScore} pts
                             </span>
                           ) : isResubmit ? (
-                            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-orange-100 text-[#FF6B00] border border-orange-200">
+                            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-orange-100 text-[#FF6B5E] border border-orange-200">
                               Revision Requested
                             </span>
                           ) : isSubmitted ? (
@@ -157,7 +157,7 @@ export function StudentAssessmentsDeliverables({
                           )}
                         </div>
 
-                        <h3 className="text-sm font-bold text-[#0B1B3D]">
+                        <h3 className="text-sm font-bold text-[#0B1B3A]">
                           {item.title}
                         </h3>
 
@@ -172,12 +172,12 @@ export function StudentAssessmentsDeliverables({
                           href={`/courses/${item.courseSlug}/learn`}
                           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs ${
                             isResubmit
-                              ? "bg-[#FF6B00] text-white hover:bg-[#EA580C]"
+                              ? "bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E]"
                               : isGraded
                               ? "bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50"
                               : isOverdue
                               ? "bg-red-600 text-white hover:bg-red-700"
-                              : "bg-[#0B1B3D] text-white hover:bg-[#132752]"
+                              : "bg-[#0B1B3A] text-white hover:bg-[#132752]"
                           }`}
                         >
                           <span>{sub ? "View Submission" : "Open Workspace"}</span>
@@ -189,8 +189,8 @@ export function StudentAssessmentsDeliverables({
                     {/* Trainer Feedback Callout (if feedback exists) */}
                     {sub?.feedback && (
                       <div className="mt-3.5 p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1B3D]">
-                          <MessageSquare className="w-3.5 h-3.5 text-[#FF6B00]" />
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1B3A]">
+                          <MessageSquare className="w-3.5 h-3.5 text-[#FF6B5E]" />
                           <span>Instructor Evaluation Feedback:</span>
                         </div>
                         <p className="text-slate-600 italic pl-5">
@@ -235,7 +235,7 @@ export function StudentAssessmentsDeliverables({
                       </span>
                     </div>
 
-                    <h4 className="text-xs font-bold text-[#0B1B3D] pt-1">
+                    <h4 className="text-xs font-bold text-[#0B1B3A] pt-1">
                       {sub.quizTitle}
                     </h4>
 
@@ -251,7 +251,7 @@ export function StudentAssessmentsDeliverables({
                     <span className="text-slate-400">{sub.date}</span>
                     <Link
                       href={`/courses/${sub.courseSlug}/quiz/${sub.quizId}`}
-                      className="text-xs font-bold text-[#FF6B00] hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-bold text-[#FF6B5E] hover:underline inline-flex items-center gap-1"
                     >
                       <span>{sub.passed ? "Review Questions" : "Retake Quiz"}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -266,7 +266,7 @@ export function StudentAssessmentsDeliverables({
               <p className="text-xs font-medium">No quiz attempts submitted yet.</p>
               <Link
                 href="/dashboard/student/quizzes"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B00] hover:underline"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B5E] hover:underline"
               >
                 <span>Browse Course Quizzes</span>
                 <ArrowRight className="w-3 h-3" />

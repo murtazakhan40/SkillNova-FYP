@@ -533,7 +533,7 @@ export function ClassroomPlayer({
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       {/* Top Header Bar */}
-      <div className="bg-[#0B1B3D] text-white py-4 px-4 sm:px-8 border-b border-slate-800 sticky top-0 z-30 shadow-md">
+      <div className="bg-[#0B1B3A] text-white py-4 px-4 sm:px-8 border-b border-slate-800 sticky top-0 z-30 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
@@ -544,7 +544,7 @@ export function ClassroomPlayer({
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                 {course.category.name}
               </span>
               <h1 className="text-sm sm:text-base font-bold truncate max-w-xs sm:max-w-lg">
@@ -565,7 +565,7 @@ export function ClassroomPlayer({
             </div>
             <div className="w-24 sm:w-36 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
               <div
-                className="bg-gradient-to-r from-[#FF6B00] to-amber-400 h-2.5 rounded-full transition-all duration-500 shadow-sm"
+                className="bg-gradient-to-r from-[#FF6B5E] to-amber-400 h-2.5 rounded-full transition-all duration-500 shadow-sm"
                 style={{ width: `${currentProgress}%` }}
               />
             </div>
@@ -628,9 +628,9 @@ export function ClassroomPlayer({
               type="button"
               onClick={handleClaimCertificate}
               disabled={isClaimingCert}
-              className="px-5 py-2.5 bg-white hover:bg-amber-50 text-[#0B1B3D] font-extrabold rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer text-xs disabled:opacity-60 shrink-0"
+              className="px-5 py-2.5 bg-white hover:bg-amber-50 text-[#0B1B3A] font-extrabold rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer text-xs disabled:opacity-60 shrink-0"
             >
-              {isClaimingCert ? <Loader2 className="w-4 h-4 animate-spin text-[#FF6B00]" /> : <Award className="w-4 h-4 text-[#FF6B00]" />}
+              {isClaimingCert ? <Loader2 className="w-4 h-4 animate-spin text-[#FF6B5E]" /> : <Award className="w-4 h-4 text-[#FF6B5E]" />}
               <span>Claim Official Certificate 🎓</span>
             </button>
           </div>
@@ -656,9 +656,9 @@ export function ClassroomPlayer({
           <div className="lg:col-span-8 space-y-6">
             {/* Continue Watching Banner (when returning to a course) */}
             {continueWatchingLesson && (
-              <div className="p-3.5 rounded-2xl bg-[#0B1B3D]/95 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-[#0B1B3A]/95 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md border border-white/10">
                 <div className="flex items-center gap-2.5 text-xs">
-                  <PlayCircle className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                  <PlayCircle className="w-4 h-4 text-[#FF6B5E] shrink-0" />
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
                       Continue Watching
@@ -670,7 +670,7 @@ export function ClassroomPlayer({
                 </div>
                 <Link
                   href={`/courses/${course.slug}/learn/${continueWatchingLesson.id}`}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-colors shrink-0"
                 >
                   <span>Resume Lesson</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -690,8 +690,8 @@ export function ClassroomPlayer({
                   allowFullScreen
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 p-8 text-center bg-gradient-to-br from-slate-950 via-[#0B1B3D] to-slate-900">
-                  <PlayCircle className="w-16 h-16 text-[#FF6B00] mb-3" />
+                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 p-8 text-center bg-gradient-to-br from-slate-950 via-[#0B1B3A] to-slate-900">
+                  <PlayCircle className="w-16 h-16 text-[#FF6B5E] mb-3" />
                   <p className="text-sm sm:text-base font-bold text-slate-100">
                     Interactive Classroom Session
                   </p>
@@ -703,7 +703,7 @@ export function ClassroomPlayer({
                     onClick={() => setActiveTab("NOTES")}
                     className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer"
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <FileText className="w-3.5 h-3.5 text-[#FF6B5E]" />
                     <span>Open Lecture Notes</span>
                   </button>
                 </div>
@@ -716,15 +716,15 @@ export function ClassroomPlayer({
                 <div className="flex items-center gap-2 text-slate-600">
                   <PlayCircle className="w-4 h-4 text-rose-600 shrink-0" />
                   <span>
-                    <strong className="text-[#0B1B3D]">Creator Credit:</strong> Hosted on YouTube • Curated by{" "}
-                    <span className="font-semibold text-[#0B1B3D]">{course.instructor.name}</span>
+                    <strong className="text-[#0B1B3A]">Creator Credit:</strong> Hosted on YouTube • Curated by{" "}
+                    <span className="font-semibold text-[#0B1B3A]">{course.instructor.name}</span>
                   </span>
                 </div>
                 <a
                   href={youtubeVideo.watchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#FF6B00] hover:text-[#EA580C] transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#FF6B5E] hover:text-[#0F766E] transition-colors shrink-0"
                 >
                   <span>Watch on YouTube</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -749,7 +749,7 @@ export function ClassroomPlayer({
                 <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                   Lesson {currentLessonIndex + 1} of {allLessons.length} • {currentLesson.duration}
                 </span>
-                <h2 className="text-xl font-extrabold text-[#0B1B3D] mt-0.5">
+                <h2 className="text-xl font-extrabold text-[#0B1B3A] mt-0.5">
                   {currentLesson.title}
                 </h2>
               </div>
@@ -761,7 +761,7 @@ export function ClassroomPlayer({
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${
                   isCurrentCompleted
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100"
-                    : "bg-[#FF6B00] hover:bg-[#EA580C] text-white hover:scale-[1.02]"
+                    : "bg-[#FF6B5E] hover:bg-[#0F766E] text-white hover:scale-[1.02]"
                 } ${isPending ? "opacity-75 cursor-not-allowed" : ""}`}
               >
                 {isPending ? (
@@ -803,11 +803,11 @@ export function ClassroomPlayer({
                   onClick={() => setActiveTab("NOTES")}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     activeTab === "NOTES"
-                      ? "bg-white text-[#0B1B3D] shadow-xs border border-slate-200/80"
+                      ? "bg-white text-[#0B1B3A] shadow-xs border border-slate-200/80"
                       : "text-slate-500 hover:text-slate-800 hover:bg-white/50"
                   }`}
                 >
-                  <FileText className="w-4 h-4 text-[#FF6B00]" />
+                  <FileText className="w-4 h-4 text-[#FF6B5E]" />
                   <span>Lecture Notes</span>
                 </button>
 
@@ -816,7 +816,7 @@ export function ClassroomPlayer({
                   onClick={() => setActiveTab("MY_NOTES")}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     activeTab === "MY_NOTES"
-                      ? "bg-white text-[#0B1B3D] shadow-xs border border-slate-200/80"
+                      ? "bg-white text-[#0B1B3A] shadow-xs border border-slate-200/80"
                       : "text-slate-500 hover:text-slate-800 hover:bg-white/50"
                   }`}
                 >
@@ -834,7 +834,7 @@ export function ClassroomPlayer({
                   onClick={() => setActiveTab("RESOURCES")}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     activeTab === "RESOURCES"
-                      ? "bg-white text-[#0B1B3D] shadow-xs border border-slate-200/80"
+                      ? "bg-white text-[#0B1B3A] shadow-xs border border-slate-200/80"
                       : "text-slate-500 hover:text-slate-800 hover:bg-white/50"
                   }`}
                 >
@@ -847,7 +847,7 @@ export function ClassroomPlayer({
                   onClick={() => setActiveTab("ASSIGNMENT")}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     activeTab === "ASSIGNMENT"
-                      ? "bg-white text-[#0B1B3D] shadow-xs border border-slate-200/80"
+                      ? "bg-white text-[#0B1B3A] shadow-xs border border-slate-200/80"
                       : "text-slate-500 hover:text-slate-800 hover:bg-white/50"
                   }`}
                 >
@@ -867,7 +867,7 @@ export function ClassroomPlayer({
                   onClick={() => setActiveTab("QA")}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     activeTab === "QA"
-                      ? "bg-white text-[#0B1B3D] shadow-xs border border-slate-200/80"
+                      ? "bg-white text-[#0B1B3A] shadow-xs border border-slate-200/80"
                       : "text-slate-500 hover:text-slate-800 hover:bg-white/50"
                   }`}
                 >
@@ -899,12 +899,12 @@ export function ClassroomPlayer({
                 <div className="p-6 sm:p-8 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                      <h3 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
                         <StickyNote className="w-4 h-4 text-amber-500" />
                         <span>Personal Study Notes — {currentLesson.title}</span>
                       </h3>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Auto-saved privately to your SkillNova account in PostgreSQL — available across devices.
+                        Auto-saved privately to your Shaheed Muhammad Wazir Academy account in PostgreSQL — available across devices.
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -922,7 +922,7 @@ export function ClassroomPlayer({
                         type="button"
                         disabled={isSavingNote}
                         onClick={() => persistNoteToDb(personalNotes)}
-                        className="text-[11px] font-bold text-white bg-[#0B1B3D] hover:bg-[#132752] px-3 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                        className="text-[11px] font-bold text-white bg-[#0B1B3A] hover:bg-[#132752] px-3 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                       >
                         Save Now
                       </button>
@@ -943,7 +943,7 @@ export function ClassroomPlayer({
                     onChange={(e) => handlePersonalNotesChange(e.target.value)}
                     rows={8}
                     placeholder="Write key takeaways, code snippets, formulas, or questions for this lesson..."
-                    className="w-full p-4 rounded-2xl border border-slate-200 bg-amber-50/20 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent leading-relaxed"
+                    className="w-full p-4 rounded-2xl border border-slate-200 bg-amber-50/20 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent leading-relaxed"
                   />
                 </div>
               )}
@@ -953,7 +953,7 @@ export function ClassroomPlayer({
                 <div className="p-6 sm:p-8 space-y-6">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                      <h3 className="text-sm font-bold text-[#0B1B3D]">
+                      <h3 className="text-sm font-bold text-[#0B1B3A]">
                         Authorized Lesson Downloads & Assets
                       </h3>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -965,9 +965,9 @@ export function ClassroomPlayer({
                       <button
                         type="button"
                         onClick={() => setShowUploadModal(true)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-xs"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#FF6B00]" />
+                        <Upload className="w-3.5 h-3.5 text-[#FF6B5E]" />
                         <span>Upload Material</span>
                       </button>
                     )}
@@ -980,8 +980,8 @@ export function ClassroomPlayer({
                       className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#0B1B3D] flex items-center gap-2">
-                          <Upload className="w-4 h-4 text-[#FF6B00]" />
+                        <span className="text-xs font-bold text-[#0B1B3A] flex items-center gap-2">
+                          <Upload className="w-4 h-4 text-[#FF6B5E]" />
                           <span>Publish Lesson Resource</span>
                         </span>
                         <button
@@ -1013,7 +1013,7 @@ export function ClassroomPlayer({
                           value={resourceTitle}
                           onChange={(e) => setResourceTitle(e.target.value)}
                           placeholder="e.g. Next.js Architecture Cheatsheet (PDF)"
-                          className="w-full px-3.5 py-2 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                          className="w-full px-3.5 py-2 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                           required
                         />
                       </div>
@@ -1025,7 +1025,7 @@ export function ClassroomPlayer({
                         <input
                           type="file"
                           onChange={(e) => setResourceFile(e.target.files?.[0] || null)}
-                          className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FF6B00] file:text-white hover:file:bg-[#EA580C]"
+                          className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FF6B5E] file:text-[#0B1B3A] hover:file:bg-[#0F766E]"
                           required
                         />
                       </div>
@@ -1033,7 +1033,7 @@ export function ClassroomPlayer({
                       <button
                         type="submit"
                         disabled={isPending}
-                        className="w-full py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2"
+                        className="w-full py-2.5 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2"
                       >
                         {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                         <span>Publish to Enrolled Students</span>
@@ -1050,11 +1050,11 @@ export function ClassroomPlayer({
                           className="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-center justify-between gap-4"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center shrink-0">
                               <FolderArchive className="w-5 h-5" />
                             </div>
                             <div>
-                              <h4 className="text-xs font-bold text-[#0B1B3D]">{res.title}</h4>
+                              <h4 className="text-xs font-bold text-[#0B1B3A]">{res.title}</h4>
                               <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-0.5">
                                 <span className="font-mono">{res.fileName}</span>
                                 <span>•</span>
@@ -1068,7 +1068,7 @@ export function ClassroomPlayer({
                           <div className="flex items-center gap-2">
                             <a
                               href={`/api/courses/${course.slug}/resources/${res.id}/download`}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#FF6B00] hover:text-white text-slate-700 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#FF6B5E] hover:text-[#0B1B3A] text-slate-700 transition-colors"
                               download
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -1108,10 +1108,10 @@ export function ClassroomPlayer({
                     <div className="space-y-6">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                             Graded Capstone Assignment
                           </span>
-                          <h3 className="text-lg font-bold text-[#0B1B3D] mt-0.5">
+                          <h3 className="text-lg font-bold text-[#0B1B3A] mt-0.5">
                             {currentAssignment.title}
                           </h3>
                         </div>
@@ -1154,7 +1154,7 @@ export function ClassroomPlayer({
                                     Assignment Submitted Successfully!
                                   </h4>
                                   <p className="text-xs text-emerald-800 mt-0.5">
-                                    Your project solution has been safely recorded in the SkillNova Academic Registry and queued for faculty grading.
+                                    Your project solution has been safely recorded in the Shaheed Muhammad Wazir Academy Academic Registry and queued for faculty grading.
                                   </p>
                                   <div className="text-[11px] text-emerald-700 font-semibold mt-1 flex items-center gap-2">
                                     <span>Submitted: {formatDate(activeSubmission.submittedAt)}</span>
@@ -1167,9 +1167,9 @@ export function ClassroomPlayer({
                               <button
                                 type="button"
                                 onClick={() => setActiveTab("NOTES")}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-sm shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-sm shrink-0 cursor-pointer"
                               >
-                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B00]" />
+                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B5E]" />
                                 <span>Back to Course Lessons</span>
                               </button>
                             </div>
@@ -1180,7 +1180,7 @@ export function ClassroomPlayer({
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                               <div className="flex items-center gap-2">
                                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                                <span className="text-xs font-bold text-[#0B1B3D]">Your Active Submission</span>
+                                <span className="text-xs font-bold text-[#0B1B3A]">Your Active Submission</span>
                                 <span className="text-[11px] text-slate-400 font-normal">
                                   (Submitted {formatDate(activeSubmission.submittedAt)})
                                 </span>
@@ -1265,7 +1265,7 @@ export function ClassroomPlayer({
                                       href={activeSubmission.textContent}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B00] hover:underline w-fit mt-1"
+                                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B5E] hover:underline w-fit mt-1"
                                     >
                                       <span>Open Submitted Link</span>
                                       <ExternalLink className="w-3.5 h-3.5" />
@@ -1283,7 +1283,7 @@ export function ClassroomPlayer({
                                 </span>
                                 <div className="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
                                   <div className="flex items-center gap-2.5">
-                                    <Paperclip className="w-4 h-4 text-[#FF6B00]" />
+                                    <Paperclip className="w-4 h-4 text-[#FF6B5E]" />
                                     <div>
                                       <span className="font-semibold text-slate-800 block">
                                         {activeSubmission.fileName || "Submitted_Project_Archive.zip"}
@@ -1297,10 +1297,10 @@ export function ClassroomPlayer({
                                   </div>
                                   <a
                                     href={`/api/courses/${course.slug}/assignments/${activeSubmission.id}/download`}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-[#0B1B3D] hover:bg-slate-100 transition-colors shadow-xs"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-[#0B1B3A] hover:bg-slate-100 transition-colors shadow-xs"
                                     download
                                   >
-                                    <Download className="w-3.5 h-3.5 text-[#FF6B00]" />
+                                    <Download className="w-3.5 h-3.5 text-[#FF6B5E]" />
                                     <span>Download Solution</span>
                                   </a>
                                 </div>
@@ -1312,9 +1312,9 @@ export function ClassroomPlayer({
                               <button
                                 type="button"
                                 onClick={() => setActiveTab("NOTES")}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer"
                               >
-                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B00]" />
+                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B5E]" />
                                 <span>Back to Course Lessons</span>
                               </button>
 
@@ -1324,7 +1324,7 @@ export function ClassroomPlayer({
                                   setAssignmentText(activeSubmission.textContent || "");
                                   setIsEditingSubmission(true);
                                 }}
-                                className="text-xs font-bold text-slate-500 hover:text-[#0B1B3D] cursor-pointer"
+                                className="text-xs font-bold text-slate-500 hover:text-[#0B1B3A] cursor-pointer"
                               >
                                 Update / Resubmit Solution
                               </button>
@@ -1338,7 +1338,7 @@ export function ClassroomPlayer({
                           className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4"
                         >
                           <div className="flex items-center justify-between">
-                            <h4 className="text-xs font-bold text-[#0B1B3D]">
+                            <h4 className="text-xs font-bold text-[#0B1B3A]">
                               {isEditingSubmission ? "Update Your Submission" : "Submit Your Assignment"}
                             </h4>
                             {isEditingSubmission && (
@@ -1366,9 +1366,9 @@ export function ClassroomPlayer({
                               <button
                                 type="button"
                                 onClick={() => setActiveTab("NOTES")}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer mt-1"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer mt-1"
                               >
-                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B00]" />
+                                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B5E]" />
                                 <span>Back to Course Lessons</span>
                               </button>
                             </div>
@@ -1383,7 +1383,7 @@ export function ClassroomPlayer({
                               value={assignmentText}
                               onChange={(e) => setAssignmentText(e.target.value)}
                               placeholder="Provide repository URL, deployed demo link, and architectural notes..."
-                              className="w-full p-3.5 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] leading-relaxed"
+                              className="w-full p-3.5 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] leading-relaxed"
                             />
                           </div>
 
@@ -1394,14 +1394,14 @@ export function ClassroomPlayer({
                             <input
                               type="file"
                               onChange={(e) => setAssignmentFile(e.target.files?.[0] || null)}
-                              className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B1B3D] file:text-white hover:file:bg-[#132752]"
+                              className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B1B3A] file:text-white hover:file:bg-[#132752]"
                             />
                           </div>
 
                           <button
                             type="submit"
                             disabled={isPending}
-                            className="w-full py-3 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full py-3 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                           >
                             {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
                             <span>Submit Solution for Faculty Grading</span>
@@ -1425,7 +1425,7 @@ export function ClassroomPlayer({
               {activeTab === "QA" && (
                 <div className="p-6 sm:p-8 space-y-6">
                   <div className="border-b border-slate-100 pb-4">
-                    <h3 className="text-sm font-bold text-[#0B1B3D]">
+                    <h3 className="text-sm font-bold text-[#0B1B3A]">
                       Lesson Discussion & Academic Inquiry
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -1453,7 +1453,7 @@ export function ClassroomPlayer({
                         onChange={(e) => setQuestionContent(e.target.value)}
                         placeholder="Ask a question or share an insight about this lecture..."
                         maxLength={1500}
-                        className="w-full p-3.5 pr-20 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] leading-relaxed"
+                        className="w-full p-3.5 pr-20 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] leading-relaxed"
                         required
                       />
                       <span className="absolute right-3 bottom-3 text-[10px] text-slate-400 font-mono">
@@ -1468,7 +1468,7 @@ export function ClassroomPlayer({
                             type="checkbox"
                             checked={isAnswerPost}
                             onChange={(e) => setIsAnswerPost(e.target.checked)}
-                            className="rounded text-[#FF6B00] focus:ring-[#FF6B00]"
+                            className="rounded text-[#FF6B5E] focus:ring-[#FF6B5E]"
                           />
                           <span>Pin as Official Instructor Answer</span>
                         </label>
@@ -1477,9 +1477,9 @@ export function ClassroomPlayer({
                       <button
                         type="submit"
                         disabled={isPending || questionContent.trim().length < 3}
-                        className="px-5 py-2 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-5 py-2 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
-                        {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5 text-[#FF6B00]" />}
+                        {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5 text-[#FF6B5E]" />}
                         <span>Post Message</span>
                       </button>
                     </div>
@@ -1503,16 +1503,16 @@ export function ClassroomPlayer({
                           >
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-7 h-7 rounded-full bg-[#0B1B3D] text-white text-xs font-bold flex items-center justify-center">
+                                <div className="w-7 h-7 rounded-full bg-[#0B1B3A] text-white text-xs font-bold flex items-center justify-center">
                                   {msg.user.name.charAt(0)}
                                 </div>
                                 <div>
                                   <div className="flex items-center gap-2">
-                                    <span className="text-xs font-bold text-[#0B1B3D]">
+                                    <span className="text-xs font-bold text-[#0B1B3A]">
                                       {msg.user.name}
                                     </span>
                                     {isFaculty && (
-                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF6B00] text-white">
+                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF6B5E] text-[#0B1B3A]">
                                         Faculty
                                       </span>
                                     )}
@@ -1592,15 +1592,15 @@ export function ClassroomPlayer({
               {nextLesson ? (
                 <Link
                   href={`/courses/${course.slug}/learn/${nextLesson.id}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-xs"
                 >
                   <span className="line-clamp-1">Next: {nextLesson.title}</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
+                  <ArrowRight className="w-4 h-4 text-[#FF6B5E]" />
                 </Link>
               ) : course.quizzes.length > 0 ? (
                 <Link
                   href={`/courses/${course.slug}/quiz/${course.quizzes[0].id}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white hover:bg-[#EA580C] shadow-md transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E] shadow-md transition-all"
                 >
                   <HelpCircle className="w-4 h-4" />
                   <span>Take Assessment Quiz</span>
@@ -1612,8 +1612,8 @@ export function ClassroomPlayer({
           {/* Right Column: Module Syllabus Playlist (4 cols) */}
           <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden sticky top-24">
             <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <div className="font-bold text-xs text-[#0B1B3D] flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#FF6B00]" />
+              <div className="font-bold text-xs text-[#0B1B3A] flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Course Curriculum</span>
               </div>
               <span className="text-[11px] font-semibold text-slate-500 font-mono">
@@ -1631,10 +1631,10 @@ export function ClassroomPlayer({
                     <button
                       type="button"
                       onClick={() => toggleSection(sec.id)}
-                      className="w-full text-xs font-bold text-slate-800 mb-2 px-2 flex items-center justify-between hover:text-[#FF6B00] transition-colors cursor-pointer"
+                      className="w-full text-xs font-bold text-slate-800 mb-2 px-2 flex items-center justify-between hover:text-[#FF6B5E] transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-md bg-[#0B1B3D] text-white text-[10px] flex items-center justify-center font-bold">
+                        <span className="w-5 h-5 rounded-md bg-[#0B1B3A] text-white text-[10px] flex items-center justify-center font-bold">
                           {sIdx + 1}
                         </span>
                         <span className="line-clamp-1 text-left">{sec.title}</span>
@@ -1659,7 +1659,7 @@ export function ClassroomPlayer({
                               href={`/courses/${course.slug}/learn/${les.id}`}
                               className={`flex items-center justify-between p-2.5 rounded-xl text-xs transition-colors ${
                                 isCurrent
-                                  ? "bg-orange-50 border border-orange-200 font-bold text-[#FF6B00]"
+                                  ? "bg-orange-50 border border-orange-200 font-bold text-[#FF6B5E]"
                                   : "hover:bg-slate-50 text-slate-600 font-medium"
                               }`}
                             >
@@ -1690,9 +1690,9 @@ export function ClassroomPlayer({
                     <Link
                       key={quiz.id}
                       href={`/courses/${course.slug}/quiz/${quiz.id}`}
-                      className="flex items-center justify-between p-3 rounded-xl bg-white border border-orange-200 text-xs font-bold text-[#0B1B3D] hover:border-[#FF6B00] transition-colors shadow-xs"
+                      className="flex items-center justify-between p-3 rounded-xl bg-white border border-orange-200 text-xs font-bold text-[#0B1B3A] hover:border-[#FF6B5E] transition-colors shadow-xs"
                     >
-                      <div className="flex items-center gap-2 text-[#FF6B00] min-w-0">
+                      <div className="flex items-center gap-2 text-[#FF6B5E] min-w-0">
                         <HelpCircle className="w-4 h-4 shrink-0" />
                         <span className="truncate">{quiz.title}</span>
                       </div>
@@ -1743,12 +1743,12 @@ export function ClassroomPlayer({
                           setActiveTab("ASSIGNMENT");
                           window.scrollTo({ top: 400, behavior: "smooth" });
                         }}
-                        className="w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-[#FF6B00] transition-colors shadow-xs flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-[#FF6B5E] transition-colors shadow-xs flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <div className="flex items-center gap-2 min-w-0">
-                          <FileCheck className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                          <FileCheck className="w-4 h-4 text-[#FF6B5E] shrink-0" />
                           <div className="min-w-0">
-                            <span className="text-xs font-bold text-[#0B1B3D] block truncate">
+                            <span className="text-xs font-bold text-[#0B1B3A] block truncate">
                               {assign.title}
                             </span>
                             <span className="text-[10px] text-slate-400">
@@ -1788,7 +1788,7 @@ export function ClassroomPlayer({
             </div>
 
             {/* Course Clearance & Verified Credential Milestone Card */}
-            <div className="p-4 bg-gradient-to-b from-slate-900 via-[#0B1B3D] to-slate-950 text-white border-t border-slate-800 space-y-3">
+            <div className="p-4 bg-gradient-to-b from-slate-900 via-[#0B1B3A] to-slate-950 text-white border-t border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Award className="w-4 h-4 text-amber-400" />
@@ -1891,7 +1891,7 @@ export function ClassroomPlayer({
                   type="button"
                   onClick={handleClaimCertificate}
                   disabled={isClaimingCert}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isClaimingCert ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1920,7 +1920,7 @@ export function ClassroomPlayer({
               ? "bg-emerald-900 text-white border-emerald-700"
               : toast.type === "error"
               ? "bg-red-900 text-white border-red-700"
-              : "bg-[#0B1B3D] text-white border-slate-700"
+              : "bg-[#0B1B3A] text-white border-slate-700"
           }`}
         >
           {toast.type === "success" ? (
@@ -1928,7 +1928,7 @@ export function ClassroomPlayer({
           ) : toast.type === "error" ? (
             <XCircle className="w-4 h-4 text-red-400 shrink-0" />
           ) : (
-            <Sparkles className="w-4 h-4 text-[#FF6B00] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#FF6B5E] shrink-0" />
           )}
           <span className="flex-1">{toast.message}</span>
           <button
@@ -1956,7 +1956,7 @@ export function ClassroomPlayer({
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-[#0B1B3D]">{confirmModal.title}</h3>
+                <h3 className="text-sm font-extrabold text-[#0B1B3A]">{confirmModal.title}</h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">{confirmModal.message}</p>
               </div>
             </div>
@@ -1990,20 +1990,20 @@ export function ClassroomPlayer({
             className="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-amber-200 text-center space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-amber-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-orange-500/30">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B5E] to-amber-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-orange-500/30">
               <Award className="w-9 h-9" />
             </div>
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF6B00]">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF6B5E]">
                 Official Academic Credential Unlocked
               </span>
-              <h3 className="text-2xl font-black text-[#0B1B3D] mt-1 font-heading">
+              <h3 className="text-2xl font-black text-[#0B1B3A] mt-1 font-heading">
                 Congratulations, Graduate!
               </h3>
               <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                 You completed <strong>{course.title}</strong> and earned your verified digital diploma.
               </p>
-              <div className="mt-3 inline-block px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-[#0B1B3D]">
+              <div className="mt-3 inline-block px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-[#0B1B3A]">
                 {celebrationCertCode}
               </div>
             </div>
@@ -2011,15 +2011,15 @@ export function ClassroomPlayer({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
               <Link
                 href="/dashboard/student/certificates"
-                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-xs font-bold transition-colors"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-xs font-bold transition-colors"
               >
-                <Award className="w-4 h-4 text-[#FF6B00]" />
+                <Award className="w-4 h-4 text-[#FF6B5E]" />
                 <span>View Diploma Gallery</span>
               </Link>
               <a
                 href={`/api/certificates/${encodeURIComponent(celebrationCertCode)}/download`}
                 download
-                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-colors"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF</span>

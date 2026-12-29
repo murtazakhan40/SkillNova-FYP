@@ -124,7 +124,7 @@ export default async function TrainerDashboardPage() {
               </div>
               <p className="mt-1 opacity-90">
                 {trainerApprovalStatus === "REJECTED"
-                  ? "Your trainer application was not approved. Please contact SkillNova administration if you believe this is an error."
+                  ? "Your trainer application was not approved. Please contact Shaheed Muhammad Wazir Academy administration if you believe this is an error."
                   : "An administrator is reviewing your faculty profile. Once approved, you will be able to create courses, schedule live Zoom/Meet classes, and host practical lab sessions."}
               </p>
             </div>
@@ -146,11 +146,11 @@ export default async function TrainerDashboardPage() {
             href="/dashboard/trainer/new-course"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B5E] flex items-center justify-center shrink-0">
               <PlusCircle className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Create New Course</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Create New Course</div>
               <div className="text-[11px] text-slate-500">Online, Recorded, or Practical</div>
             </div>
           </Link>
@@ -158,11 +158,11 @@ export default async function TrainerDashboardPage() {
             href="/dashboard/trainer/live-classes"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#0B1B3D]/10 text-[#0B1B3D] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#0B1B3A]/10 text-[#0B1B3A] flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Live Classes</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Live Classes</div>
               <div className="text-[11px] text-slate-500">Zoom / Meet &amp; attendance</div>
             </div>
           </Link>
@@ -170,11 +170,11 @@ export default async function TrainerDashboardPage() {
             href="/dashboard/trainer/practicals"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B5E] flex items-center justify-center shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Practical Labs</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Practical Labs</div>
               <div className="text-[11px] text-slate-500">Venues, seats &amp; attendance</div>
             </div>
           </Link>
@@ -213,7 +213,7 @@ export default async function TrainerDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Active Curricula</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{courses.length}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{courses.length}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
@@ -223,9 +223,9 @@ export default async function TrainerDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Enrolled Students</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.enrolledLearnersCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.enrolledLearnersCount}</div>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B5E] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -233,7 +233,7 @@ export default async function TrainerDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Pending Reviews</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.pendingReviewsCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.pendingReviewsCount}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/15 text-amber-600 flex items-center justify-center">
               <HelpCircle className="w-4 h-4" />
@@ -256,13 +256,13 @@ export default async function TrainerDashboardPage() {
         {/* =================================================================== */}
         <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
+            <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight">
               My courses & programs
             </h2>
 
             <Link
               href="/dashboard/trainer/new-course"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-colors"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>Add New Course</span>
@@ -271,10 +271,10 @@ export default async function TrainerDashboardPage() {
 
           {courses.length === 0 ? (
             <div className="py-12 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center mx-auto mb-3">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h3 className="text-sm font-bold text-[#0B1B3D] mb-1">
+              <h3 className="text-sm font-bold text-[#0B1B3A] mb-1">
                 No courses created yet
               </h3>
               <p className="text-xs text-slate-400 max-w-md mx-auto mb-4">
@@ -282,7 +282,7 @@ export default async function TrainerDashboardPage() {
               </p>
               <Link
                 href="/dashboard/trainer/new-course"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-colors"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Create First Course</span>
@@ -316,7 +316,7 @@ export default async function TrainerDashboardPage() {
                       >
                         {/* Program / Title */}
                         <td className="py-4 pr-4">
-                          <div className="font-bold text-[#0B1B3D]">
+                          <div className="font-bold text-[#0B1B3A]">
                             {course.title}
                           </div>
                           <div className="text-[10px] text-slate-400 font-mono">
@@ -352,7 +352,7 @@ export default async function TrainerDashboardPage() {
                         <td className="py-4 pl-4 text-right whitespace-nowrap">
                           <Link
                             href="/dashboard/trainer/courses"
-                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
+                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3A]/[0.06] text-[#0B1B3A] hover:bg-[#FF6B5E] hover:text-[#0B1B3A] transition-all"
                           >
                             Manage
                           </Link>

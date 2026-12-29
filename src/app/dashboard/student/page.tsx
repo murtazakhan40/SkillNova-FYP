@@ -204,11 +204,11 @@ export default async function StudentDashboardPage() {
             href="/dashboard/student/admissions"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B5E] flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Admissions</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Admissions</div>
               <div className="text-[11px] text-slate-500">Apply &amp; track status</div>
             </div>
           </Link>
@@ -216,11 +216,11 @@ export default async function StudentDashboardPage() {
             href="/dashboard/student/live-classes"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#0B1B3D]/10 text-[#0B1B3D] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#0B1B3A]/10 text-[#0B1B3A] flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Live Classes</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Live Classes</div>
               <div className="text-[11px] text-slate-500">Timetable &amp; Join links</div>
             </div>
           </Link>
@@ -228,11 +228,11 @@ export default async function StudentDashboardPage() {
             href="/dashboard/student/practicals"
             className="glass-card p-4 flex items-center gap-3 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#FF6B5E] flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[#0B1B3D]">Practical Labs</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Practical Labs</div>
               <div className="text-[11px] text-slate-500">Book or cancel lab seats</div>
             </div>
           </Link>
@@ -275,7 +275,7 @@ export default async function StudentDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Enrolled Programs</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.totalEnrolled}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.totalEnrolled}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
@@ -285,9 +285,9 @@ export default async function StudentDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">In Progress</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.inProgressCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.inProgressCount}</div>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B5E] flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -295,7 +295,7 @@ export default async function StudentDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Completed</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.completedCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.completedCount}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
@@ -318,7 +318,7 @@ export default async function StudentDashboardPage() {
         {/* =================================================================== */}
         <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
+            <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight">
               My applications
             </h2>
 
@@ -331,18 +331,18 @@ export default async function StudentDashboardPage() {
 
           {enrollments.length === 0 ? (
             <div className="py-12 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center mx-auto mb-3">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <h3 className="text-sm font-bold text-[#0B1B3D] mb-1">
+              <h3 className="text-sm font-bold text-[#0B1B3A] mb-1">
                 No active program applications
               </h3>
               <p className="text-xs text-slate-400 max-w-md mx-auto mb-4">
-                Explore the official SkillNova course catalog to apply and enroll in modern technical programs.
+                Explore the official Shaheed Muhammad Wazir Academy course catalog to apply and enroll in modern technical programs.
               </p>
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-colors"
               >
                 <span>Browse Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export default async function StudentDashboardPage() {
                         className="hover:bg-slate-50/70 transition-colors"
                       >
                         {/* Application Code */}
-                        <td className="py-4 pr-4 font-bold text-[#0B1B3D]">
+                        <td className="py-4 pr-4 font-bold text-[#0B1B3A]">
                           {appCode}
                         </td>
 
@@ -421,7 +421,7 @@ export default async function StudentDashboardPage() {
                         <td className="py-4 pl-4 text-right whitespace-nowrap">
                           <Link
                             href={`/courses/${enr.course.slug}/learn`}
-                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
+                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3A]/[0.06] text-[#0B1B3A] hover:bg-[#FF6B5E] hover:text-[#0B1B3A] transition-all"
                           >
                             View
                           </Link>
@@ -443,13 +443,13 @@ export default async function StudentDashboardPage() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-500" />
-                <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
+                <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight">
                   Verified Academic Credentials ({certificates.length})
                 </h2>
               </div>
               <Link
                 href="/dashboard/student/certificates"
-                className="text-xs font-bold text-[#FF6B00] hover:underline"
+                className="text-xs font-bold text-[#FF6B5E] hover:underline"
               >
                 View all certificates
               </Link>
@@ -469,7 +469,7 @@ export default async function StudentDashboardPage() {
                       Grade: {cert.grade}%
                     </span>
                   </div>
-                  <h3 className="text-xs font-bold text-[#0B1B3D] line-clamp-1 mb-1">
+                  <h3 className="text-xs font-bold text-[#0B1B3A] line-clamp-1 mb-1">
                     {cert.course.title}
                   </h3>
                   <p className="text-[10px] font-mono text-slate-400 truncate mb-3">
@@ -477,7 +477,7 @@ export default async function StudentDashboardPage() {
                   </p>
                   <Link
                     href={`/verify/${cert.certificateCode}`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#FF6B00] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#FF6B5E] hover:underline"
                   >
                     <span>Inspect Public Ledger</span>
                     <ExternalLink className="w-3 h-3" />

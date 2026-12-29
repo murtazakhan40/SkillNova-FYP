@@ -1,16 +1,16 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("SkillNova Smoke Tests", () => {
+test.describe("SMWA Smoke Tests", () => {
   test("1. Landing page loads with navigation and brand identity", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/SkillNova/i);
+    await expect(page).toHaveTitle(/Shaheed Muhammad Wazir Academy|SMWA/i);
     await expect(page.locator("nav")).toBeVisible();
     await expect(page.getByRole("link", { name: /courses|explore/i }).first()).toBeVisible();
   });
 
   test("2. Course catalog displays courses and navigates to details", async ({ page }) => {
     await page.goto("/courses");
-    await expect(page).toHaveTitle(/courses|catalog|skillnova/i);
+    await expect(page).toHaveTitle(/courses|catalog|SMWA|Shaheed Muhammad Wazir/i);
     // Verify at least one course link or card is present
     const courseLinks = page.locator("a[href*='/courses/']");
     await expect(courseLinks.first()).toBeVisible({ timeout: 10000 });
@@ -29,20 +29,20 @@ test.describe("SkillNova Smoke Tests", () => {
 
   test("4. Public certificate verification page displays verification portal", async ({ page }) => {
     await page.goto("/verify");
-    await expect(page).toHaveTitle(/verify|certificate|skillnova/i);
+    await expect(page).toHaveTitle(/verify|certificate|SMWA|Shaheed Muhammad Wazir/i);
     // Verification search input or verification container exists
-    const searchInput = page.locator("input[placeholder*='code' i], input[placeholder*='SN-' i], input[type='text']");
+    const searchInput = page.locator("input[placeholder*='code' i], input[placeholder*='SMWA-' i], input[placeholder*='SN-' i], input[type='text']");
     await expect(searchInput.first()).toBeVisible();
   });
 
   test("5. Certificate verification query resolves or validates certificate code format", async ({ page }) => {
     // Test with a synthetic or non-existent certificate code
-    await page.goto("/verify?code=SN-2026-INVALID000");
+    await page.goto("/verify?code=SMWA-2026-INVALID000");
     await expect(page.locator("body")).toContainText(/certificate|not found|invalid|verification/i);
   });
 });
 
-test.describe("SkillNova Role-Based Access Control (RBAC) Smoke Tests", () => {
+test.describe("SMWA Role-Based Access Control (RBAC) Smoke Tests", () => {
   test("6. Unauthenticated access to protected student dashboard redirects or displays auth prompt", async ({ page }) => {
     await page.goto("/dashboard/student");
     // Should either redirect to login or show access denied

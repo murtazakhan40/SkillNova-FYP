@@ -87,13 +87,13 @@ export default async function AdminCoursesPage() {
         <div>
           <Link
             href="/dashboard/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Admin Console</span>
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
               Course Catalog Moderation & Governance
             </h1>
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-[11px] font-bold text-purple-700">

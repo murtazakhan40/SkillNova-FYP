@@ -11,7 +11,7 @@ import { getPaymentAccounts } from "@/lib/manual-payments";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Secure Checkout | SkillNova Academy",
+  title: "Secure Checkout | Shaheed Muhammad Wazir Academy",
   robots: {
     index: false,
     follow: false,

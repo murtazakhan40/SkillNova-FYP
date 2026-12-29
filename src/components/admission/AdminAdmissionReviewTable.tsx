@@ -119,7 +119,7 @@ export function AdminAdmissionReviewTable({
               onClick={() => setFilter(key)}
               className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                 isActive
-                  ? "bg-[#0B1B3D] text-white border-[#0B1B3D] shadow-xs"
+                  ? "bg-[#0B1B3A] text-white border-[#0B1B3A] shadow-xs"
                   : "bg-white/90 text-slate-600 border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -139,7 +139,7 @@ export function AdminAdmissionReviewTable({
       {filtered.length === 0 ? (
         <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-12 text-center">
           <FileText className="w-9 h-9 text-slate-300 mx-auto mb-3" />
-          <h3 className="text-sm font-bold text-[#0B1B3D]">
+          <h3 className="text-sm font-bold text-[#0B1B3A]">
             No Applications in This Queue
           </h3>
           <p className="text-xs text-slate-500 mt-1">
@@ -189,14 +189,14 @@ export function AdminAdmissionReviewTable({
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                    <h3 className="text-base font-extrabold text-[#0B1B3A]">
                       {app.fullName}{" "}
                       <span className="text-xs font-medium text-slate-500">
                         ({app.userEmail})
                       </span>
                     </h3>
                     <p className="text-xs text-slate-600">
-                      Program: <span className="font-bold text-[#0B1B3D]">{app.courseTitle}</span> • Submitted {app.createdAtLabel}
+                      Program: <span className="font-bold text-[#0B1B3A]">{app.courseTitle}</span> • Submitted {app.createdAtLabel}
                     </p>
                   </div>
 
@@ -204,7 +204,7 @@ export function AdminAdmissionReviewTable({
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <a
                       href={`/api/admissions/${app.id}/documents/id`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-[11px] font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-[11px] font-bold transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{app.idType === "B_FORM" ? "B-Form" : "CNIC"}</span>
@@ -227,7 +227,7 @@ export function AdminAdmissionReviewTable({
                     <div className="text-[10px] font-bold uppercase text-slate-400">
                       {app.idType === "B_FORM" ? "B-Form" : "CNIC"}
                     </div>
-                    <div className="font-mono font-bold text-[#0B1B3D] mt-0.5">
+                    <div className="font-mono font-bold text-[#0B1B3A] mt-0.5">
                       {app.idNumber}
                     </div>
                   </div>
@@ -282,7 +282,7 @@ export function AdminAdmissionReviewTable({
                       setNotes((prev) => ({ ...prev, [app.id]: e.target.value }))
                     }
                     placeholder="Optional approval note or required rejection reason..."
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                   />
                   <div className="flex items-center gap-2 shrink-0">
                     <button

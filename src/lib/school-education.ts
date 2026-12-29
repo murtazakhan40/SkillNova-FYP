@@ -19,25 +19,29 @@ export function getSchoolLevelMeta(level: string): {
       return {
         label: "Primary",
         range: "Classes 1–5",
-        badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+        badgeClass:
+          "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-400/40",
       };
     case "MIDDLE":
       return {
         label: "Middle",
         range: "Classes 6–8",
-        badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
+        badgeClass:
+          "bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800/70 dark:text-slate-100 dark:border-slate-500/50",
       };
     case "MATRIC":
       return {
         label: "Matric (SSC)",
         range: "Classes 9–10",
-        badgeClass: "bg-orange-50 text-[#EA580C] border-orange-200",
+        badgeClass:
+          "bg-[#E6F7F5] text-[#0F766E] border-[#99F6E4] dark:bg-[#0F766E]/35 dark:text-[#5EEAD4] dark:border-[#5EEAD4]/40",
       };
     default:
       return {
         label: "Intermediate (HSSC)",
         range: "Classes 11–12",
-        badgeClass: "bg-[#0B1B3D]/10 text-[#0B1B3D] border-[#0B1B3D]/20",
+        badgeClass:
+          "bg-[#E6F7F5] text-[#0B1B3A] border-[#CBD5E1] dark:bg-[#0B1B3A]/70 dark:text-[#F8FAFC] dark:border-[#5EEAD4]/35",
       };
   }
 }

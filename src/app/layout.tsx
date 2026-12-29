@@ -49,14 +49,14 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://skillnovaacademy.com"
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "SkillNova Academy | Web-Based Learning Management Platform",
-    template: "%s | SkillNova Academy",
+    default: "Shaheed Muhammad Wazir Academy | Web-Based Learning Management Platform",
+    template: "%s | SMWA",
   },
   description:
     "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
   keywords: [
-    "SkillNova Academy",
-    "SkillNova",
+    "Shaheed Muhammad Wazir Academy",
+    "Shaheed Muhammad Wazir Academy",
     "Learning Management System",
     "LMS",
     "Computer Science Courses",
@@ -66,26 +66,42 @@ export const metadata: Metadata = {
   ],
   authors: [
     {
-      name: "SkillNova Academy",
+      name: "Shaheed Muhammad Wazir Academy",
       url: `${appUrl}/about`,
     },
   ],
-  creator: "SkillNova Academy",
-  publisher: "SkillNova Academy",
+  creator: "Shaheed Muhammad Wazir Academy",
+  publisher: "Shaheed Muhammad Wazir Academy",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: appUrl,
-    siteName: "SkillNova Academy",
-    title: "SkillNova Academy | Web-Based Learning Management Platform",
+    siteName: "Shaheed Muhammad Wazir Academy (SMWA)",
+    title: "Shaheed Muhammad Wazir Academy (SMWA)",
     description:
       "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
+    images: [
+      {
+        url: "/brand/smwa-og-card.svg",
+        width: 1200,
+        height: 630,
+        alt: "Shaheed Muhammad Wazir Academy (SMWA) — The Modern Torch",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SkillNova Academy | Web-Based Learning Management Platform",
+    title: "Shaheed Muhammad Wazir Academy (SMWA)",
     description:
       "A modern Learning Management Platform for Online Live classes, Recorded Lectures, Practical Labs, and Class 1–12 school education.",
+    images: ["/brand/smwa-og-card.svg"],
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/brand/smwa-logo-icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/brand/smwa-logo-icon.svg",
   },
   alternates: {
     canonical: appUrl,
@@ -197,7 +213,7 @@ export default function RootLayout({
       </head>
       <body 
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A]"
+        className="min-h-full flex flex-col bg-[var(--smwa-page)] text-[var(--smwa-text)]"
       >
         <PreferencesProvider>
           {children}

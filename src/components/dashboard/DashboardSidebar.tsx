@@ -196,12 +196,12 @@ export function DashboardSidebar({
             >
               <Icon
                 className={`w-4 h-4 shrink-0 transition-colors ${
-                  isActive ? "text-[#FF8533]" : "text-slate-400"
+                  isActive ? "text-[#5EEAD4]" : "text-slate-400"
                 }`}
               />
               <span className="truncate">{link.label}</span>
               {isActive && (
-                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FF6B00] shadow-[0_0_8px_#FF6B00]" />
+                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FF6B5E] shadow-[0_0_8px_#FF6B5E]" />
               )}
             </Link>
           );
@@ -221,7 +221,7 @@ export function DashboardSidebar({
               : "text-slate-300 hover:bg-white/[0.08] hover:text-white border border-transparent"
           }`}
         >
-          <UserCheck className={`w-4 h-4 ${pathname === accountHref ? "text-[#FF8533]" : "text-slate-400"}`} />
+          <UserCheck className={`w-4 h-4 ${pathname === accountHref ? "text-[#5EEAD4]" : "text-slate-400"}`} />
           <span>My profile</span>
         </Link>
 
@@ -236,7 +236,7 @@ export function DashboardSidebar({
               <span>Notifications</span>
             </div>
             {unreadNotifications > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF6B00] text-white shadow-xs">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF6B5E] text-[#0B1B3A] shadow-xs">
                 {unreadNotifications}
               </span>
             )}
@@ -298,7 +298,7 @@ export function DashboardSidebar({
       {/* Frosted User Footer Capsule */}
       <div className="p-3 border-t border-white/10 shrink-0">
         <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.07] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden">
-          <div className="w-9 h-9 rounded-full bg-amber-400 text-[#0B1B3D] flex items-center justify-center font-black text-xs shrink-0 overflow-hidden ring-2 ring-white/25 shadow-xs">
+          <div className="w-9 h-9 rounded-full bg-amber-400 text-[#0B1B3A] flex items-center justify-center font-black text-xs shrink-0 overflow-hidden ring-2 ring-white/25 shadow-xs">
             {user.avatar ? (
               <img
                 src={user.avatar}

@@ -114,9 +114,9 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8 space-y-6">
         <div className="border-b border-slate-100 pb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Radio className="w-5 h-5 text-[#FF6B00]" />
+            <Radio className="w-5 h-5 text-[#FF6B5E]" />
             <div>
-              <h2 className="text-base font-bold text-[#0B1B3D]">
+              <h2 className="text-base font-bold text-[#0B1B3A]">
                 Institutional Broadcast Announcement Center
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -124,7 +124,7 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 text-[#FF6B00] text-[11px] font-bold border border-orange-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 text-[#FF6B5E] text-[11px] font-bold border border-orange-200">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Live Broadcast Engine</span>
           </span>
@@ -133,22 +133,22 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
         <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2 space-y-1.5">
-              <label className="font-bold text-[#0B1B3D]">Announcement Headline *</label>
+              <label className="font-bold text-[#0B1B3A]">Announcement Headline *</label>
               <input
                 type="text"
                 name="title"
                 required
                 placeholder="e.g. FYP Milestone Submission Deadline Extension"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-bold text-[#0B1B3D]">Priority Level</label>
+              <label className="font-bold text-[#0B1B3A]">Priority Level</label>
               <select
                 name="priority"
                 defaultValue="NORMAL"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00] bg-white cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E] bg-white cursor-pointer"
               >
                 <option value="NORMAL">Normal Priority</option>
                 <option value="HIGH">High Priority (Emphasized)</option>
@@ -158,19 +158,19 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-bold text-[#0B1B3D]">Announcement Message *</label>
+            <label className="font-bold text-[#0B1B3A]">Announcement Message *</label>
             <textarea
               name="message"
               required
               rows={3}
               placeholder="Provide clear institutional details, policy updates, or academic milestones..."
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
             />
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
             <div className="flex items-center gap-2">
-              <label className="font-bold text-[#0B1B3D] shrink-0">Target Audience Scope:</label>
+              <label className="font-bold text-[#0B1B3A] shrink-0">Target Audience Scope:</label>
               <select
                 name="scope"
                 defaultValue="ALL"
@@ -185,7 +185,7 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
             <button
               type="submit"
               disabled={isProcessing}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md shadow-orange-500/20 disabled:opacity-50 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md shadow-orange-500/20 disabled:opacity-50 transition-all"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isProcessing ? "Broadcasting..." : "Publish Broadcast"}</span>
@@ -199,7 +199,7 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
             <Bell className="w-4 h-4 text-purple-600" />
-            <h3 className="text-sm font-bold text-[#0B1B3D]">
+            <h3 className="text-sm font-bold text-[#0B1B3A]">
               Active & Historical Broadcast Announcements ({announcements.length})
             </h3>
           </div>
@@ -232,7 +232,7 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
                         Scope: {item.scope}
                       </span>
-                      <h4 className="font-extrabold text-[#0B1B3D] text-sm">{item.title}</h4>
+                      <h4 className="font-extrabold text-[#0B1B3A] text-sm">{item.title}</h4>
                     </div>
 
                     <p className="text-slate-600 leading-relaxed text-xs">
@@ -279,7 +279,7 @@ export function AdminSettingsClient({ announcements }: AdminSettingsClientProps)
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-extrabold text-[#0B1B3D]">
+            <h3 className="text-base font-extrabold text-[#0B1B3A]">
               Revoke Broadcast Announcement
             </h3>
 

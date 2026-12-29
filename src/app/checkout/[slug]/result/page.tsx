@@ -79,7 +79,7 @@ export default async function CheckoutResultPage({
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Simulated Transaction Approved</span>
               </span>
-              <h1 className="text-2xl font-black text-[#0B1B3D]">
+              <h1 className="text-2xl font-black text-[#0B1B3A]">
                 Enrollment Successfully Activated!
               </h1>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
@@ -91,12 +91,12 @@ export default async function CheckoutResultPage({
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 text-left space-y-3 text-xs">
               <div className="flex justify-between items-center pb-2 border-b border-slate-200">
                 <span className="text-slate-500 font-semibold">Order Reference:</span>
-                <span className="font-mono font-bold text-[#0B1B3D]">{order.orderNumber}</span>
+                <span className="font-mono font-bold text-[#0B1B3A]">{order.orderNumber}</span>
               </div>
 
               <div className="flex justify-between items-center pb-2 border-b border-slate-200">
                 <span className="text-slate-500 font-semibold">Course Enrolled:</span>
-                <span className="font-bold text-[#FF6B00]">{order.course.title}</span>
+                <span className="font-bold text-[#FF6B5E]">{order.course.title}</span>
               </div>
 
               <div className="flex justify-between items-center pb-2 border-b border-slate-200">
@@ -121,7 +121,7 @@ export default async function CheckoutResultPage({
             <div className="space-y-3 pt-2">
               <Link
                 href={`/courses/${order.course.slug}/learn/${firstLessonId}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] hover:opacity-95 text-white shadow-lg shadow-orange-500/25 text-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] hover:opacity-95 text-white shadow-lg shadow-orange-500/25 text-sm transition-all"
               >
                 <span>Enter Course Classroom</span>
                 <ArrowRight className="w-4 h-4" />
@@ -146,7 +146,7 @@ export default async function CheckoutResultPage({
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 mb-2">
                 <span>Transaction Declined</span>
               </span>
-              <h1 className="text-2xl font-black text-[#0B1B3D]">
+              <h1 className="text-2xl font-black text-[#0B1B3A]">
                 Simulated Payment Was Not Completed
               </h1>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
@@ -168,7 +168,7 @@ export default async function CheckoutResultPage({
             <div className="space-y-3 pt-2">
               <Link
                 href={`/checkout/${slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-[#0B1B3D] hover:bg-[#132752] text-white shadow-md text-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-[#0B1B3A] hover:bg-[#132752] text-white shadow-md text-sm transition-all"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retry Checkout (Select Approved Simulation)</span>

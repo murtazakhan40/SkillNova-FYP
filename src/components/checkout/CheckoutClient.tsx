@@ -112,7 +112,7 @@ export function CheckoutClient({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <Link
         href={`/courses/${course.slug}`}
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0B1B3D] mb-6"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0B1B3A] mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Course</span>
@@ -124,7 +124,7 @@ export function CheckoutClient({
           <div className="bg-white/85 backdrop-blur-md rounded-3xl border border-white/90 shadow-sm p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
               <div>
-                <h1 className="text-2xl font-heading font-extrabold text-[#0B1B3D]">
+                <h1 className="text-2xl font-heading font-extrabold text-[#0B1B3A]">
                   Complete Payment
                 </h1>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -204,13 +204,13 @@ export function CheckoutClient({
                         onClick={() => setSelectedMethod(acc.method)}
                         className={`flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? "bg-[#0B1B3D] text-white border-[#0B1B3D] shadow-md"
+                            ? "bg-[#0B1B3A] text-white border-[#0B1B3A] shadow-md"
                             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                         }`}
                       >
                         <Icon
                           className={`w-5 h-5 ${
-                            isActive ? "text-[#FF8533]" : "text-slate-500"
+                            isActive ? "text-[#5EEAD4]" : "text-slate-500"
                           }`}
                         />
                         <span>{acc.title}</span>
@@ -225,7 +225,7 @@ export function CheckoutClient({
                     <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${activeAccount.badgeClass}`}>
                       {activeAccount.title} Account Details
                     </span>
-                    <span className="text-xs font-extrabold text-[#0B1B3D]">
+                    <span className="text-xs font-extrabold text-[#0B1B3A]">
                       Pay Exact: {formatPrice(order.amount)}
                     </span>
                   </div>
@@ -240,7 +240,7 @@ export function CheckoutClient({
                         <div className="text-[10px] font-bold uppercase text-slate-400">
                           Bank Name
                         </div>
-                        <div className="font-bold text-[#0B1B3D] mt-0.5">
+                        <div className="font-bold text-[#0B1B3A] mt-0.5">
                           {activeAccount.bankName}
                         </div>
                       </div>
@@ -250,7 +250,7 @@ export function CheckoutClient({
                       <div className="text-[10px] font-bold uppercase text-slate-400">
                         Account Title
                       </div>
-                      <div className="font-bold text-[#0B1B3D] mt-0.5">
+                      <div className="font-bold text-[#0B1B3A] mt-0.5">
                         {activeAccount.accountTitle}
                       </div>
                     </div>
@@ -260,7 +260,7 @@ export function CheckoutClient({
                         <div className="text-[10px] font-bold uppercase text-slate-400">
                           Account Number
                         </div>
-                        <div className="font-mono font-bold text-[#0B1B3D] mt-0.5">
+                        <div className="font-mono font-bold text-[#0B1B3A] mt-0.5">
                           {activeAccount.accountNumber}
                         </div>
                       </div>
@@ -284,7 +284,7 @@ export function CheckoutClient({
                           <div className="text-[10px] font-bold uppercase text-slate-400">
                             IBAN
                           </div>
-                          <div className="font-mono font-bold text-[#0B1B3D] mt-0.5 truncate">
+                          <div className="font-mono font-bold text-[#0B1B3A] mt-0.5 truncate">
                             {activeAccount.iban}
                           </div>
                         </div>
@@ -316,7 +316,7 @@ export function CheckoutClient({
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="sm:col-span-2 space-y-1.5">
-                      <label htmlFor="pay-tid" className="text-xs font-bold text-[#0B1B3D]">
+                      <label htmlFor="pay-tid" className="text-xs font-bold text-[#0B1B3A]">
                         Transaction ID / TID / Bank Reference *
                       </label>
                       <input
@@ -325,12 +325,12 @@ export function CheckoutClient({
                         type="text"
                         required
                         placeholder="e.g. 012345678912 (duplicate IDs are blocked)"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="pay-name" className="text-xs font-bold text-[#0B1B3D]">
+                      <label htmlFor="pay-name" className="text-xs font-bold text-[#0B1B3A]">
                         Sender Account Name *
                       </label>
                       <input
@@ -340,12 +340,12 @@ export function CheckoutClient({
                         required
                         defaultValue={user.name}
                         placeholder="Name on sending account"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="pay-acct" className="text-xs font-bold text-[#0B1B3D]">
+                      <label htmlFor="pay-acct" className="text-xs font-bold text-[#0B1B3A]">
                         Sender Number (Optional)
                       </label>
                       <input
@@ -353,16 +353,16 @@ export function CheckoutClient({
                         name="senderAccount"
                         type="text"
                         placeholder="e.g. 0300-1234567"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                       />
                     </div>
 
                     <div className="sm:col-span-2 space-y-1.5">
                       <label
                         htmlFor="pay-receipt"
-                        className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5"
+                        className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#FF6B00]" />
+                        <Upload className="w-3.5 h-3.5 text-[#FF6B5E]" />
                         <span>Upload Payment Receipt Screenshot / PDF *</span>
                       </label>
                       <input
@@ -371,7 +371,7 @@ export function CheckoutClient({
                         type="file"
                         required
                         accept=".pdf,.jpg,.jpeg,.png,.webp"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B1B3D] file:text-white file:text-[11px] file:font-bold hover:file:bg-[#132752]"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B1B3A] file:text-white file:text-[11px] file:font-bold hover:file:bg-[#132752]"
                       />
                       <p className="text-[10px] text-slate-400">
                         PDF, JPG, PNG, or WebP • Max 5 MB • Stored privately for admin verification only
@@ -416,10 +416,10 @@ export function CheckoutClient({
             )}
             <div className="p-6 space-y-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   {course.category.name}
                 </span>
-                <h2 className="text-base font-extrabold text-[#0B1B3D] mt-0.5">
+                <h2 className="text-base font-extrabold text-[#0B1B3A] mt-0.5">
                   {course.title}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -430,24 +430,24 @@ export function CheckoutClient({
               <div className="pt-4 border-t border-slate-100 space-y-2 text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Order Reference</span>
-                  <span className="font-mono font-bold text-[#0B1B3D]">
+                  <span className="font-mono font-bold text-[#0B1B3A]">
                     {order.orderNumber}
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Student</span>
-                  <span className="font-semibold text-[#0B1B3D]">{user.email}</span>
+                  <span className="font-semibold text-[#0B1B3A]">{user.email}</span>
                 </div>
-                <div className="flex justify-between text-sm font-extrabold text-[#0B1B3D] pt-2 border-t border-slate-100">
+                <div className="flex justify-between text-sm font-extrabold text-[#0B1B3A] pt-2 border-t border-slate-100">
                   <span>Total Payable</span>
-                  <span className="text-[#FF6B00]">{formatPrice(order.amount)}</span>
+                  <span className="text-[#FF6B5E]">{formatPrice(order.amount)}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600 flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>
-                  Duplicate Transaction IDs are automatically blocked. Your receipt is private and reviewed only by SkillNova administrators before unlocking the course.
+                  Duplicate Transaction IDs are automatically blocked. Your receipt is private and reviewed only by Shaheed Muhammad Wazir Academy administrators before unlocking the course.
                 </span>
               </div>
             </div>

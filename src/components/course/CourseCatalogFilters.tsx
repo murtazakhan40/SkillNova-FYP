@@ -130,12 +130,12 @@ export function CourseCatalogFilters({
         <button
           type="button"
           onClick={() => setIsMobileDrawerOpen(true)}
-          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-xl bg-[#0B1B3D] text-white text-xs font-bold shadow-sm shrink-0 cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-xl bg-[#0B1B3A] text-white text-xs font-bold shadow-sm shrink-0 cursor-pointer"
         >
-          <Filter className="w-4 h-4 text-[#FF6B00]" />
+          <Filter className="w-4 h-4 text-[#FF6B5E]" />
           <span>Filters</span>
           {activeFilterCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[#FF6B00] text-white text-[10px] font-extrabold">
+            <span className="px-1.5 py-0.5 rounded-full bg-[#FF6B5E] text-[#0B1B3A] text-[10px] font-extrabold">
               {activeFilterCount}
             </span>
           )}
@@ -155,7 +155,7 @@ export function CourseCatalogFilters({
             className="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto bg-white rounded-t-[28px] p-5 space-y-5 shadow-2xl animate-in slide-in-from-bottom-3"
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-base font-heading font-extrabold text-[#0B1B3D]">
+              <h2 className="text-base font-heading font-extrabold text-[#0B1B3A]">
                 Filter Courses
               </h2>
               <button
@@ -169,13 +169,13 @@ export function CourseCatalogFilters({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold text-[#0B1B3D]">Learning Mode</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Learning Mode</div>
               <div className="flex flex-wrap gap-2">
                 <Link
                   href={buildUrl({ type: null })}
                   onClick={() => setIsMobileDrawerOpen(false)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                    !activeType ? "bg-[#0B1B3D] text-white border-[#0B1B3D]" : "bg-white text-slate-700 border-slate-200"
+                    !activeType ? "bg-[#0B1B3A] text-white border-[#0B1B3A]" : "bg-white text-slate-700 border-slate-200"
                   }`}
                 >
                   All Modes
@@ -199,7 +199,7 @@ export function CourseCatalogFilters({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold text-[#0B1B3D]">Level</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Level</div>
               <div className="flex flex-wrap gap-2">
                 {["All", "Beginner", "Intermediate", "Advanced"].map((lvl) => {
                   const isAll = lvl === "All";
@@ -210,7 +210,7 @@ export function CourseCatalogFilters({
                       href={buildUrl({ level: isAll ? null : lvl.toUpperCase() })}
                       onClick={() => setIsMobileDrawerOpen(false)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                        isMatch ? "bg-[#0B1B3D] text-white border-[#0B1B3D]" : "bg-white text-slate-700 border-slate-200"
+                        isMatch ? "bg-[#0B1B3A] text-white border-[#0B1B3A]" : "bg-white text-slate-700 border-slate-200"
                       }`}
                     >
                       {lvl}
@@ -221,13 +221,13 @@ export function CourseCatalogFilters({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold text-[#0B1B3D]">Topic</div>
+              <div className="text-xs font-bold text-[#0B1B3A]">Topic</div>
               <div className="flex flex-wrap gap-2">
                 <Link
                   href={buildUrl({ category: null })}
                   onClick={() => setIsMobileDrawerOpen(false)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                    !activeCategory ? "bg-[#0B1B3D] text-white border-[#0B1B3D]" : "bg-white text-slate-700 border-slate-200"
+                    !activeCategory ? "bg-[#0B1B3A] text-white border-[#0B1B3A]" : "bg-white text-slate-700 border-slate-200"
                   }`}
                 >
                   All Topics
@@ -238,7 +238,7 @@ export function CourseCatalogFilters({
                     href={buildUrl({ category: cat.slug })}
                     onClick={() => setIsMobileDrawerOpen(false)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                      activeCategory === cat.slug ? "bg-[#FF6B00] text-white border-[#FF6B00]" : "bg-white text-slate-700 border-slate-200"
+                      activeCategory === cat.slug ? "bg-[#FF6B5E] text-[#0B1B3A] border-[#FF6B5E]" : "bg-white text-slate-700 border-slate-200"
                     }`}
                   >
                     {cat.name}
@@ -278,7 +278,7 @@ export function CourseCatalogFilters({
           href={buildUrl({ type: null })}
           className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
             !activeType
-              ? "bg-[#0B1B3D] text-white border-[#0B1B3D] shadow-xs"
+              ? "bg-[#0B1B3A] text-white border-[#0B1B3A] shadow-xs"
               : "bg-white/90 text-slate-700 border-slate-200 hover:bg-slate-100"
           }`}
         >
@@ -313,7 +313,7 @@ export function CourseCatalogFilters({
             href={buildUrl({ category: null })}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
               !activeCategory
-                ? "bg-[#0B1B3D] text-white shadow-xs"
+                ? "bg-[#0B1B3A] text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
             }`}
           >
@@ -328,7 +328,7 @@ export function CourseCatalogFilters({
                 href={buildUrl({ category: cat.slug })}
                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
                   isActive
-                    ? "bg-[#FF6B00] text-white shadow-sm"
+                    ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-sm"
                     : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
@@ -347,7 +347,7 @@ export function CourseCatalogFilters({
             onChange={(e) => setSearchValue(e.target.value)}
             placeholder="Search courses, instructors, or skills..."
             aria-label="Search courses"
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent shadow-2xs"
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent shadow-2xs"
           />
           {searchValue && (
             <button
@@ -368,8 +368,8 @@ export function CourseCatalogFilters({
       {/* Level Filter + Free Toggle + Sort Control */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <span className="font-bold flex items-center gap-1 text-[#0B1B3D] mr-1">
-            <Filter className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <span className="font-bold flex items-center gap-1 text-[#0B1B3A] mr-1">
+            <Filter className="w-3.5 h-3.5 text-[#FF6B5E]" />
             Level:
           </span>
           {["All", "Beginner", "Intermediate", "Advanced"].map((lvl) => {
@@ -381,7 +381,7 @@ export function CourseCatalogFilters({
                 href={buildUrl({ level: isAll ? null : lvl.toUpperCase() })}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
                   isMatch
-                    ? "bg-[#0B1B3D] text-white"
+                    ? "bg-[#0B1B3A] text-white"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
@@ -415,7 +415,7 @@ export function CourseCatalogFilters({
             id="course-sort"
             value={activeSort}
             onChange={(e) => router.push(buildUrl({ sort: e.target.value }))}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00] cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] cursor-pointer"
           >
             <option value="newest">Newest First</option>
             <option value="top_rated">Top Rated</option>
@@ -446,7 +446,7 @@ export function CourseCatalogFilters({
           {activeCategoryName && (
             <Link
               href={buildUrl({ category: null })}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#FF6B00] border border-orange-200 font-bold hover:bg-orange-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#FF6B5E] border border-orange-200 font-bold hover:bg-orange-100 transition-colors"
             >
               <span>Topic: {activeCategoryName}</span>
               <X className="w-3 h-3" />
@@ -489,7 +489,7 @@ export function CourseCatalogFilters({
 
           <Link
             href="/courses"
-            className="text-xs font-bold text-slate-500 hover:text-[#FF6B00] underline ml-1"
+            className="text-xs font-bold text-slate-500 hover:text-[#FF6B5E] underline ml-1"
           >
             Clear all
           </Link>

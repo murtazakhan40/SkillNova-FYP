@@ -79,7 +79,7 @@ export default async function StudentAdmissionsPage({
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-8">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] tracking-tight">
             Online Admissions
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -107,7 +107,7 @@ export default async function StudentAdmissionsPage({
         {/* Application Status Tracking */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
               My Applications ({applications.length})
             </h2>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
@@ -119,7 +119,7 @@ export default async function StudentAdmissionsPage({
           {applications.length === 0 ? (
             <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-10 text-center">
               <FileText className="w-9 h-9 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-sm font-bold text-[#0B1B3D]">
+              <h3 className="text-sm font-bold text-[#0B1B3A]">
                 No Applications Submitted Yet
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -161,7 +161,7 @@ export default async function StudentAdmissionsPage({
                             <span>{statusMeta.label}</span>
                           </span>
                         </div>
-                        <h3 className="text-sm font-extrabold text-[#0B1B3D]">
+                        <h3 className="text-sm font-extrabold text-[#0B1B3A]">
                           {app.course.title}
                         </h3>
                         <p className="text-[11px] text-slate-500">
@@ -173,7 +173,7 @@ export default async function StudentAdmissionsPage({
                       {app.status === "APPROVED" && (
                         <Link
                           href={`/courses/${app.course.slug}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-xs font-bold transition-colors shrink-0"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-xs font-bold transition-colors shrink-0"
                         >
                           <span>Go to Course</span>
                           <ArrowRight className="w-3.5 h-3.5" />

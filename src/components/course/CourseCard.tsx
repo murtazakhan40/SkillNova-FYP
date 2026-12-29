@@ -63,7 +63,7 @@ export function CourseCard({ course }: CourseCardProps) {
         {/* Category Pill */}
         {course.category && (
           <div className="absolute top-3 right-3">
-            <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#0B1B3D]/85 text-slate-100 backdrop-blur-md border border-slate-700/50 shadow-sm">
+            <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#0B1B3A]/85 text-slate-100 backdrop-blur-md border border-slate-700/50 shadow-sm">
               {course.category.name}
             </span>
           </div>
@@ -80,7 +80,7 @@ export function CourseCard({ course }: CourseCardProps) {
 
         {/* Price tag badge */}
         <div className="absolute bottom-3 right-3">
-          <span className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white font-heading font-extrabold text-xs shadow-md tracking-tight">
+          <span className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] text-white font-heading font-extrabold text-xs shadow-md tracking-tight">
             {formatPrice(course.price)}
           </span>
         </div>
@@ -112,7 +112,7 @@ export function CourseCard({ course }: CourseCardProps) {
 
           {/* Title */}
           <Link href={`/courses/${course.slug}`}>
-            <h3 className="font-heading font-bold text-[15px] sm:text-base text-[#0B1B3D] group-hover:text-[#FF6B00] transition-colors duration-200 line-clamp-2 leading-snug mb-2">
+            <h3 className="font-heading font-bold text-[15px] sm:text-base text-[#0B1B3A] group-hover:text-[#FF6B5E] transition-colors duration-200 line-clamp-2 leading-snug mb-2">
               {course.title}
             </h3>
           </Link>
@@ -139,18 +139,18 @@ export function CourseCard({ course }: CourseCardProps) {
                 className="w-7 h-7 rounded-full object-cover border border-slate-200 shadow-sm"
               />
             ) : (
-              <div className="w-7 h-7 rounded-full bg-[#0B1B3D] flex items-center justify-center text-xs text-white font-bold">
+              <div className="w-7 h-7 rounded-full bg-[#0B1B3A] flex items-center justify-center text-xs text-white font-bold">
                 {course.instructor?.name?.charAt(0) || "T"}
               </div>
             )}
             <span className="text-xs font-semibold text-slate-600 line-clamp-1">
-              {course.instructor?.name || "SkillNova Faculty"}
+              {course.instructor?.name || "Shaheed Muhammad Wazir Academy Faculty"}
             </span>
           </div>
 
           <Link
             href={`/courses/${course.slug}`}
-            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] hover:bg-[#FF6B00] text-white shadow-xs transition-colors shrink-0 group/btn"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] hover:bg-[#FF6B5E] text-[#0B1B3A] shadow-xs transition-colors shrink-0 group/btn"
           >
             <span>
               {typeMeta.value === "RECORDED" ? "Enroll" : "Apply"}

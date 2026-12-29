@@ -51,16 +51,16 @@ export default async function TrainerProfilePage() {
         <div>
           <Link
             href="/dashboard/trainer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Trainer Studio</span>
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
               Faculty Profile & Instructor Settings
             </h1>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-[11px] font-bold text-[#FF6B00]">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-[11px] font-bold text-[#FF6B5E]">
               <UserCheck className="w-3 h-3" />
               <span>Approved Faculty Lead</span>
             </span>
@@ -82,14 +82,14 @@ export default async function TrainerProfilePage() {
               <span className="text-[10px] uppercase font-bold text-slate-400">
                 Authored Curricula
               </span>
-              <div className="text-sm font-bold text-[#0B1B3D]">
+              <div className="text-sm font-bold text-[#0B1B3A]">
                 {courses.length} Published Courses
               </div>
               <div className="text-xs text-slate-500">
-                SkillNova Verified Curriculum
+                Shaheed Muhammad Wazir Academy Verified Curriculum
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center">
               <BookOpen className="w-5 h-5" />
             </div>
           </div>
@@ -99,7 +99,7 @@ export default async function TrainerProfilePage() {
               <span className="text-[10px] uppercase font-bold text-slate-400">
                 Student Reach
               </span>
-              <div className="text-sm font-bold text-[#0B1B3D]">
+              <div className="text-sm font-bold text-[#0B1B3A]">
                 {totalEnrollments} Active Learners
               </div>
               <div className="text-xs text-emerald-600 font-semibold">

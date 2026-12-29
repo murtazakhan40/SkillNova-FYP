@@ -6,7 +6,26 @@ import fs from "node:fs/promises";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting Full SkillNova Academy Database Seed...");
+  if (
+    process.env.NODE_ENV === "production" ||
+    process.env.ALLOW_DEV_SEED !== "true"
+  ) {
+    throw new Error(
+      "Refusing to run demo seed script in production. Set ALLOW_DEV_SEED=true only in local development."
+    );
+  }
+
+  console.log("🌱 Starting Local Development Seed...");
+
+  const rawStudentPassword = process.env.SEED_STUDENT_PASSWORD;
+  const rawTrainerPassword = process.env.SEED_TRAINER_PASSWORD;
+  const rawAdminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+  if (!rawStudentPassword || !rawTrainerPassword || !rawAdminPassword) {
+    throw new Error(
+      "Missing SEED_STUDENT_PASSWORD, SEED_TRAINER_PASSWORD, or SEED_ADMIN_PASSWORD env vars. Default passwords are disabled."
+    );
+  }
 
   // Clean existing records in strict relational foreign-key order
   await prisma.auditLog.deleteMany();
@@ -30,10 +49,10 @@ async function main() {
   await prisma.category.deleteMany();
   await prisma.user.deleteMany();
 
-  // 1. Create Default Users (Hashed passwords with bcrypt)
-  const studentPassword = await bcrypt.hash("student123", 10);
-  const trainerPassword = await bcrypt.hash("trainer123", 10);
-  const adminPassword = await bcrypt.hash("admin123", 10);
+  // 1. Create Users (Passwords strictly from environment variables)
+  const studentPassword = await bcrypt.hash(rawStudentPassword, 12);
+  const trainerPassword = await bcrypt.hash(rawTrainerPassword, 12);
+  const adminPassword = await bcrypt.hash(rawAdminPassword, 12);
 
   // --- Lead Student (Murtaza Wazir) ---
   const studentMurtaza = await prisma.user.create({

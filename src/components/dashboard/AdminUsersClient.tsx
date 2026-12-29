@@ -186,7 +186,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                 setCurrentPage(1);
               }}
               placeholder="Search by name, email, or title..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
             />
           </div>
 
@@ -199,7 +199,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 roleFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white shadow-xs"
+                  ? "bg-[#0B1B3A] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -227,7 +227,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 roleFilter === "TRAINER"
-                  ? "bg-[#FF6B00] text-white shadow-xs"
+                  ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -261,7 +261,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
       {/* Users Table */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
+          <h2 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
             <Users className="w-4 h-4 text-purple-600" />
             <span>Platform User Directory (RBAC Engine)</span>
           </h2>
@@ -294,7 +294,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                   return (
                     <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-4 px-6 flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
+                        <div className="w-9 h-9 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
                           {u.avatar ? (
                             <img src={u.avatar} alt={u.name} className="w-full h-full object-cover" />
                           ) : (
@@ -303,7 +303,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-[#0B1B3D] text-sm">{u.name}</span>
+                            <span className="font-bold text-[#0B1B3A] text-sm">{u.name}</span>
                             {u.age !== undefined && u.age !== null && u.age < 18 && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
                                 Junior ({u.age}y)
@@ -462,13 +462,13 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-extrabold text-[#0B1B3D]">
+            <h3 className="text-base font-extrabold text-[#0B1B3A]">
               Confirm Role Governance Change
             </h3>
 
             <p className="text-xs text-slate-500 mt-2 leading-relaxed">
               Are you sure you want to change the role for{" "}
-              <span className="font-bold text-[#0B1B3D]">{pendingRoleChange.user.name}</span> from{" "}
+              <span className="font-bold text-[#0B1B3A]">{pendingRoleChange.user.name}</span> from{" "}
               <span className="font-bold text-slate-700">{pendingRoleChange.user.role}</span> to{" "}
               <span className="font-extrabold text-purple-700">{pendingRoleChange.targetRole}</span>?
             </p>
@@ -512,7 +512,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-purple-600" />
-                  <h3 className="text-sm font-extrabold text-[#0B1B3D]">
+                  <h3 className="text-sm font-extrabold text-[#0B1B3A]">
                     Account Dossier
                   </h3>
                 </div>
@@ -527,7 +527,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
 
               {/* User Overview */}
               <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-lg overflow-hidden shrink-0 ring-2 ring-orange-500/20">
+                <div className="w-14 h-14 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-lg overflow-hidden shrink-0 ring-2 ring-orange-500/20">
                   {inspectUser.avatar ? (
                     <img src={inspectUser.avatar} alt={inspectUser.name} className="w-full h-full object-cover" />
                   ) : (
@@ -535,7 +535,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                   )}
                 </div>
                 <div>
-                  <h4 className="text-base font-extrabold text-[#0B1B3D]">{inspectUser.name}</h4>
+                  <h4 className="text-base font-extrabold text-[#0B1B3A]">{inspectUser.name}</h4>
                   <div className="text-xs text-slate-500">{inspectUser.headline || "Registered Member"}</div>
                   <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
                     Role: {inspectUser.role}
@@ -565,7 +565,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
               {inspectUser.parentEmail && (
                 <div className="p-4 rounded-2xl bg-amber-50/80 border border-orange-200 space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00] flex items-center gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E] flex items-center gap-1">
                       <Heart className="w-3.5 h-3.5 text-red-500" />
                       <span>Parent & Guardian Contact</span>
                     </span>
@@ -580,7 +580,7 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                     {inspectUser.parentRelationship && ` (${inspectUser.parentRelationship})`}
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-600 font-mono text-[11px]">
-                    <Mail className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <Mail className="w-3.5 h-3.5 text-[#FF6B5E]" />
                     <span>{inspectUser.parentEmail}</span>
                   </div>
                   {inspectUser.parentPhone && (
@@ -618,13 +618,13 @@ export function AdminUsersClient({ users }: AdminUsersClientProps) {
                         className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#0B1B3D] truncate">{c.title}</span>
-                          <span className="font-extrabold text-[#FF6B00]">{c.progress}%</span>
+                          <span className="font-bold text-[#0B1B3A] truncate">{c.title}</span>
+                          <span className="font-extrabold text-[#FF6B5E]">{c.progress}%</span>
                         </div>
                         <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                           <div
                             className={`h-1.5 rounded-full ${
-                              c.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B00]"
+                              c.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B5E]"
                             }`}
                             style={{ width: `${c.progress}%` }}
                           />

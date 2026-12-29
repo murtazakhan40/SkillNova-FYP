@@ -42,10 +42,10 @@ export function FirstTimeGuideBanner({ role }: FirstTimeGuideBannerProps) {
         ];
 
   return (
-    <div className="glass-card p-5 border-2 border-[#FF6B00]/25 space-y-4">
+    <div className="glass-card p-5 border-2 border-[#FF6B5E]/25 space-y-4">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-          <Sparkles className="w-4 h-4 text-[#FF6B00]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+          <Sparkles className="w-4 h-4 text-[#FF6B5E]" />
           <span>{role === "PARENT" ? "Quick Parent Guide" : "Quick Start Guide"}</span>
         </div>
         <button
@@ -64,11 +64,11 @@ export function FirstTimeGuideBanner({ role }: FirstTimeGuideBannerProps) {
           const Icon = s.icon;
           return (
             <div key={s.title} className="p-3.5 rounded-2xl bg-white border border-slate-200/80 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center shrink-0">
                 <Icon className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#0B1B3D]">{s.title}</div>
+                <div className="text-xs font-extrabold text-[#0B1B3A]">{s.title}</div>
                 <div className="text-[11px] text-slate-600 mt-0.5">{s.text}</div>
               </div>
             </div>

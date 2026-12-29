@@ -209,7 +209,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
           <div className="flex items-center gap-4">
             {/* Avatar Preview */}
             <div className="relative group">
-              <div className="w-20 h-20 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-black text-2xl overflow-hidden ring-4 ring-orange-500/20 shadow-md shrink-0">
+              <div className="w-20 h-20 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-black text-2xl overflow-hidden ring-4 ring-orange-500/20 shadow-md shrink-0">
                 {avatarPreview ? (
                   <img 
                     src={avatarPreview} 
@@ -233,14 +233,14 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
 
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-extrabold text-[#0B1B3D]">{name}</h3>
+                <h3 className="text-base font-extrabold text-[#0B1B3A]">{name}</h3>
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
                   <ShieldCheck className="w-3 h-3 text-blue-600" />
                   <span>Verified Student</span>
                 </span>
               </div>
               <p className="text-xs text-slate-500 font-medium">
-                {headline || "Enrolled SkillNova Scholar"}
+                {headline || "Enrolled Shaheed Muhammad Wazir Academy Scholar"}
               </p>
               <div className="text-[11px] text-slate-400">
                 Institutional ID: <span className="font-mono text-slate-600 font-semibold">{user.id.slice(0, 8)}...</span>
@@ -261,9 +261,9 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isPending}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white text-[#0B1B3D] hover:bg-slate-100 border border-slate-300 shadow-xs cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white text-[#0B1B3A] hover:bg-slate-100 border border-slate-300 shadow-xs cursor-pointer transition-colors"
             >
-              <Camera className="w-3.5 h-3.5 text-[#FF6B00]" />
+              <Camera className="w-3.5 h-3.5 text-[#FF6B5E]" />
               <span>{selectedFile ? "Change File" : "Upload Photo"}</span>
             </button>
 
@@ -291,8 +291,8 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
 
         {/* Quick Avatar Presets */}
         <div className="pt-3 border-t border-slate-200/70">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0B1B3D] mb-2.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0B1B3A] mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Or choose an academic preset avatar:</span>
           </div>
           <div className="flex items-center gap-3 overflow-x-auto pb-1">
@@ -303,7 +303,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                 onClick={() => handleSelectPreset(preset.url)}
                 className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
                   avatarPreview === preset.url
-                    ? "border-[#FF6B00] ring-2 ring-orange-500/30 scale-105"
+                    ? "border-[#FF6B5E] ring-2 ring-orange-500/30 scale-105"
                     : "border-slate-200 hover:border-slate-400"
                 }`}
                 title={preset.label}
@@ -319,7 +319,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Full Name */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
+          <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
             <User className="w-3.5 h-3.5 text-slate-400" />
             <span>Full Name</span>
           </label>
@@ -331,14 +331,14 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             required
             placeholder="e.g. Your Full Name"
             disabled={isPending}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white"
           />
         </div>
 
         {/* Academic Email (Now Fully Editable) */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
+            <Mail className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Academic & Sign-In Email</span>
           </label>
           <input
@@ -349,7 +349,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             required
             placeholder="e.g. student@skillnova.edu"
             disabled={isPending}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white font-medium"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white font-medium"
           />
           <p className="text-[10px] text-slate-400">
             Primary email address used for login credentials, course notifications, and certificates.
@@ -358,7 +358,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
 
         {/* Contact Phone Number */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
+          <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
             <Phone className="w-3.5 h-3.5 text-slate-400" />
             <span>Contact Phone Number</span>
           </label>
@@ -369,7 +369,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. +92 302 9983146"
             disabled={isPending}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white font-mono"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white font-mono"
           />
           <p className="text-[10px] text-slate-400">
             Used for institutional verification and academic support contact.
@@ -378,7 +378,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
 
         {/* Professional Headline */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
+          <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
             <Briefcase className="w-3.5 h-3.5 text-slate-400" />
             <span>Professional Headline</span>
           </label>
@@ -389,7 +389,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             onChange={(e) => setHeadline(e.target.value)}
             placeholder="e.g. BS Computer Science | Full-Stack & Cloud Architecture"
             disabled={isPending}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white"
           />
           <p className="text-[10px] text-slate-400">
             Appears on your course discussions, project evaluations, and portfolio.
@@ -399,8 +399,8 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
         {/* Student Age & Minor Status */}
         <div className="space-y-1.5 sm:col-span-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
-              <Smile className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
+              <Smile className="w-3.5 h-3.5 text-[#FF6B5E]" />
               <span>Student Age (Years)</span>
             </label>
             {age !== "" && (
@@ -423,7 +423,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
               onChange={(e) => setAge(e.target.value)}
               placeholder="e.g. 16"
               disabled={isPending}
-              className="w-32 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-[#0B1B3D] focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white font-mono"
+              className="w-32 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-[#0B1B3A] focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white font-mono"
             />
             <div className="flex items-center gap-1.5 flex-wrap">
               {[12, 14, 16, 17, 18].map((presetAge) => (
@@ -433,7 +433,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                   onClick={() => setAge(presetAge)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     Number(age) === presetAge
-                      ? "bg-[#FF6B00] text-white shadow-xs"
+                      ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-xs"
                       : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                   }`}
                 >
@@ -451,15 +451,15 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
         {(age !== "" && Number(age) < 18) && (
           <div className="sm:col-span-2 p-5 rounded-2xl bg-gradient-to-br from-amber-50/80 via-orange-50/40 to-white border-2 border-orange-200/90 space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center font-bold shrink-0 shadow-sm">
                 <Users className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-extrabold text-[#0B1B3D]">
+                <h4 className="text-xs font-extrabold text-[#0B1B3A]">
                   Parent & Guardian Contact Information (Required for Under-18 Scholars)
                 </h4>
                 <p className="text-[11px] text-slate-600">
-                  SkillNova automatically emails lecture progress, quiz results, and verified certificates to your parent.
+                  Shaheed Muhammad Wazir Academy automatically emails lecture progress, quiz results, and verified certificates to your parent.
                 </p>
               </div>
             </div>
@@ -479,7 +479,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                   placeholder="e.g. Sarah Wazir"
                   disabled={isPending}
                   required={Number(age) < 18}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                 />
               </div>
 
@@ -494,7 +494,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                   value={parentRelationship}
                   onChange={(e) => setParentRelationship(e.target.value)}
                   disabled={isPending}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E]"
                 >
                   <option value="Father">Father</option>
                   <option value="Mother">Mother</option>
@@ -506,7 +506,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
               {/* Parent Email */}
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                  <Mail className="w-3 h-3 text-[#FF6B00]" />
+                  <Mail className="w-3 h-3 text-[#FF6B5E]" />
                   <span>Parent Email (For Progress Reports) *</span>
                 </label>
                 <input
@@ -517,7 +517,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                   placeholder="parent@example.com"
                   disabled={isPending}
                   required={Number(age) < 18}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                 />
               </div>
 
@@ -535,7 +535,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
                   placeholder="+92 300 1234567"
                   disabled={isPending}
                   required={Number(age) < 18}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                 />
               </div>
             </div>
@@ -545,7 +545,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
         {/* Academic Biography */}
         <div className="sm:col-span-2 space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
+            <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5 text-slate-400" />
               <span>Academic Biography & Engineering Focus</span>
             </label>
@@ -561,7 +561,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
             maxLength={800}
             placeholder="Briefly describe your programming background, current FYP research topics, project repositories, and technical skills..."
             disabled={isPending}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-colors bg-white"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-colors bg-white"
           />
         </div>
       </div>
@@ -574,7 +574,7 @@ export function StudentProfileForm({ user }: StudentProfileFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md shadow-orange-500/20 disabled:opacity-50 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md shadow-orange-500/20 disabled:opacity-50 transition-all cursor-pointer"
         >
           {isPending ? (
             <>

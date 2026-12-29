@@ -51,7 +51,7 @@ export default async function AdminPaymentsPage() {
     <DashboardShell user={admin} notifications={notifications}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] tracking-tight">
             Payment Verification Queue
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">

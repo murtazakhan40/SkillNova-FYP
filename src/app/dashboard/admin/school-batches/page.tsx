@@ -23,7 +23,7 @@ export default async function AdminSchoolBatchesPage() {
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D]">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A]">
             Batches, Timetables, Homework &amp; Exams
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">

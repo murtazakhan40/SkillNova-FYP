@@ -73,7 +73,7 @@ export function StudentLiveClassesClient({
     <div className="space-y-6">
       {/* In-Site Upcoming Reminder Banner */}
       {reminders.length > 0 && (
-        <div className="rounded-3xl bg-gradient-to-r from-[#0B1B3D] to-[#1B376F] text-white p-5 sm:p-6 shadow-lg border border-white/15 space-y-3">
+        <div className="rounded-3xl bg-gradient-to-r from-[#0B1B3A] to-[#1B376F] text-white p-5 sm:p-6 shadow-lg border border-white/15 space-y-3">
           <div className="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
             <Bell className="w-4 h-4" />
             <span>Upcoming Class Reminder{reminders.length > 1 ? "s" : ""}</span>
@@ -100,7 +100,7 @@ export function StudentLiveClassesClient({
                       type="button"
                       disabled={isPending && busyId === r.id}
                       onClick={() => handleJoin(r.id)}
-                      className="px-3.5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-[11px] font-bold shrink-0 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-[11px] font-bold shrink-0 cursor-pointer"
                     >
                       Join Now
                     </button>
@@ -123,7 +123,7 @@ export function StudentLiveClassesClient({
       {sessions.length === 0 ? (
         <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-12 text-center">
           <Video className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <h3 className="text-sm font-bold text-[#0B1B3D]">
+          <h3 className="text-sm font-bold text-[#0B1B3A]">
             No Live Classes Scheduled Yet
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -162,7 +162,7 @@ export function StudentLiveClassesClient({
                       </span>
                     )}
                   </div>
-                  <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                  <h3 className="text-base font-extrabold text-[#0B1B3A]">
                     {s.title}
                   </h3>
                   <p className="text-xs text-slate-600">
@@ -170,7 +170,7 @@ export function StudentLiveClassesClient({
                   </p>
                   <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#FF6B5E]" />
                       {s.scheduledAtLabel}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -197,7 +197,7 @@ export function StudentLiveClassesClient({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleJoin(s.id)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white text-xs font-bold shadow-lg shadow-orange-500/25 hover:opacity-95 transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] text-white text-xs font-bold shadow-lg shadow-orange-500/25 hover:opacity-95 transition-all cursor-pointer disabled:opacity-50"
                     >
                       {isBusy ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

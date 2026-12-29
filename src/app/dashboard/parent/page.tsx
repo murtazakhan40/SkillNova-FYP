@@ -137,7 +137,7 @@ export default async function ParentDashboardPage() {
     <DashboardShell user={user} notifications={[]}>
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] tracking-tight">
             Parent Portal
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -149,19 +149,19 @@ export default async function ParentDashboardPage() {
 
         {/* Linked Children */}
         <section className="glass-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-            <Users className="w-4 h-4 text-[#FF6B00]" />
+          <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+            <Users className="w-4 h-4 text-[#FF6B5E]" />
             <span>Linked Children ({links.length})</span>
           </div>
           {links.length === 0 ? (
             <p className="text-xs text-slate-500">
-              No children are linked to this parent account yet. Ask SkillNova administration to link your child&apos;s student email.
+              No children are linked to this parent account yet. Ask Shaheed Muhammad Wazir Academy administration to link your child&apos;s student email.
             </p>
           ) : (
             <div className="flex flex-wrap gap-2.5">
               {links.map((l) => (
                 <div key={l.id} className="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-xs">
-                  <span className="font-bold text-[#0B1B3D]">{l.student.name}</span>
+                  <span className="font-bold text-[#0B1B3A]">{l.student.name}</span>
                   <span className="text-slate-500"> ({l.relationship})</span>
                 </div>
               ))}
@@ -173,8 +173,8 @@ export default async function ParentDashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Admissions */}
             <section className="glass-card p-5 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-                <FileCheck2 className="w-4 h-4 text-[#FF6B00]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+                <FileCheck2 className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Admission Status</span>
               </div>
               {schoolAdmissions.length === 0 && courseAdmissions.length === 0 ? (
@@ -184,7 +184,7 @@ export default async function ParentDashboardPage() {
                   {schoolAdmissions.map((a) => (
                     <div key={a.id} className="p-3 rounded-xl bg-white border border-slate-200/80 text-xs space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[#0B1B3D]">{a.user.name} — {a.schoolClass.name}</span>
+                        <span className="font-bold text-[#0B1B3A]">{a.user.name} — {a.schoolClass.name}</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getAdmissionStatusMeta(a.status).badgeClass}`}>
                           {getAdmissionStatusMeta(a.status).label}
                         </span>
@@ -197,7 +197,7 @@ export default async function ParentDashboardPage() {
                   {courseAdmissions.map((a) => (
                     <div key={a.id} className="p-3 rounded-xl bg-white border border-slate-200/80 text-xs space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[#0B1B3D]">{a.user.name} — {a.course.title}</span>
+                        <span className="font-bold text-[#0B1B3A]">{a.user.name} — {a.course.title}</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getAdmissionStatusMeta(a.status).badgeClass}`}>
                           {getAdmissionStatusMeta(a.status).label}
                         </span>
@@ -210,8 +210,8 @@ export default async function ParentDashboardPage() {
 
             {/* Attendance */}
             <section className="glass-card p-5 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-                <Calendar className="w-4 h-4 text-[#FF6B00]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+                <Calendar className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Attendance</span>
               </div>
               {liveAttendances.length === 0 && practicalBookings.length === 0 ? (
@@ -221,19 +221,19 @@ export default async function ParentDashboardPage() {
                   {liveAttendances.map((att) => (
                     <div key={att.id} className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs">
                       <div>
-                        <div className="font-bold text-[#0B1B3D]">{att.user.name} — {att.session.title}</div>
+                        <div className="font-bold text-[#0B1B3A]">{att.user.name} — {att.session.title}</div>
                         <div className="text-[11px] text-slate-500">{formatDate(att.session.scheduledAt)} • Live</div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#0B1B3D]">{att.status}</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#0B1B3A]">{att.status}</span>
                     </div>
                   ))}
                   {practicalBookings.map((b) => (
                     <div key={b.id} className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs">
                       <div>
-                        <div className="font-bold text-[#0B1B3D]">{b.user.name} — {b.session.title}</div>
+                        <div className="font-bold text-[#0B1B3A]">{b.user.name} — {b.session.title}</div>
                         <div className="text-[11px] text-slate-500">{b.session.venue} • Practical</div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#0B1B3D]">{b.attendanceStatus}</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#0B1B3A]">{b.attendanceStatus}</span>
                     </div>
                   ))}
                 </div>
@@ -242,8 +242,8 @@ export default async function ParentDashboardPage() {
 
             {/* Results */}
             <section className="glass-card p-5 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-                <Award className="w-4 h-4 text-[#FF6B00]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+                <Award className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Quiz &amp; Exam Results</span>
               </div>
               {quizResults.length === 0 ? (
@@ -253,7 +253,7 @@ export default async function ParentDashboardPage() {
                   {quizResults.map((q) => (
                     <div key={q.id} className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs">
                       <div>
-                        <div className="font-bold text-[#0B1B3D]">{q.user.name} — {q.quiz.title}</div>
+                        <div className="font-bold text-[#0B1B3A]">{q.user.name} — {q.quiz.title}</div>
                         <div className="text-[11px] text-slate-500">{q.quiz.course.title}</div>
                       </div>
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${q.passed ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200"}`}>
@@ -267,8 +267,8 @@ export default async function ParentDashboardPage() {
 
             {/* Fees & Payments */}
             <section className="glass-card p-5 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-                <CreditCard className="w-4 h-4 text-[#FF6B00]" />
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+                <CreditCard className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Fees &amp; Payments</span>
               </div>
               {payments.length === 0 ? (
@@ -278,7 +278,7 @@ export default async function ParentDashboardPage() {
                   {payments.map((p) => (
                     <div key={p.id} className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs">
                       <div>
-                        <div className="font-bold text-[#0B1B3D]">{p.user.name} — {p.order.course.title}</div>
+                        <div className="font-bold text-[#0B1B3A]">{p.user.name} — {p.order.course.title}</div>
                         <div className="text-[11px] text-slate-500">{formatPrice(p.amount)} • {p.method} • TID: {p.transactionId}</div>
                       </div>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getManualPaymentStatusMeta(p.status).badgeClass}`}>
@@ -294,8 +294,8 @@ export default async function ParentDashboardPage() {
 
         {/* Announcements */}
         <section className="glass-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3D]">
-            <Megaphone className="w-4 h-4 text-[#FF6B00]" />
+          <div className="flex items-center gap-2 text-sm font-extrabold text-[#0B1B3A]">
+            <Megaphone className="w-4 h-4 text-[#FF6B5E]" />
             <span>Announcements</span>
           </div>
           {announcements.length === 0 ? (
@@ -308,7 +308,7 @@ export default async function ParentDashboardPage() {
               {announcements.map((an) => (
                 <div key={an.id} className="p-3 rounded-xl bg-white border border-slate-200/80 text-xs space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#0B1B3D]">{an.title}</span>
+                    <span className="font-bold text-[#0B1B3A]">{an.title}</span>
                     <span className="text-[10px] text-slate-400">{an.date}</span>
                   </div>
                   <p className="text-slate-600">{an.message}</p>

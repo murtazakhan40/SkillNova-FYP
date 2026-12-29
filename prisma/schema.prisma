@@ -62,6 +62,8 @@ model User {
   schoolAdmissionsReviewed SchoolAdmission[]   @relation("AdminSchoolAdmissionReviewer")
   linkedChildren          ParentStudentLink[]  @relation("ParentChildren")
   linkedParents           ParentStudentLink[]  @relation("StudentParents")
+  schoolProjectsSubmitted SchoolProjectSubmission[] @relation("StudentSchoolProjects")
+  schoolProjectsReviewed  SchoolProjectSubmission[] @relation("TeacherSchoolProjects")
 
   @@index([role])
   @@index([createdAt])
@@ -606,14 +608,181 @@ model SchoolSubject {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  schoolClass  SchoolClass     @relation(fields: [classId], references: [id], onDelete: Cascade)
-  studyGroup   StudyGroup?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
-  board        EducationBoard? @relation(fields: [boardId], references: [id], onDelete: SetNull)
+  schoolClass    SchoolClass     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studyGroup     StudyGroup?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  board          EducationBoard? @relation(fields: [boardId], references: [id], onDelete: SetNull)
+  pictureLessons       PictureLesson[]
+  activities           PrimaryActivity[]
+  readingPassages       ReadingPassage[]
+  mathPracticeProblems  MathPracticeProblem[]
+  revisionTestQuestions RevisionTestQuestion[]
+  chapterQuestions      ChapterQuestion[]
+  pastPapers            PastPaper[]
 
   @@index([classId])
   @@index([groupId])
   @@index([boardId])
   @@index([isActive, order])
+}
+
+// Permission-verified past papers & original model papers (Class 10-12)
+model PastPaper {
+  id                  String        @id @default(uuid())
+  subjectId           String
+  classGrade          Int           @default(10)
+  boardName           String
+  year                Int
+  title               String
+  fileUrl             String
+  fileName            String
+  permissionConfirmed Boolean       @default(false)
+  permissionSource    String
+  isActive            Boolean       @default(true)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  subject             SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([classGrade, isActive, permissionConfirmed])
+  @@index([subjectId, year])
+}
+
+// Chapter-wise MCQs & Short Questions for Matric & Intermediate (Class 9-12)
+model ChapterQuestion {
+  id            String        @id @default(uuid())
+  subjectId     String
+  slug          String        @unique
+  chapterNumber Int           @default(1)
+  chapterTitle  String
+  type          String        // "MCQ" | "SHORT"
+  question      String
+  optionsJson   String?
+  correctIndex  Int?
+  modelAnswer   String
+  marks         Int           @default(1)
+  language      String        @default("en-US")
+  order         Int           @default(0)
+  isActive      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  subject       SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, chapterNumber, order])
+  @@index([type, isActive])
+}
+
+// Full-syllabus revision test questions with topic tags for Weak-Topic Reports (e.g. Class 5)
+model RevisionTestQuestion {
+  id           String        @id @default(uuid())
+  subjectId    String
+  slug         String        @unique
+  topic        String
+  question     String
+  optionsJson  String
+  correctIndex Int
+  explanation  String?
+  language     String        @default("en-US")
+  order        Int           @default(0)
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  subject      SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, order])
+  @@index([topic, isActive])
+}
+
+// Step-by-step math practice problems (e.g. Class 4 & 5)
+model MathPracticeProblem {
+  id         String        @id @default(uuid())
+  subjectId  String
+  slug       String        @unique
+  topic      String
+  title      String
+  question   String
+  stepsJson  String
+  answer     String
+  answerHint String?
+  difficulty String        @default("Easy")
+  order      Int           @default(0)
+  isActive   Boolean       @default(true)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  subject    SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, order])
+  @@index([topic, isActive])
+}
+
+// Reading practice passages with vocabulary word lists (e.g. Class 3)
+model ReadingPassage {
+  id           String        @id @default(uuid())
+  subjectId    String
+  slug         String        @unique
+  title        String
+  passageText  String
+  wordListJson String
+  language     String        @default("en-US") // "en-US" | "ur-PK" | "ar-SA"
+  difficulty   String        @default("Easy")
+  emoji        String        @default("📖")
+  order        Int           @default(0)
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  subject      SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, order])
+  @@index([isActive])
+}
+
+// Matching and Tap-the-Answer interactive activities for Primary students (e.g. Class 2)
+model PrimaryActivity {
+  id          String        @id @default(uuid())
+  subjectId   String
+  slug        String        @unique
+  type        String        // "MATCHING" | "TAP_ANSWER"
+  title       String
+  prompt      String
+  language    String        @default("en-US") // "en-US" | "ur-PK" | "ar-SA"
+  payloadJson String
+  order       Int           @default(0)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  subject     SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, order])
+  @@index([type, isActive])
+}
+
+// Picture-based interactive lessons with audio for Primary students (e.g. Class 1)
+model PictureLesson {
+  id          String        @id @default(uuid())
+  subjectId   String
+  slug        String        @unique
+  title       String
+  titleNative String?
+  description String?
+  visualEmoji String        @default("📘")
+  imageUrl    String?
+  audioText   String
+  audioUrl    String?
+  language    String        @default("en-US") // "en-US" | "ur-PK" | "ar-SA"
+  cardTheme   String        @default("blue") // "blue" | "orange" | "emerald" | "purple" | "amber" | "teal"
+  order       Int           @default(0)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  subject     SchoolSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, order])
+  @@index([isActive])
 }
 
 // School Admission Application (Class 1 to 12)
@@ -1002,3 +1171,43 @@ model LiveAttendance {
   @@index([status])
 }
 
+// Project uploads with teacher feedback for Middle/High school classes (e.g. Class 7)
+model SchoolProjectSubmission {
+  id              String    @id @default(uuid())
+  studentId       String
+  subjectName     String
+  classGrade      Int       @default(7)
+  title           String
+  description     String?
+  fileUrl         String
+  fileName        String
+  fileSize        Int
+  fileMime        String
+  status          String    @default("SUBMITTED") // "SUBMITTED" | "FEEDBACK_GIVEN" | "RESUBMIT_REQUESTED"
+  teacherFeedback String?
+  score           Int?
+  reviewedById    String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  student         User      @relation("StudentSchoolProjects", fields: [studentId], references: [id], onDelete: Cascade)
+  reviewer        User?     @relation("TeacherSchoolProjects", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([studentId, classGrade])
+  @@index([status])
+  @@index([classGrade, createdAt])
+}
+
+
+model AcademyProfile {
+  id               String   @id @default("default")
+  address          String?
+  phone            String?
+  whatsapp         String?
+  email            String?
+  campusPhotoUrl   String?
+  aboutPhotoUrl    String?
+  showPublicCounts Boolean  @default(false)
+  updatedAt        DateTime @updatedAt
+}

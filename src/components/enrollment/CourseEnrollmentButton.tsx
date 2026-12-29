@@ -48,7 +48,7 @@ export function CourseEnrollmentButton({
     return (
       <Link
         href={`/courses/${course.slug}/learn/${course.firstLessonId || ""}`}
-        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-[#0B1B3D] hover:bg-[#132752] text-white shadow-md btn-lift text-sm transition-all"
+        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-[#0B1B3A] hover:bg-[#132752] text-white shadow-md btn-lift text-sm transition-all"
       >
         <span>Already Enrolled • Enter Classroom</span>
         <ArrowRight className="w-4 h-4" />
@@ -122,7 +122,7 @@ export function CourseEnrollmentButton({
           <button
             type="button"
             onClick={handleClick}
-            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white shadow-lg shadow-orange-500/25 btn-lift text-sm cursor-pointer transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] text-white shadow-lg shadow-orange-500/25 btn-lift text-sm cursor-pointer transition-all"
           >
             <Sparkles className="w-4 h-4" />
             <span>Proceed to Checkout</span>

@@ -101,7 +101,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="SkillNova-Certificate-${safeFilenameCode}.pdf"`,
+        "Content-Disposition": `attachment; filename="Shaheed Muhammad Wazir Academy-Certificate-${safeFilenameCode}.pdf"`,
         "Content-Length": pdfBytes.byteLength.toString(),
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "private, no-cache, no-store, must-revalidate",

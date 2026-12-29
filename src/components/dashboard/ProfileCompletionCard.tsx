@@ -83,21 +83,21 @@ export function ProfileCompletionCard({
     (user.role === "STUDENT"
       ? "Education: Current student · BS · Computer Science · The University of Agriculture, Peshawar · semester 7"
       : user.role === "TRAINER"
-      ? "Faculty: Lead Instructor · Systems & Web Engineering · SkillNova Academy"
+      ? "Faculty: Lead Instructor · Systems & Web Engineering · Shaheed Muhammad Wazir Academy"
       : "Governance: Lead Administrator · System Security & Verification · Clearance Level 1");
 
   return (
     <div className="liquid-glass rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_18px_40px_-14px_rgba(11,27,61,0.14)]">
       <div>
         {/* Card Header Title */}
-        <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight mb-5">
+        <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight mb-5">
           Profile completion
         </h2>
 
         {/* Avatar + Change Photo Section */}
         <div className="flex items-center gap-4 mb-5">
           <div className="relative group shrink-0">
-            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-amber-400 text-[#0B1B3D] flex items-center justify-center font-extrabold text-xl ring-2 ring-slate-100 shadow-xs">
+            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-amber-400 text-[#0B1B3A] flex items-center justify-center font-extrabold text-xl ring-2 ring-slate-100 shadow-xs">
               {currentAvatar ? (
                 <img
                   src={currentAvatar}
@@ -187,7 +187,7 @@ export function ProfileCompletionCard({
       <div>
         <Link
           href={editProfileHref}
-          className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-colors duration-150"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-colors duration-150"
         >
           Edit profile
         </Link>

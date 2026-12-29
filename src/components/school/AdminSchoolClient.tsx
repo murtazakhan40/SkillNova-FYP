@@ -112,7 +112,7 @@ export function AdminSchoolClient({
               }}
               className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 tab === t.key
-                  ? "bg-[#0B1B3D] text-white shadow-sm"
+                  ? "bg-[#0B1B3A] text-white shadow-sm"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -179,7 +179,7 @@ export function AdminSchoolClient({
               <tbody className="divide-y divide-slate-100">
                 {boards.map((b) => (
                   <tr key={b.id}>
-                    <td className="py-3 px-4 font-bold text-[#0B1B3D]">{b.name}</td>
+                    <td className="py-3 px-4 font-bold text-[#0B1B3A]">{b.name}</td>
                     <td className="py-3 px-4 font-mono text-slate-600">{b.code}</td>
                     <td className="py-3 px-4 text-slate-600">{b.province}</td>
                     <td className="py-3 px-4 text-right">
@@ -250,7 +250,7 @@ export function AdminSchoolClient({
                   const meta = getSchoolLevelMeta(c.level);
                   return (
                     <tr key={c.id}>
-                      <td className="py-3 px-4 font-bold text-[#0B1B3D]">Grade {c.grade}</td>
+                      <td className="py-3 px-4 font-bold text-[#0B1B3A]">Grade {c.grade}</td>
                       <td className="py-3 px-4 font-semibold text-slate-800">{c.name}</td>
                       <td className="py-3 px-4">
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${meta.badgeClass}`}>
@@ -322,7 +322,7 @@ export function AdminSchoolClient({
               <tbody className="divide-y divide-slate-100">
                 {groups.map((g) => (
                   <tr key={g.id}>
-                    <td className="py-3 px-4 font-bold text-[#0B1B3D]">{g.name}</td>
+                    <td className="py-3 px-4 font-bold text-[#0B1B3A]">{g.name}</td>
                     <td className="py-3 px-4 font-mono text-slate-600">{g.code}</td>
                     <td className="py-3 px-4 text-slate-600">{g.level}</td>
                     <td className="py-3 px-4 text-right">
@@ -415,7 +415,7 @@ export function AdminSchoolClient({
               <tbody className="divide-y divide-slate-100">
                 {subjects.map((s) => (
                   <tr key={s.id}>
-                    <td className="py-3 px-4 font-bold text-[#0B1B3D]">
+                    <td className="py-3 px-4 font-bold text-[#0B1B3A]">
                       {s.name}
                       <div className="text-[10px] font-mono text-slate-400">{s.code}</div>
                     </td>
@@ -423,7 +423,7 @@ export function AdminSchoolClient({
                     <td className="py-3 px-4 text-slate-600">{s.groupName || "All / Compulsory"}</td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                        s.isCompulsory ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-orange-50 text-[#EA580C] border-orange-200"
+                        s.isCompulsory ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-orange-50 text-[#0F766E] border-orange-200"
                       }`}>
                         {s.isCompulsory ? "Compulsory" : "Elective"}
                       </span>

@@ -125,7 +125,7 @@ export function TrainerStudentsClient({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search enrolled students by name or email..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
             />
           </div>
 
@@ -153,7 +153,7 @@ export function TrainerStudentsClient({
               onClick={() => setStatusFilter("ALL")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white shadow-xs"
+                  ? "bg-[#0B1B3A] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -164,7 +164,7 @@ export function TrainerStudentsClient({
               onClick={() => setStatusFilter("IN_PROGRESS")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "IN_PROGRESS"
-                  ? "bg-[#FF6B00] text-white shadow-xs"
+                  ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -192,8 +192,8 @@ export function TrainerStudentsClient({
       {/* Roster Table */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#FF6B00]" />
+          <h2 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#FF6B5E]" />
             <span>Enrolled Students Progression Ledger</span>
           </h2>
         </div>
@@ -215,7 +215,7 @@ export function TrainerStudentsClient({
                 {paginatedStudents.map((s) => (
                   <tr key={s.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="py-4 px-6 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
+                      <div className="w-9 h-9 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
                         {s.studentAvatar ? (
                           <img src={s.studentAvatar} alt={s.studentName} className="w-full h-full object-cover" />
                         ) : (
@@ -224,7 +224,7 @@ export function TrainerStudentsClient({
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-[#0B1B3D] text-sm">{s.studentName}</span>
+                          <span className="font-bold text-[#0B1B3A] text-sm">{s.studentName}</span>
                           {s.studentAge !== undefined && s.studentAge !== null && s.studentAge < 18 && (
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
                               Junior ({s.studentAge}y)
@@ -245,7 +245,7 @@ export function TrainerStudentsClient({
 
                     <td className="py-4 px-6">
                       <div className="space-y-1 max-w-[140px]">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#FF6B00]">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-[#FF6B5E]">
                           <span>{s.progress}%</span>
                         </div>
                         <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
@@ -253,7 +253,7 @@ export function TrainerStudentsClient({
                             className={`h-1.5 rounded-full transition-all ${
                               s.progress >= 100
                                 ? "bg-emerald-500"
-                                : "bg-gradient-to-r from-[#FF6B00] to-amber-400"
+                                : "bg-gradient-to-r from-[#FF6B5E] to-amber-400"
                             }`}
                             style={{ width: `${s.progress}%` }}
                           />
@@ -341,8 +341,8 @@ export function TrainerStudentsClient({
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-[#FF6B00]" />
-                  <h3 className="text-sm font-extrabold text-[#0B1B3D]">
+                  <Users className="w-5 h-5 text-[#FF6B5E]" />
+                  <h3 className="text-sm font-extrabold text-[#0B1B3A]">
                     Student Progress Dossier
                   </h3>
                 </div>
@@ -357,7 +357,7 @@ export function TrainerStudentsClient({
 
               {/* Header Profile */}
               <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-lg overflow-hidden shrink-0 ring-2 ring-orange-500/20">
+                <div className="w-14 h-14 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-lg overflow-hidden shrink-0 ring-2 ring-orange-500/20">
                   {inspectStudent.studentAvatar ? (
                     <img src={inspectStudent.studentAvatar} alt={inspectStudent.studentName} className="w-full h-full object-cover" />
                   ) : (
@@ -365,7 +365,7 @@ export function TrainerStudentsClient({
                   )}
                 </div>
                 <div>
-                  <h4 className="text-base font-extrabold text-[#0B1B3D]">{inspectStudent.studentName}</h4>
+                  <h4 className="text-base font-extrabold text-[#0B1B3A]">{inspectStudent.studentName}</h4>
                   <div className="text-xs text-slate-500">{inspectStudent.studentHeadline || "Enrolled Scholar"}</div>
                 </div>
               </div>
@@ -375,19 +375,19 @@ export function TrainerStudentsClient({
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                   Enrolled Course
                 </span>
-                <div className="text-sm font-bold text-[#0B1B3D]">
+                <div className="text-sm font-bold text-[#0B1B3A]">
                   {inspectStudent.courseTitle}
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500">Curriculum Progress</span>
-                    <span className="font-extrabold text-[#FF6B00]">{inspectStudent.progress}%</span>
+                    <span className="font-extrabold text-[#FF6B5E]">{inspectStudent.progress}%</span>
                   </div>
                   <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                     <div
                       className={`h-2 rounded-full ${
-                        inspectStudent.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B00]"
+                        inspectStudent.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B5E]"
                       }`}
                       style={{ width: `${inspectStudent.progress}%` }}
                     />
@@ -433,7 +433,7 @@ export function TrainerStudentsClient({
               {inspectStudent.parentEmail ? (
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border-2 border-orange-200/90 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00] flex items-center gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E] flex items-center gap-1">
                       <Heart className="w-3.5 h-3.5 text-red-500" />
                       <span>Parent / Guardian Contact</span>
                     </span>
@@ -450,7 +450,7 @@ export function TrainerStudentsClient({
                       {inspectStudent.parentRelationship && ` (${inspectStudent.parentRelationship})`}
                     </div>
                     <div className="flex items-center gap-1.5 text-slate-600 font-mono text-[11px]">
-                      <Mail className="w-3.5 h-3.5 text-[#FF6B00]" />
+                      <Mail className="w-3.5 h-3.5 text-[#FF6B5E]" />
                       <span>{inspectStudent.parentEmail}</span>
                     </div>
                     {inspectStudent.parentPhone && (
@@ -473,13 +473,13 @@ export function TrainerStudentsClient({
                       value={facultyNote}
                       onChange={(e) => setFacultyNote(e.target.value)}
                       placeholder="Add an instructor remark to parents..."
-                      className="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white text-slate-800 focus:outline-hidden focus:border-[#FF6B00]"
+                      className="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white text-slate-800 focus:outline-hidden focus:border-[#FF6B5E]"
                     />
                     <button
                       type="button"
                       onClick={() => handleSendParentReport(inspectStudent.studentId, inspectStudent.courseId)}
                       disabled={isSendingReport}
-                      className="w-full py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-colors disabled:opacity-50"
+                      className="w-full py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-colors disabled:opacity-50"
                     >
                       {isSendingReport ? (
                         <>

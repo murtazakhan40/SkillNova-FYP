@@ -56,7 +56,7 @@ export default async function StudentSchoolAdmissionsPage() {
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-8">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] tracking-tight">
             School Admissions (Class 1–12)
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -78,7 +78,7 @@ export default async function StudentSchoolAdmissionsPage() {
         />
 
         <section className="space-y-4">
-          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
             My School Applications ({admissions.length})
           </h2>
 
@@ -104,8 +104,8 @@ export default async function StudentSchoolAdmissionsPage() {
                           {statusMeta.label}
                         </span>
                         {a.rollNumber && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0B1B3D] text-white">
-                            <Award className="w-3 h-3 text-[#FF6B00]" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0B1B3A] text-white">
+                            <Award className="w-3 h-3 text-[#FF6B5E]" />
                             <span>Roll #: {a.rollNumber}</span>
                           </span>
                         )}
@@ -113,7 +113,7 @@ export default async function StudentSchoolAdmissionsPage() {
                       <span className="text-[11px] text-slate-400">{formatDate(a.createdAt)}</span>
                     </div>
 
-                    <div className="text-sm font-extrabold text-[#0B1B3D]">
+                    <div className="text-sm font-extrabold text-[#0B1B3A]">
                       {a.schoolClass.name} {a.studyGroup ? `— ${a.studyGroup.name}` : ""} • {a.board.name}
                     </div>
                     <p className="text-xs text-slate-600">

@@ -20,8 +20,8 @@ export function WeeklyActivityCard({
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3D]">
-              <BarChart3 className="w-4 h-4 text-[#FF6B00]" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3A]">
+              <BarChart3 className="w-4 h-4 text-[#FF6B5E]" />
               <span>Weekly Learning Activity</span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -30,7 +30,7 @@ export function WeeklyActivityCard({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200/80 text-[11px] font-bold text-[#FF6B00]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200/80 text-[11px] font-bold text-[#FF6B5E]">
               <Flame className="w-3.5 h-3.5 fill-orange-500 text-orange-500" />
               <span>{activeDays} Active Days</span>
             </span>
@@ -50,7 +50,7 @@ export function WeeklyActivityCard({
                 className="flex-1 flex flex-col items-center gap-2 h-full justify-end group relative"
               >
                 {/* Hover Tooltip */}
-                <div className="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-[#0B1B3D] text-white text-[10px] font-bold py-1 px-2 rounded-md shadow-md whitespace-nowrap z-10">
+                <div className="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-[#0B1B3A] text-white text-[10px] font-bold py-1 px-2 rounded-md shadow-md whitespace-nowrap z-10">
                   {day.count} activity item{day.count === 1 ? "" : "s"} on {day.dateStr}
                 </div>
 
@@ -60,9 +60,9 @@ export function WeeklyActivityCard({
                     style={{ height: `${day.heightPercent}%` }}
                     className={`w-full rounded-t-lg transition-[height] duration-500 ${
                       day.isToday
-                        ? "bg-gradient-to-t from-[#FF6B00] to-amber-400 shadow-sm"
+                        ? "bg-gradient-to-t from-[#FF6B5E] to-amber-400 shadow-sm"
                         : day.count > 0
-                        ? "bg-gradient-to-t from-[#0B1B3D] to-[#1E3A8A]"
+                        ? "bg-gradient-to-t from-[#0B1B3A] to-[#1E3A8A]"
                         : "bg-slate-200/80"
                     }`}
                   />
@@ -72,7 +72,7 @@ export function WeeklyActivityCard({
                 <span
                   className={`text-[11px] font-semibold ${
                     day.isToday
-                      ? "text-[#FF6B00] font-bold"
+                      ? "text-[#FF6B5E] font-bold"
                       : "text-slate-500"
                   }`}
                 >
@@ -86,11 +86,11 @@ export function WeeklyActivityCard({
 
       <div className="pt-4 mt-2 flex items-center justify-between text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] to-amber-400" />
+          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#FF6B5E] to-amber-400" />
           <span>Today&apos;s Focus</span>
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0B1B3D]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#0B1B3A]" />
           <span>Completed Records</span>
         </span>
         <span className="hidden sm:inline text-slate-400">

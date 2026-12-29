@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
 
   if (!course) {
     return {
-      title: "Course Not Found | SkillNova Academy",
+      title: "Course Not Found | Shaheed Muhammad Wazir Academy",
     };
   }
 
@@ -51,16 +51,16 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
   const desc = course.subtitle || course.description.slice(0, 160);
 
   return {
-    title: `${course.title} | SkillNova Academy`,
+    title: `${course.title} | Shaheed Muhammad Wazir Academy`,
     description: desc,
     alternates: {
       canonical: `${appUrl}/courses/${slug}`,
     },
     openGraph: {
-      title: `${course.title} | ${course.category?.name || "SkillNova"}`,
+      title: `${course.title} | ${course.category?.name || "Shaheed Muhammad Wazir Academy"}`,
       description: desc,
       url: `${appUrl}/courses/${slug}`,
-      siteName: "SkillNova Academy",
+      siteName: "Shaheed Muhammad Wazir Academy",
       images: [
         {
           url: course.thumbnail || `${appUrl}/brand/banner.png`,
@@ -226,7 +226,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     image: course.thumbnail || undefined,
     provider: {
       "@type": "EducationalOrganization",
-      name: "SkillNova Academy",
+      name: "Shaheed Muhammad Wazir Academy",
       sameAs: appUrl,
     },
     instructor: {
@@ -245,7 +245,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
       courseMode: "Online",
       courseWorkload: `${totalLessons} lessons`,
     },
-    educationalCredentialAwarded: "SkillNova Verified Digital Certificate",
+    educationalCredentialAwarded: "Shaheed Muhammad Wazir Academy Verified Digital Certificate",
     ...(course.reviews.length > 0
       ? {
         aggregateRating: {
@@ -270,7 +270,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
       <Navbar />
 
       {/* Top Breadcrumb & Hero */}
-      <section className="bg-[#0B1B3D] text-white pt-10 pb-16 border-b border-slate-800">
+      <section className="bg-[#0B1B3A] text-white pt-10 pb-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
@@ -282,13 +282,13 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
               Courses
             </Link>
             <span>/</span>
-            <span className="text-[#FF6B00]">{course.category.name}</span>
+            <span className="text-[#FF6B5E]">{course.category.name}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#FF6B00] text-white">
+                <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A]">
                   {course.category.name}
                 </span>
                 <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#132752] text-slate-200 border border-[#1B376F]">
@@ -330,7 +330,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   <img
                     src={course.instructor.avatar || "/murtaza-wazir.jpg"}
                     alt={course.instructor.name}
-                    className="w-6 h-6 rounded-full object-cover border border-[#FF6B00] shadow-sm shrink-0"
+                    className="w-6 h-6 rounded-full object-cover border border-[#FF6B5E] shadow-sm shrink-0"
                   />
                   <span>Instructor: </span>
                   <span className="font-semibold text-white">
@@ -350,7 +350,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
           <div className="lg:col-span-8 space-y-10">
             {/* What you'll learn */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm">
-              <h2 className="text-xl font-bold text-[#0B1B3D] mb-4">
+              <h2 className="text-xl font-bold text-[#0B1B3A] mb-4">
                 What You Will Master in This Curriculum
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
@@ -377,7 +377,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-[#0B1B3D]">
+                  <h2 className="text-xl font-bold text-[#0B1B3A]">
                     Curriculum Content
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">
@@ -388,7 +388,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
               {/* Enrolled Student Academic Clearance & Certificate Tracker */}
               {isEnrolled && (
-                <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0B1B3D] text-white border border-slate-800 shadow-md">
+                <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0B1B3A] text-white border border-slate-800 shadow-md">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3 mb-4">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center font-bold">
@@ -475,7 +475,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     {fullStudentUser?.parentEmail && (
                       <div className="sm:col-span-3 p-3 rounded-xl bg-orange-500/10 border border-orange-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2 text-slate-200">
-                          <Sparkles className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                          <Sparkles className="w-4 h-4 text-[#FF6B5E] shrink-0" />
                           <span>
                             Parent Reporting Active: Progress reports delivered to <strong>{fullStudentUser.parentName || "Parent"}</strong> (<span className="text-orange-300 font-mono">{fullStudentUser.parentEmail}</span>)
                           </span>
@@ -497,8 +497,8 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     className="border border-slate-200 rounded-xl overflow-hidden"
                   >
                     <div className="bg-slate-50 px-5 py-3.5 flex items-center justify-between border-b border-slate-200">
-                      <div className="font-bold text-sm text-[#0B1B3D] flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-md bg-[#0B1B3D] text-white text-xs flex items-center justify-center font-bold">
+                      <div className="font-bold text-sm text-[#0B1B3A] flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-md bg-[#0B1B3A] text-white text-xs flex items-center justify-center font-bold">
                           {sIndex + 1}
                         </span>
                         <span>{section.title}</span>
@@ -519,17 +519,17 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                           >
                             <div className="flex items-center gap-3">
                               {lesson.isFree ? (
-                                <PlayCircle className="w-4 h-4 text-[#FF6B00]" />
+                                <PlayCircle className="w-4 h-4 text-[#FF6B5E]" />
                               ) : isEnrolled ? (
                                 <PlayCircle className="w-4 h-4 text-emerald-600" />
                               ) : (
                                 <Lock className="w-4 h-4 text-slate-400" />
                               )}
-                              <span className="font-medium text-slate-700 group-hover/item:text-[#0B1B3D]">
+                              <span className="font-medium text-slate-700 group-hover/item:text-[#0B1B3A]">
                                 {lesson.title}
                               </span>
                               {lesson.isFree && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-[#FF6B00]">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-[#FF6B5E]">
                                   Free Preview
                                 </span>
                               )}
@@ -552,11 +552,11 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   className="mt-6 p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between hover:bg-orange-100/70 transition-colors block"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-lg bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center">
                       <HelpCircle className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1B3D]">
+                      <h4 className="text-xs font-bold text-[#0B1B3A]">
                         Assessment Quiz: {course.quizzes[0].title}
                       </h4>
                       <p className="text-[11px] text-slate-600">
@@ -564,7 +564,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#FF6B00]">
+                  <span className="text-xs font-bold text-[#FF6B5E]">
                     Take Quiz →
                   </span>
                 </Link>
@@ -573,7 +573,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
             {/* Instructor Profile Card */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm">
-              <h2 className="text-xl font-bold text-[#0B1B3D] mb-6">
+              <h2 className="text-xl font-bold text-[#0B1B3A] mb-6">
                 Your Instructor
               </h2>
               <div className="flex flex-col sm:flex-row items-start gap-5">
@@ -583,13 +583,13 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     "/murtaza-wazir.jpg"
                   }
                   alt={course.instructor.name}
-                  className="w-20 h-20 rounded-2xl object-cover border-2 border-[#FF6B00]/30 shadow-md shrink-0"
+                  className="w-20 h-20 rounded-2xl object-cover border-2 border-[#FF6B5E]/30 shadow-md shrink-0"
                 />
                 <div className="space-y-1.5 flex-1">
-                  <h3 className="text-lg font-bold text-[#0B1B3D]">
+                  <h3 className="text-lg font-bold text-[#0B1B3A]">
                     {course.instructor.name}
                   </h3>
-                  <p className="text-xs font-semibold text-[#FF6B00]">
+                  <p className="text-xs font-semibold text-[#FF6B5E]">
                     {course.instructor.headline || "Senior Computer Science Faculty"}
                   </p>
                   <p className="text-xs text-slate-600 leading-relaxed pt-1">
@@ -602,7 +602,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
             {/* Student Reviews */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm">
-              <h2 className="text-xl font-bold text-[#0B1B3D] mb-4">
+              <h2 className="text-xl font-bold text-[#0B1B3A] mb-4">
                 Student Feedback & Ratings
               </h2>
               {course.reviews.length > 0 ? (
@@ -614,7 +614,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center text-xs font-bold">
+                          <div className="w-7 h-7 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center text-xs font-bold">
                             {rev.user.name.charAt(0)}
                           </div>
                           <span className="text-xs font-bold text-slate-800">
@@ -644,7 +644,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                 <form action={submitCourseReview} className="mt-6 pt-6 border-t border-slate-100 space-y-3">
                   <input type="hidden" name="courseId" value={course.id} />
                   <input type="hidden" name="courseSlug" value={course.slug} />
-                  <h4 className="text-xs font-bold text-[#0B1B3D]">Leave Your Review & Rating</h4>
+                  <h4 className="text-xs font-bold text-[#0B1B3A]">Leave Your Review & Rating</h4>
                   <div className="flex items-center gap-3">
                     <label className="text-xs text-slate-600 font-semibold">Rating:</label>
                     <select name="rating" defaultValue="5" className="px-2.5 py-1 rounded-lg border border-slate-300 text-xs">
@@ -660,11 +660,11 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     required
                     rows={3}
                     placeholder="Share your experience with this course curriculum..."
-                    className="w-full p-3 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#FF6B00] focus:outline-none"
+                    className="w-full p-3 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#FF6B5E] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors"
+                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors"
                   >
                     Submit Review to Database
                   </button>
@@ -687,7 +687,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer">
+                  <div className="w-12 h-12 rounded-full bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer">
                     <PlayCircle className="w-6 h-6" />
                   </div>
                 </div>
@@ -696,7 +696,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
               {/* Pricing & CTA */}
               <div className="p-6 space-y-5">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-3xl font-heading font-extrabold text-[#0B1B3D]">
+                  <span className="text-3xl font-heading font-extrabold text-[#0B1B3A]">
                     {course.price > 0 ? formatPrice(course.price) : "Free Access"}
                   </span>
                   <span className={`text-xs font-bold px-2.5 py-1 rounded-md border ${course.price > 0
@@ -719,7 +719,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     ) : (
                       <Link
                         href={`/dashboard/student/admissions?course=${course.slug}`}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white shadow-lg shadow-orange-500/25 btn-lift text-sm transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-heading font-bold bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] text-white shadow-lg shadow-orange-500/25 btn-lift text-sm transition-all"
                       >
                         <Sparkles className="w-4 h-4" />
                         <span>
@@ -754,7 +754,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
                 {/* Features included */}
                 <div className="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-600">
-                  <div className="font-bold text-[#0B1B3D] mb-1">
+                  <div className="font-bold text-[#0B1B3A] mb-1">
                     This enrollment includes:
                   </div>
                   <div className="flex items-center gap-2">
@@ -778,11 +778,11 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     <img
                       src={course.instructor.avatar || "/murtaza-wazir.jpg"}
                       alt={course.instructor.name}
-                      className="w-10 h-10 rounded-full object-cover border border-[#FF6B00]/40 shadow-sm shrink-0"
+                      className="w-10 h-10 rounded-full object-cover border border-[#FF6B5E]/40 shadow-sm shrink-0"
                     />
                     <div>
                       <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Lead Instructor</div>
-                      <div className="text-xs font-bold text-[#0B1B3D]">{course.instructor.name}</div>
+                      <div className="text-xs font-bold text-[#0B1B3A]">{course.instructor.name}</div>
                     </div>
                   </div>
                 </div>

@@ -11,8 +11,8 @@ interface HeroParticlesProps {
 
 export function HeroParticles({
   className = "",
-  particleColor = "rgba(255, 107, 0, 0.45)", // Signature SkillNova orange
-  lineColor = "rgba(59, 102, 184, 0.15)",   // Navy/blue accent
+  particleColor = "rgba(15, 118, 110, 0.24)", // Subtle SMWA Teal
+  lineColor = "rgba(15, 118, 110, 0.12)",    // Soft Teal filaments
   particleCount = 35,
 }: HeroParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -71,7 +71,7 @@ export default async function StudentCertificatesPage() {
         qrCodeDataUrl = await QRCode.toDataURL(verifyUrl, {
           width: 120,
           margin: 1,
-          color: { dark: "#0B1B3D", light: "#FFFFFF" },
+          color: { dark: "#0B1B3A", light: "#FFFFFF" },
         });
       } catch (err) {
         console.error("Failed to generate QR data url:", err);
@@ -119,13 +119,13 @@ export default async function StudentCertificatesPage() {
         <div>
           <Link
             href="/dashboard/student"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Overview</span>
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
               Verified Digital Certificates
             </h1>
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700">
@@ -135,7 +135,7 @@ export default async function StudentCertificatesPage() {
           </div>
           <p className="text-xs text-slate-500 mt-1 max-w-xl">
             View, print, and verify your official course completion credentials. Each certificate
-            is backed by cryptographic verification on the SkillNova public ledger.
+            is backed by cryptographic verification on the Shaheed Muhammad Wazir Academy public ledger.
           </p>
         </div>
 

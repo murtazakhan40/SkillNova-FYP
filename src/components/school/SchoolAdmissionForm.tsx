@@ -135,7 +135,7 @@ export function SchoolAdmissionForm({
     <form onSubmit={handleSubmit} className="glass-card p-6 sm:p-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
         <div>
-          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
             Class 1–12 Admission Form
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -293,7 +293,7 @@ export function SchoolAdmissionForm({
                 aria-pressed={active}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   active
-                    ? "bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                    ? "bg-[#0B1B3A] text-white border-[#0B1B3A]"
                     : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                 }`}
               >
@@ -337,7 +337,7 @@ export function SchoolAdmissionForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="sa-iddoc" className="glass-label mb-1 flex items-center gap-1.5">
-            <FileUp className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <FileUp className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Upload {idType === "B_FORM" ? "B-Form" : "CNIC"} Scan (Required) *</span>
           </label>
           <input id="sa-iddoc" name="idDocument" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp" className="glass-input" />

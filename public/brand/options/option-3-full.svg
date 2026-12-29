@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" role="img" aria-label="Shaheed Muhammad Wazir Academy (SMWA)">
+
+  <g transform="translate(14,10) scale(1)">
+
+  <!-- Clean sun halo arcs & minimal rays -->
+  <g fill="#D4AF37">
+    <path d="M50 10 L51.8 18 L48.2 18 Z"/>
+    <path d="M29 19 L36 25 L33.5 27.5 Z"/>
+    <path d="M71 19 L66.5 27.5 L64 25 Z"/>
+    <path d="M18 37 L27 39.5 L26 42.5 Z"/>
+    <path d="M82 37 L74 42.5 L73 39.5 Z"/>
+  </g>
+  <path d="M26 57 A24 24 0 0 1 74 57" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Minimal geometric open book wings -->
+  <path d="M48.5 64 C38 55 24 55 10 61 L14 78 C27 72 39 72 48.5 80 Z" fill="#0B3D2E"/>
+  <path d="M51.5 64 C62 55 76 55 90 61 L86 78 C73 72 61 72 51.5 80 Z" fill="#145A3E"/>
+  <!-- Sharp gold horizon bar beneath book -->
+  <path d="M18 85 Q50 92 82 85" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Sleek rising fountain pen nib -->
+  <path d="M50 40 L57.5 55 L53 66 L47 66 L42.5 55 Z" fill="#0B3D2E"/>
+  <line x1="50" y1="45" x2="50" y2="57.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="50" cy="58.5" r="1.7" fill="#FFFFFF"/>
+  <!-- Luminous stylized flame -->
+  <path d="M50 18 C57 26.5 58 33.5 50 41 C42 33.5 43 26.5 50 18 Z" fill="#D4AF37"/>
+  <path d="M50 26 C53.2 30 53.5 34.2 50 38 C46.5 34.2 46.8 30 50 26 Z" fill="#F2CE63"/>
+
+  </g>
+  <line x1="126" y1="26" x2="126" y2="94" stroke="#D4AF37" stroke-width="2" opacity="0.7"/>
+  <text x="142" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#0B3D2E" letter-spacing="0.3">Shaheed Muhammad Wazir</text>
+  <text x="142" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#B48E24" letter-spacing="4.2">ACADEMY</text>
+  <text x="142" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0B3D2E" opacity="0.7" letter-spacing="2.4">SMWA • KNOWLEDGE • HOPE • LEGACY</text>
+</svg>

@@ -124,7 +124,7 @@ export function AdminSchoolFeesClient({
         <div className="flex flex-wrap gap-2">
           {structures.map((s) => (
             <div key={s.classId} className="glass-card px-3.5 py-2 text-xs">
-              <strong className="text-[#0B1B3D]">{s.className}:</strong> {formatPrice(s.monthlyFee)}/mo (Due {s.dueDayOfMonth}th)
+              <strong className="text-[#0B1B3A]">{s.className}:</strong> {formatPrice(s.monthlyFee)}/mo (Due {s.dueDayOfMonth}th)
             </div>
           ))}
         </div>
@@ -179,7 +179,7 @@ export function AdminSchoolFeesClient({
             {invoices.map((i) => (
               <tr key={i.id}>
                 <td className="py-3 px-4">
-                  <div className="font-bold text-[#0B1B3D]">{i.studentName}</div>
+                  <div className="font-bold text-[#0B1B3A]">{i.studentName}</div>
                   <div className="text-[10px] font-mono text-slate-400">{i.invoiceNumber}</div>
                 </td>
                 <td className="py-3 px-4">{i.billingMonth} • {i.className}</td>

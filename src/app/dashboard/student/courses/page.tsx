@@ -96,16 +96,16 @@ export default async function StudentCoursesPage() {
           <div>
             <Link
               href="/dashboard/student"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Overview</span>
             </Link>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
                 My Enrolled Courses
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold text-[#FF6B00]">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold text-[#FF6B5E]">
                 <Sparkles className="w-3 h-3" />
                 <span>Active Ledger</span>
               </span>
@@ -117,7 +117,7 @@ export default async function StudentCoursesPage() {
 
           <Link
             href="/courses"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md shadow-orange-500/20 transition-all hover:scale-102 shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md shadow-orange-500/20 transition-all hover:scale-102 shrink-0"
           >
             <BookOpen className="w-4 h-4" />
             <span>Explore More Courses</span>

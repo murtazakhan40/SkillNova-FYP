@@ -133,9 +133,9 @@ describe("Integration: Certificate Eligibility & Credential Issuance Engine", ()
     expect(result.certificate).toBeDefined();
     expect(result.certificate?.grade).toBe(95.0);
 
-    // Verify format: SN-2026-XXXX-XXXX-XXXX
+    // Verify format: SMWA-2026-XXXX-XXXX-XXXX
     const code = result.certificate!.certificateCode;
-    expect(code).toMatch(/^SN-2026-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
+    expect(code).toMatch(/^SMWA-2026-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
 
     // Verify persisted in database
     const inDb = await testDb.certificate.findUnique({

@@ -1,4 +1,4 @@
-# SkillNova Academy 🎓
+# Shaheed Muhammad Wazir Academy (SMWA) 🎓
 > **Modern Web-Based Learning Management Platform**  
 > **GitHub Repository:** [https://github.com/murtazakhan40/SkillNova-FYP](https://github.com/murtazakhan40/SkillNova-FYP)  
 > **Target Domain:** [https://skillnovaacademy.com](https://skillnovaacademy.com)  

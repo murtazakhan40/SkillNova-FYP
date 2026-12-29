@@ -6,7 +6,8 @@ export type DbClient = PrismaClient | Prisma.TransactionClient;
 
 /**
  * Generate a cryptographically secure, difficult-to-guess certificate credential code.
- * Format: SN-2026-XXXX-XXXX-XXXX (48 bits of cryptographic entropy).
+ * Format: SMWA-2026-XXXX-XXXX-XXXX (48 bits of cryptographic entropy).
+ * Note: Legacy SN-YYYY-... codes remain fully supported by verification lookup.
  */
 export function generateSecureCertificateCode(): string {
   const bytes = crypto.randomBytes(6);
@@ -14,7 +15,15 @@ export function generateSecureCertificateCode(): string {
   const block1 = hex.substring(0, 4);
   const block2 = hex.substring(4, 8);
   const block3 = hex.substring(8, 12);
-  return `SN-2026-${block1}-${block2}-${block3}`;
+  return `SMWA-2026-${block1}-${block2}-${block3}`;
+}
+
+/**
+ * Validates both new SMWA- and legacy SN- certificate verification code formats.
+ */
+export function isValidCertificateCodeFormat(code: string): boolean {
+  const normalized = (code || "").trim().toUpperCase();
+  return /^(SMWA|SN)-\d{4}-[A-Z0-9-]+$/.test(normalized);
 }
 
 export interface EligibilityResult {

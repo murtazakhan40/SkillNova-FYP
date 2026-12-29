@@ -112,10 +112,10 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
     <div className="w-full">
       {/* Simple 3-Step Registration Indicator */}
       <div className="grid grid-cols-3 gap-2 mb-5 text-[10px] sm:text-[11px] font-bold">
-        <div className="px-3 py-2 rounded-xl bg-[#0B1B3D] text-white text-center">
+        <div className="px-3 py-2 rounded-xl bg-[#0B1B3A] text-white text-center">
           1. Choose Role
         </div>
-        <div className="px-3 py-2 rounded-xl bg-orange-50 text-[#FF6B00] border border-orange-200 text-center">
+        <div className="px-3 py-2 rounded-xl bg-orange-50 text-[#FF6B5E] border border-orange-200 text-center">
           2. Your Details
         </div>
         <div className="px-3 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-center">
@@ -133,11 +133,11 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
           }}
           className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-heading font-bold transition-all cursor-pointer ${
             role === "STUDENT"
-              ? "bg-[#0B1B3D] text-white shadow-md shadow-slate-900/10 scale-[1.01]"
-              : "text-slate-600 hover:text-[#0B1B3D] hover:bg-white/60"
+              ? "bg-[#0B1B3A] text-white shadow-md shadow-slate-900/10 scale-[1.01]"
+              : "text-slate-600 hover:text-[#0B1B3A] hover:bg-white/60"
           }`}
         >
-          <GraduationCap className={`w-4 h-4 ${role === "STUDENT" ? "text-[#FF6B00]" : "text-slate-400"}`} />
+          <GraduationCap className={`w-4 h-4 ${role === "STUDENT" ? "text-[#FF6B5E]" : "text-slate-400"}`} />
           <span>Student Account</span>
         </button>
 
@@ -149,11 +149,11 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
           }}
           className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-heading font-bold transition-all cursor-pointer ${
             role === "TRAINER"
-              ? "bg-[#0B1B3D] text-white shadow-md shadow-slate-900/10 scale-[1.01]"
-              : "text-slate-600 hover:text-[#0B1B3D] hover:bg-white/60"
+              ? "bg-[#0B1B3A] text-white shadow-md shadow-slate-900/10 scale-[1.01]"
+              : "text-slate-600 hover:text-[#0B1B3A] hover:bg-white/60"
           }`}
         >
-          <Briefcase className={`w-4 h-4 ${role === "TRAINER" ? "text-[#FF6B00]" : "text-slate-400"}`} />
+          <Briefcase className={`w-4 h-4 ${role === "TRAINER" ? "text-[#FF6B5E]" : "text-slate-400"}`} />
           <span>Trainer / Faculty</span>
         </button>
       </div>
@@ -162,11 +162,11 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
       <div className="mb-6 p-4 rounded-xl border bg-slate-50/70 border-slate-200/60 flex items-start gap-3">
         {role === "STUDENT" ? (
           <>
-            <div className="w-8 h-8 rounded-lg bg-orange-100 text-[#FF6B00] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-8 h-8 rounded-lg bg-orange-100 text-[#FF6B5E] flex items-center justify-center shrink-0 mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs font-bold text-[#0B1B3D] font-heading">
+              <h3 className="text-xs font-bold text-[#0B1B3A] font-heading">
                 Learner Registration & Course Enrollment
               </h3>
               <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
@@ -180,7 +180,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
               <Award className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs font-bold text-[#0B1B3D] font-heading">
+              <h3 className="text-xs font-bold text-[#0B1B3A] font-heading">
                 Trainer / Faculty Application
               </h3>
               <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
@@ -219,7 +219,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 required
                 disabled={isPending}
                 placeholder={role === "STUDENT" ? "e.g. Student Full Name" : "e.g. Instructor Full Name"}
-                className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
               />
             </div>
           </div>
@@ -237,7 +237,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 required
                 disabled={isPending}
                 placeholder="you@domain.com"
-                className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
               />
             </div>
           </div>
@@ -261,7 +261,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 onChange={(e) => setPasswordValue(e.target.value)}
                 disabled={isPending}
                 placeholder="Min 8 characters"
-                className="w-full pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                className="w-full pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
               />
               <button
                 type="button"
@@ -343,7 +343,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 className={`w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border focus:outline-none focus:ring-2 focus:border-transparent transition-all disabled:opacity-60 bg-white ${
                   !passwordsMatch
                     ? "border-red-400 focus:ring-red-500"
-                    : "border-slate-300 focus:ring-[#FF6B00]"
+                    : "border-slate-300 focus:ring-[#FF6B5E]"
                 }`}
               />
             </div>
@@ -369,7 +369,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
               required={role === "TRAINER"}
               disabled={isPending}
               placeholder="+92 300 1234567"
-              className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+              className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
             />
           </div>
         </div>
@@ -394,7 +394,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                   onChange={(e) => setStudentAge(e.target.value)}
                   disabled={isPending}
                   placeholder="e.g. 17"
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 />
               </div>
 
@@ -405,7 +405,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 <select
                   name="educationLevel"
                   disabled={isPending}
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 >
                   <option value="">Select Level (Optional)</option>
                   <option value="High School / College">High School / O & A-Levels</option>
@@ -422,7 +422,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 <select
                   name="fieldOfInterest"
                   disabled={isPending}
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 >
                   <option value="">Select Domain</option>
                   <option value="Full-Stack Web Development">Full-Stack Web Development</option>
@@ -438,8 +438,8 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
             {/* DYNAMIC GUARDIAN CONSENT PANEL (When student age is under 18) */}
             {isMinor && (
               <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200/90 space-y-3 transition-all animate-fadeIn">
-                <div className="flex items-center gap-2 text-[#0B1B3D]">
-                  <Users className="w-4 h-4 text-[#FF6B00]" />
+                <div className="flex items-center gap-2 text-[#0B1B3A]">
+                  <Users className="w-4 h-4 text-[#FF6B5E]" />
                   <span className="text-xs font-heading font-bold">
                     Parent / Guardian Academic Oversight (Learner under 18)
                   </span>
@@ -459,7 +459,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                       required={isMinor}
                       disabled={isPending}
                       placeholder="e.g. Robert Wazir"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] bg-white"
                     />
                   </div>
 
@@ -473,7 +473,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                       required={isMinor}
                       disabled={isPending}
                       placeholder="parent@domain.com"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] bg-white"
                     />
                   </div>
 
@@ -487,7 +487,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                       required={isMinor}
                       disabled={isPending}
                       placeholder="+92 300 9876543"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] bg-white"
                     />
                   </div>
 
@@ -498,7 +498,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                     <select
                       name="parentRelationship"
                       disabled={isPending}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] bg-white"
                     >
                       <option value="Father">Father</option>
                       <option value="Mother">Mother</option>
@@ -514,7 +514,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                     value="true"
                     defaultChecked
                     required={isMinor}
-                    className="mt-0.5 accent-[#FF6B00] rounded"
+                    className="mt-0.5 accent-[#FF6B5E] rounded"
                   />
                   <span>
                     I confirm that my parent or legal guardian has authorized my educational registration and agrees to receive academic progress updates.
@@ -542,7 +542,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                   required
                   disabled={isPending}
                   placeholder="e.g. Senior Software Architect at Google"
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 />
               </div>
 
@@ -555,7 +555,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                   name="teachingDomain"
                   required
                   disabled={isPending}
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 >
                   <option value="Full-Stack Web Development">Full-Stack Web Development</option>
                   <option value="AI & Machine Learning">AI & Machine Learning</option>
@@ -578,7 +578,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                   name="experienceYears"
                   required
                   disabled={isPending}
-                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                  className="w-full px-3 py-2.5 text-xs text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                 >
                   <option value="1-3 Years">1 - 3 Years of Industry Experience</option>
                   <option value="3-5 Years">3 - 5 Years of Technical Mentorship</option>
@@ -599,7 +599,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                     name="portfolioUrl"
                     disabled={isPending}
                     placeholder="https://linkedin.com/in/username"
-                    className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white"
+                    className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white"
                   />
                 </div>
               </div>
@@ -617,7 +617,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
                 minLength={20}
                 disabled={isPending}
                 placeholder="Share your technical experience, industry projects, and teaching philosophy with our students and academic board..."
-                className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 bg-white resize-y"
+                className="w-full px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 bg-white resize-y"
               />
               <span className="text-[10px] text-slate-400">Minimum 20 characters</span>
             </div>
@@ -632,12 +632,12 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
               required
               disabled={isPending}
               defaultChecked
-              className="mt-0.5 accent-[#FF6B00] rounded"
+              className="mt-0.5 accent-[#FF6B5E] rounded"
             />
             <span className="leading-relaxed">
               I agree to the{" "}
-              <Link href="/about" className="font-semibold text-[#0B1B3D] underline">
-                SkillNova Terms of Service
+              <Link href="/about" className="font-semibold text-[#0B1B3A] underline">
+                Shaheed Muhammad Wazir Academy Terms of Service
               </Link>{" "}
               and Academic Integrity Policy.
             </span>
@@ -648,7 +648,7 @@ export function RegisterForm({ initialRole = "STUDENT", initialRedirect }: Regis
         <button
           type="submit"
           disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-heading font-bold text-white bg-gradient-to-r from-[#FF6B00] to-[#EA580C] hover:opacity-95 active:scale-[0.99] shadow-md shadow-orange-500/25 btn-lift cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-all mt-4"
+          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-heading font-bold text-white bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] hover:opacity-95 active:scale-[0.99] shadow-md shadow-orange-500/25 btn-lift cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-all mt-4"
         >
           {isPending ? (
             <>

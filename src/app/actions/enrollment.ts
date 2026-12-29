@@ -251,7 +251,7 @@ export async function enrollWithGuardianAction(
           studentId: user.id,
           courseId: course.id,
           reportType: "ENROLLMENT",
-          customNote: `Welcome to SkillNova Academy! Your child has enrolled in "${course.title}". Periodic academic progress reports will be sent to this email.`,
+          customNote: `Welcome to Shaheed Muhammad Wazir Academy! Your child has enrolled in "${course.title}". Periodic academic progress reports will be sent to this email.`,
         });
       } catch {
         // Non-blocking telemetry

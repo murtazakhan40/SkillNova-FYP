@@ -53,13 +53,13 @@ export default async function StudentProfilePage() {
         <div>
           <Link
             href="/dashboard/student"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Overview</span>
           </Link>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
               Student Profile & Account Settings
             </h1>
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-bold text-blue-700">
@@ -68,7 +68,7 @@ export default async function StudentProfilePage() {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Manage your personal bio, professional headline, and contact details associated with your SkillNova academic transcripts.
+            Manage your personal bio, professional headline, and contact details associated with your Shaheed Muhammad Wazir Academy academic transcripts.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default async function StudentProfilePage() {
               <span className="text-[10px] uppercase font-bold text-slate-400">
                 Enrolled Curriculum
               </span>
-              <div className="text-sm font-bold text-[#0B1B3D]">
+              <div className="text-sm font-bold text-[#0B1B3A]">
                 {enrollments.length} Active Courses Enrolled
               </div>
               <div className="text-xs text-slate-500">
@@ -101,7 +101,7 @@ export default async function StudentProfilePage() {
               <span className="text-[10px] uppercase font-bold text-slate-400">
                 Accredited Credentials
               </span>
-              <div className="text-sm font-bold text-[#0B1B3D]">
+              <div className="text-sm font-bold text-[#0B1B3A]">
                 {certificatesCount} Cryptographic Certificate{certificatesCount === 1 ? "" : "s"}
               </div>
               <div className="text-xs text-emerald-600 font-semibold">

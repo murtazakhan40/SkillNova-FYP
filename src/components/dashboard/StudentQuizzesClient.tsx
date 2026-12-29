@@ -123,7 +123,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
               <BarChart3 className="w-5 h-5" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#0B1B3D]">{stats.total}</div>
+          <div className="text-2xl font-black text-[#0B1B3A]">{stats.total}</div>
           <div className="text-[11px] text-slate-400 mt-1">Enrolled track curricula</div>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search quizzes by title or course..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
           />
         </div>
 
@@ -147,7 +147,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
             onClick={() => setFilter("ALL")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
               filter === "ALL"
-                ? "bg-[#0B1B3D] text-white"
+                ? "bg-[#0B1B3A] text-white"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
@@ -169,7 +169,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
             onClick={() => setFilter("PENDING")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
               filter === "PENDING"
-                ? "bg-[#FF6B00] text-white"
+                ? "bg-[#FF6B5E] text-[#0B1B3A]"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
@@ -181,8 +181,8 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
       {/* Quizzes Table */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-[#FF6B00]" />
+          <h2 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-[#FF6B5E]" />
             <span>Course Assessments & Quizzes</span>
           </h2>
           <span className="text-xs text-slate-400">
@@ -209,7 +209,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
                   return (
                     <tr key={q.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-4 px-6">
-                        <div className="font-bold text-[#0B1B3D] text-sm">{q.title}</div>
+                        <div className="font-bold text-[#0B1B3A] text-sm">{q.title}</div>
                         <div className="text-[11px] text-slate-400 mt-0.5">
                           {q.questionCount} Questions • Multiple Choice
                         </div>
@@ -262,7 +262,7 @@ export function StudentQuizzesClient({ quizzes }: StudentQuizzesClientProps) {
                           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
                             sub?.passed
                               ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                              : "bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-orange-500/20"
+                              : "bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-orange-500/20"
                           }`}
                         >
                           <span>{sub ? "Retake Quiz" : "Take Quiz"}</span>

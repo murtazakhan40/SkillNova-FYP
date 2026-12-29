@@ -258,7 +258,7 @@ export function AdminCoursesClient({
                 setCurrentPage(1);
               }}
               placeholder="Search by title, topic, or instructor..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
             />
           </div>
 
@@ -304,7 +304,7 @@ export function AdminCoursesClient({
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white shadow-xs"
+                  ? "bg-[#0B1B3A] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -367,7 +367,7 @@ export function AdminCoursesClient({
                   <tr key={c.id} className="hover:bg-slate-50/60 transition-colors">
                     {/* Title & Stats */}
                     <td className="py-3.5 px-4 max-w-xs">
-                      <div className="font-bold text-[#0B1B3D] truncate">{c.title}</div>
+                      <div className="font-bold text-[#0B1B3A] truncate">{c.title}</div>
                       <div className="text-[11px] text-slate-400 mt-0.5">
                         {c.sectionsCount} Sections • {c.lessonsCount} Lessons • Level: {c.level}
                       </div>
@@ -406,7 +406,7 @@ export function AdminCoursesClient({
 
                     {/* Enrollments */}
                     <td className="py-3.5 px-4 text-center">
-                      <span className="font-extrabold text-[#0B1B3D]">{c.enrollmentsCount}</span>
+                      <span className="font-extrabold text-[#0B1B3A]">{c.enrollmentsCount}</span>
                     </td>
 
                     {/* Status Badge */}
@@ -430,7 +430,7 @@ export function AdminCoursesClient({
                         <Link
                           href={`/courses/${c.slug}`}
                           target="_blank"
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#0B1B3D] hover:bg-slate-100 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#0B1B3A] hover:bg-slate-100 transition-colors"
                           title="Preview public course page"
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -448,7 +448,7 @@ export function AdminCoursesClient({
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-2xs ${
                             c.published
                               ? "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 border border-slate-200"
-                              : "bg-[#FF6B00] text-white hover:bg-[#EA580C]"
+                              : "bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E]"
                           }`}
                         >
                           {c.published ? "Unpublish" : "Publish Live"}
@@ -511,13 +511,13 @@ export function AdminCoursesClient({
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-extrabold text-[#0B1B3D]">
+            <h3 className="text-base font-extrabold text-[#0B1B3A]">
               Confirm Moderation Status Change
             </h3>
 
             <p className="text-xs text-slate-500 mt-2 leading-relaxed">
               Are you sure you want to{" "}
-              <span className="font-bold text-[#0B1B3D]">
+              <span className="font-bold text-[#0B1B3A]">
                 {confirmToggle.targetState ? "Publish" : "Unpublish"}
               </span>{" "}
               the course &quot;{confirmToggle.course.title}&quot;?
@@ -571,7 +571,7 @@ export function AdminCoursesClient({
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-purple-600" />
-                <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                <h3 className="text-base font-extrabold text-[#0B1B3A]">
                   Category Taxonomy & Classification Management
                 </h3>
               </div>
@@ -592,7 +592,7 @@ export function AdminCoursesClient({
               <button
                 type="button"
                 onClick={() => setIsNewCategoryOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white transition-all"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Add Category</span>
@@ -608,7 +608,7 @@ export function AdminCoursesClient({
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-[#0B1B3D] text-sm">{cat.name}</span>
+                      <span className="font-extrabold text-[#0B1B3A] text-sm">{cat.name}</span>
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
                         {cat.coursesCount ?? 0} Courses
                       </span>
@@ -663,8 +663,8 @@ export function AdminCoursesClient({
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <FolderPlus className="w-5 h-5 text-[#FF6B00]" />
-                <h3 className="text-sm font-extrabold text-[#0B1B3D]">Create New Category</h3>
+                <FolderPlus className="w-5 h-5 text-[#FF6B5E]" />
+                <h3 className="text-sm font-extrabold text-[#0B1B3A]">Create New Category</h3>
               </div>
               <button
                 type="button"
@@ -677,42 +677,42 @@ export function AdminCoursesClient({
 
             <form onSubmit={handleCreateCategory} className="space-y-4 text-xs">
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Category Name *</label>
+                <label className="font-bold text-[#0B1B3A]">Category Name *</label>
                 <input
                   type="text"
                   name="name"
                   required
                   placeholder="e.g. Distributed Systems"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Slug (Optional, auto-generated)</label>
+                <label className="font-bold text-[#0B1B3A]">Slug (Optional, auto-generated)</label>
                 <input
                   type="text"
                   name="slug"
                   placeholder="e.g. distributed-systems"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Description</label>
+                <label className="font-bold text-[#0B1B3A]">Description</label>
                 <textarea
                   name="description"
                   rows={2}
                   placeholder="Classification description..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Icon Identifier</label>
+                <label className="font-bold text-[#0B1B3A]">Icon Identifier</label>
                 <select
                   name="icon"
                   defaultValue="BookOpen"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                 >
                   <option value="BookOpen">BookOpen (Standard)</option>
                   <option value="Code">Code (Software)</option>
@@ -735,7 +735,7 @@ export function AdminCoursesClient({
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="px-5 py-2 rounded-xl font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white disabled:opacity-50"
                 >
                   {isProcessing ? "Creating..." : "Save Category"}
                 </button>
@@ -759,7 +759,7 @@ export function AdminCoursesClient({
               <Trash2 className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-extrabold text-[#0B1B3D]">
+            <h3 className="text-base font-extrabold text-[#0B1B3A]">
               Confirm Category Deletion
             </h3>
 

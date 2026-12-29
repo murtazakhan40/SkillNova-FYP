@@ -140,11 +140,11 @@ export function TrainerLiveClassesClient({
         className="bg-white/85 backdrop-blur-md rounded-3xl border border-white/90 shadow-sm p-6 sm:p-8 space-y-5"
       >
         <div className="flex items-center gap-2.5 border-b border-slate-200/70 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-orange-500/15 text-[#FF6B00] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-orange-500/15 text-[#FF6B5E] flex items-center justify-center">
             <Plus className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
               Schedule Live Class
             </h2>
             <p className="text-xs text-slate-500">
@@ -175,14 +175,14 @@ export function TrainerLiveClassesClient({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="lc-courseId" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-courseId" className="text-xs font-bold text-[#0B1B3A]">
                   Course *
                 </label>
                 <select
                   id="lc-courseId"
                   name="courseId"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -193,7 +193,7 @@ export function TrainerLiveClassesClient({
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="lc-title" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-title" className="text-xs font-bold text-[#0B1B3A]">
                   Class Title *
                 </label>
                 <input
@@ -202,19 +202,19 @@ export function TrainerLiveClassesClient({
                   type="text"
                   required
                   placeholder="e.g. Week 3: Server Actions & Prisma Migrations Q&A"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="lc-platform" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-platform" className="text-xs font-bold text-[#0B1B3A]">
                   Platform *
                 </label>
                 <select
                   id="lc-platform"
                   name="platform"
                   defaultValue="ZOOM"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 >
                   <option value="ZOOM">Zoom</option>
                   <option value="GOOGLE_MEET">Google Meet</option>
@@ -222,7 +222,7 @@ export function TrainerLiveClassesClient({
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="lc-duration" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-duration" className="text-xs font-bold text-[#0B1B3A]">
                   Duration (minutes) *
                 </label>
                 <input
@@ -233,12 +233,12 @@ export function TrainerLiveClassesClient({
                   max={360}
                   defaultValue={60}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="lc-url" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-url" className="text-xs font-bold text-[#0B1B3A]">
                   Meeting Link (HTTPS Zoom or Google Meet URL) *
                 </label>
                 <input
@@ -247,12 +247,12 @@ export function TrainerLiveClassesClient({
                   type="url"
                   required
                   placeholder="https://zoom.us/j/... or https://meet.google.com/abc-defg-hij"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="lc-date" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-date" className="text-xs font-bold text-[#0B1B3A]">
                   Date *
                 </label>
                 <input
@@ -260,12 +260,12 @@ export function TrainerLiveClassesClient({
                   name="date"
                   type="date"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="lc-time" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-time" className="text-xs font-bold text-[#0B1B3A]">
                   Start Time *
                 </label>
                 <input
@@ -273,12 +273,12 @@ export function TrainerLiveClassesClient({
                   name="time"
                   type="time"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="lc-desc" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="lc-desc" className="text-xs font-bold text-[#0B1B3A]">
                   Session Notes / Agenda (Optional)
                 </label>
                 <textarea
@@ -287,7 +287,7 @@ export function TrainerLiveClassesClient({
                   rows={2}
                   maxLength={600}
                   placeholder="Topics covered or prep materials..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
             </div>
@@ -317,14 +317,14 @@ export function TrainerLiveClassesClient({
 
       {/* Scheduled Sessions & Attendance Roster */}
       <section className="space-y-4">
-        <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+        <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
           Scheduled Live Classes ({sessions.length})
         </h2>
 
         {sessions.length === 0 ? (
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-10 text-center">
             <Video className="w-9 h-9 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-[#0B1B3D]">
+            <h3 className="text-sm font-bold text-[#0B1B3A]">
               No Live Classes Scheduled Yet
             </h3>
             <p className="text-xs text-slate-500 mt-1">
@@ -357,7 +357,7 @@ export function TrainerLiveClassesClient({
                           {s.attendanceCount}/{s.enrolledCount} attended
                         </span>
                       </div>
-                      <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                      <h3 className="text-base font-extrabold text-[#0B1B3A]">
                         {s.title}
                       </h3>
                       <p className="text-xs text-slate-600 font-medium">
@@ -365,7 +365,7 @@ export function TrainerLiveClassesClient({
                       </p>
                       <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#FF6B5E]" />
                           {s.scheduledAtLabel}
                         </span>
                         <span className="inline-flex items-center gap-1">
@@ -383,7 +383,7 @@ export function TrainerLiveClassesClient({
                         href={s.meetingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-[11px] font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-[11px] font-bold transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Open Link</span>
@@ -433,7 +433,7 @@ export function TrainerLiveClassesClient({
                   {/* Attendance Roster */}
                   {isExpanded && (
                     <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                      <h4 className="text-xs font-extrabold text-[#0B1B3D]">
+                      <h4 className="text-xs font-extrabold text-[#0B1B3A]">
                         Enrolled Student Attendance ({s.roster.length})
                       </h4>
                       {s.roster.length === 0 ? (
@@ -452,7 +452,7 @@ export function TrainerLiveClassesClient({
                                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50/90 border border-slate-200/70"
                               >
                                 <div className="min-w-0">
-                                  <div className="text-xs font-bold text-[#0B1B3D]">
+                                  <div className="text-xs font-bold text-[#0B1B3A]">
                                     {student.name}{" "}
                                     <span className="font-normal text-slate-500">
                                       ({student.email})

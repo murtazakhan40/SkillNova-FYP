@@ -98,7 +98,7 @@ export function TrainerCoursesClient({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search your authored courses..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
           />
         </div>
 
@@ -118,7 +118,7 @@ export function TrainerCoursesClient({
 
           <Link
             href="/dashboard/trainer/new-course"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-all shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-all shrink-0"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Create Course</span>
@@ -143,13 +143,13 @@ export function TrainerCoursesClient({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#0B1B3D] to-[#1E3A8A] flex items-center justify-center">
+                    <div className="w-full h-full bg-gradient-to-br from-[#0B1B3A] to-[#1E3A8A] flex items-center justify-center">
                       <BookOpen className="w-10 h-10 text-white/30" />
                     </div>
                   )}
 
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B1B3D]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B1B3A]">
                       {c.categoryName}
                     </span>
                     <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500 text-white shadow-xs">
@@ -170,13 +170,13 @@ export function TrainerCoursesClient({
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <h3 className="text-base font-bold text-[#0B1B3D] leading-snug line-clamp-2">
+                  <h3 className="text-base font-bold text-[#0B1B3A] leading-snug line-clamp-2">
                     {c.title}
                   </h3>
                   <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                     {c.subtitle || c.description}
                   </p>
-                  <div className="text-xs font-extrabold text-[#0B1B3D] pt-1">
+                  <div className="text-xs font-extrabold text-[#0B1B3A] pt-1">
                     {formatPrice(c.price)}
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export function TrainerCoursesClient({
               <div className="p-5 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-2">
                 <Link
                   href={`/courses/${c.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0B1B3D]"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0B1B3A]"
                 >
                   <span>Preview</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export function TrainerCoursesClient({
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto">
           <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-sm font-bold text-[#0B1B3D]">No Courses Found</h3>
+          <h3 className="text-sm font-bold text-[#0B1B3A]">No Courses Found</h3>
           <p className="text-xs text-slate-500 mt-1 mb-4">
             No courses match your current search or category filter.
           </p>
@@ -226,7 +226,7 @@ export function TrainerCoursesClient({
           >
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
               <div>
-                <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                <h3 className="text-base font-extrabold text-[#0B1B3A]">
                   Edit Curriculum Metadata
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -244,7 +244,7 @@ export function TrainerCoursesClient({
 
             <form onSubmit={handleSaveCourse} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                   Course Title *
                 </label>
                 <input
@@ -252,25 +252,25 @@ export function TrainerCoursesClient({
                   name="title"
                   defaultValue={editingCourse.title}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                   Short Subtitle / Tagline
                 </label>
                 <input
                   type="text"
                   name="subtitle"
                   defaultValue={editingCourse.subtitle || ""}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                  <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                     Category *
                   </label>
                   <select
@@ -287,7 +287,7 @@ export function TrainerCoursesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                  <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                     Difficulty Level
                   </label>
                   <select
@@ -302,7 +302,7 @@ export function TrainerCoursesClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                  <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                     Course Fee (PKR)
                   </label>
                   <input
@@ -311,13 +311,13 @@ export function TrainerCoursesClient({
                     defaultValue={editingCourse.price}
                     step="500"
                     min="0"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3A] mb-1">
                   Full Course Description & Syllabus *
                 </label>
                 <textarea
@@ -325,7 +325,7 @@ export function TrainerCoursesClient({
                   rows={4}
                   defaultValue={editingCourse.description}
                   required
-                  className="w-full p-4 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full p-4 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
@@ -340,7 +340,7 @@ export function TrainerCoursesClient({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSaving ? "Saving Changes..." : "Save Modifications"}</span>

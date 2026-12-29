@@ -230,11 +230,11 @@ export function TrainerAssessmentsClient({
           onClick={() => setActiveTab("QUIZZES")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === "QUIZZES"
-              ? "bg-[#0B1B3D] text-white shadow-xs"
-              : "text-slate-600 hover:text-[#0B1B3D] hover:bg-slate-100"
+              ? "bg-[#0B1B3A] text-white shadow-xs"
+              : "text-slate-600 hover:text-[#0B1B3A] hover:bg-slate-100"
           }`}
         >
-          <HelpCircle className="w-4 h-4 text-[#FF6B00]" />
+          <HelpCircle className="w-4 h-4 text-[#FF6B5E]" />
           <span>Multiple Choice Quizzes ({submissions.length})</span>
         </button>
 
@@ -243,15 +243,15 @@ export function TrainerAssessmentsClient({
           onClick={() => setActiveTab("ASSIGNMENTS")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === "ASSIGNMENTS"
-              ? "bg-[#0B1B3D] text-white shadow-xs"
-              : "text-slate-600 hover:text-[#0B1B3D] hover:bg-slate-100"
+              ? "bg-[#0B1B3A] text-white shadow-xs"
+              : "text-slate-600 hover:text-[#0B1B3A] hover:bg-slate-100"
           }`}
         >
           <FileCheck className="w-4 h-4 text-emerald-400" />
           <span>
             Project Assignments ({assignmentSubmissions.length})
             {assignmentStats.pending > 0 && (
-              <span className="ml-1.5 px-2 py-0.5 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold">
+              <span className="ml-1.5 px-2 py-0.5 rounded-full bg-[#FF6B5E] text-[#0B1B3A] text-[10px] font-bold">
                 {assignmentStats.pending} New
               </span>
             )}
@@ -271,7 +271,7 @@ export function TrainerAssessmentsClient({
                   <BarChart3 className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl font-black text-[#0B1B3D]">{quizStats.total}</div>
+              <div className="text-2xl font-black text-[#0B1B3A]">{quizStats.total}</div>
               <div className="text-[11px] text-slate-400 mt-1">Across your teaching tracks</div>
             </div>
 
@@ -302,11 +302,11 @@ export function TrainerAssessmentsClient({
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-slate-500">Active Quizzes</span>
-                <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center">
                   <HelpCircle className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl font-black text-[#FF6B00]">{totalQuizzesCount}</div>
+              <div className="text-2xl font-black text-[#FF6B5E]">{totalQuizzesCount}</div>
               <div className="text-[11px] text-slate-400 mt-1">Embedded in curricula</div>
             </div>
           </div>
@@ -320,7 +320,7 @@ export function TrainerAssessmentsClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by student name or quiz title..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+                className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
               />
             </div>
 
@@ -330,7 +330,7 @@ export function TrainerAssessmentsClient({
                 onClick={() => setQuizStatusFilter("ALL")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   quizStatusFilter === "ALL"
-                    ? "bg-[#0B1B3D] text-white"
+                    ? "bg-[#0B1B3A] text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -364,8 +364,8 @@ export function TrainerAssessmentsClient({
           {/* Attempts Table */}
           <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#FF6B00]" />
+              <h2 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Student Assessment Submissions Ledger</span>
               </h2>
               <span className="text-xs text-slate-400">
@@ -390,7 +390,7 @@ export function TrainerAssessmentsClient({
                     {paginatedQuizzes.map((sub) => (
                       <tr key={sub.id} className="hover:bg-slate-50/70 transition-colors">
                         <td className="py-4 px-6 flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
+                          <div className="w-8 h-8 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
                             {sub.studentAvatar ? (
                               <img src={sub.studentAvatar} alt={sub.studentName} className="w-full h-full object-cover" />
                             ) : (
@@ -398,7 +398,7 @@ export function TrainerAssessmentsClient({
                             )}
                           </div>
                           <div>
-                            <div className="font-bold text-[#0B1B3D] text-sm">{sub.studentName}</div>
+                            <div className="font-bold text-[#0B1B3A] text-sm">{sub.studentName}</div>
                             <div className="text-[10px] text-slate-400">{sub.studentEmail}</div>
                           </div>
                         </td>
@@ -435,7 +435,7 @@ export function TrainerAssessmentsClient({
                         <td className="py-4 px-6 text-right">
                           <Link
                             href={`/courses/${sub.courseSlug}/quiz/${sub.quizId}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-[#0B1B3D] transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-[#0B1B3A] transition-colors"
                           >
                             <span>Inspect Quiz</span>
                             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -496,18 +496,18 @@ export function TrainerAssessmentsClient({
                   <FileCheck className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl font-black text-[#0B1B3D]">{assignmentStats.total}</div>
+              <div className="text-2xl font-black text-[#0B1B3A]">{assignmentStats.total}</div>
               <div className="text-[11px] text-slate-400 mt-1">Student project deliveries</div>
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-slate-500">Pending Review</span>
-                <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B00] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center">
                   <Clock className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl font-black text-[#FF6B00]">{assignmentStats.pending}</div>
+              <div className="text-2xl font-black text-[#FF6B5E]">{assignmentStats.pending}</div>
               <div className="text-[11px] text-slate-400 mt-1">Awaiting evaluation</div>
             </div>
 
@@ -543,7 +543,7 @@ export function TrainerAssessmentsClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by student name or assignment title..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+                className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
               />
             </div>
 
@@ -553,7 +553,7 @@ export function TrainerAssessmentsClient({
                 onClick={() => setAssignmentStatusFilter("ALL")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   assignmentStatusFilter === "ALL"
-                    ? "bg-[#0B1B3D] text-white"
+                    ? "bg-[#0B1B3A] text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -564,7 +564,7 @@ export function TrainerAssessmentsClient({
                 onClick={() => setAssignmentStatusFilter("SUBMITTED")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   assignmentStatusFilter === "SUBMITTED"
-                    ? "bg-[#FF6B00] text-white"
+                    ? "bg-[#FF6B5E] text-[#0B1B3A]"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -587,8 +587,8 @@ export function TrainerAssessmentsClient({
           {/* Assignments Table */}
           <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-[#0B1B3D] flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-[#FF6B00]" />
+              <h2 className="text-sm font-bold text-[#0B1B3A] flex items-center gap-2">
+                <FileCheck className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Student Project Submissions & Evaluation Queue</span>
               </h2>
               <span className="text-xs text-slate-400">
@@ -614,7 +614,7 @@ export function TrainerAssessmentsClient({
                     {paginatedAssignments.map((sub) => (
                       <tr key={sub.id} className="hover:bg-slate-50/70 transition-colors">
                         <td className="py-4 px-6 flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
+                          <div className="w-8 h-8 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/30">
                             {sub.studentAvatar ? (
                               <img src={sub.studentAvatar} alt={sub.studentName} className="w-full h-full object-cover" />
                             ) : (
@@ -622,7 +622,7 @@ export function TrainerAssessmentsClient({
                             )}
                           </div>
                           <div>
-                            <div className="font-bold text-[#0B1B3D] text-sm">{sub.studentName}</div>
+                            <div className="font-bold text-[#0B1B3A] text-sm">{sub.studentName}</div>
                             <div className="text-[10px] text-slate-400">{sub.studentEmail}</div>
                           </div>
                         </td>
@@ -640,7 +640,7 @@ export function TrainerAssessmentsClient({
                             {sub.fileUrl && (
                               <a
                                 href={`/api/courses/${sub.courseSlug}/assignments/${sub.id}/download`}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-[#FF6B00] hover:text-white text-slate-700 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-[#FF6B5E] hover:text-[#0B1B3A] text-slate-700 transition-colors"
                                 download
                               >
                                 <Download className="w-3 h-3" />
@@ -682,7 +682,7 @@ export function TrainerAssessmentsClient({
                           <button
                             type="button"
                             onClick={() => openGradingModal(sub)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white transition-all shadow-xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white transition-all shadow-xs cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             <span>{sub.status === "GRADED" ? "Regrade" : "Grade"}</span>
@@ -737,9 +737,9 @@ export function TrainerAssessmentsClient({
       {selectedSubmission && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-[#0B1B3D] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   Faculty Evaluation Studio
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -765,7 +765,7 @@ export function TrainerAssessmentsClient({
               {/* Student Details */}
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-bold text-[#0B1B3D]">{selectedSubmission.studentName}</span>
+                  <span className="font-bold text-[#0B1B3A]">{selectedSubmission.studentName}</span>
                   <span className="text-slate-400 ml-2">({selectedSubmission.studentEmail})</span>
                 </div>
                 <span className="text-slate-500 font-mono">
@@ -790,7 +790,7 @@ export function TrainerAssessmentsClient({
                   <div className="pt-2">
                     <a
                       href={`/api/courses/${selectedSubmission.courseSlug}/assignments/${selectedSubmission.id}/download`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B00] text-white hover:bg-[#EA580C] shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E] shadow-xs"
                       download
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -812,7 +812,7 @@ export function TrainerAssessmentsClient({
                     max={selectedSubmission.maxScore}
                     value={gradeScore}
                     onChange={(e) => setGradeScore(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                     required
                   />
                 </div>
@@ -824,7 +824,7 @@ export function TrainerAssessmentsClient({
                   <select
                     value={gradeStatus}
                     onChange={(e) => setGradeStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                   >
                     <option value="GRADED">Approved & Graded</option>
                     <option value="RESUBMIT_REQUESTED">Request Resubmission</option>
@@ -842,7 +842,7 @@ export function TrainerAssessmentsClient({
                   value={gradeFeedback}
                   onChange={(e) => setGradeFeedback(e.target.value)}
                   placeholder="Provide feedback on code structure, pattern adherence, and optimization tips..."
-                  className="w-full p-3.5 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] leading-relaxed"
+                  className="w-full p-3.5 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] leading-relaxed"
                   required
                 />
               </div>
@@ -858,7 +858,7 @@ export function TrainerAssessmentsClient({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
                 >
                   {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Evaluation</span>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-outfit), var(--font-jakarta), sans-serif;
@@ -8,39 +10,81 @@
   --font-cert-title: var(--font-cert-serif), "Cinzel", "Times New Roman", Georgia, serif;
   --font-cert-script: var(--font-cert-script), "Great Vibes", cursive;
 
-  --color-navy-950: #060e1e;
-  --color-navy-900: #0b1b3d;
-  --color-navy-800: #132752;
-  --color-navy-700: #1b376f;
-  --color-navy-600: #264a93;
-  --color-navy-500: #3b66b8;
-  --color-navy-100: #e8eef9;
+  --color-navy-950: #061024;
+  --color-navy-900: #0b1b3a;
+  --color-navy-800: #122954;
+  --color-navy-700: #1b3a70;
+  --color-navy-600: #264d91;
+  --color-navy-500: #3a68b3;
+  --color-navy-100: #e7edf8;
   --color-navy-50: #f3f6fc;
 
-  --color-orange-500: #ff6b00;
-  --color-orange-600: #ea580c;
-  --color-orange-400: #ff8533;
-  --color-orange-300: #ffa566;
-  --color-orange-100: #ffeedf;
-  --color-orange-50: #fff7ed;
+  --color-smwa-navy: var(--smwa-navy);
+  --color-smwa-brand: var(--smwa-brand);
+  --color-smwa-brand-light: var(--smwa-brand-light);
+  --color-smwa-button: var(--smwa-button);
+  --color-smwa-teal: var(--smwa-brand);
+  --color-smwa-teal-light: var(--smwa-brand-light);
+  --color-smwa-coral: var(--smwa-button);
+  --color-smwa-bg: var(--smwa-bg);
+
+  /* Map legacy orange/gold utility classes to active theme variables */
+  --color-orange-600: var(--smwa-brand-hover);
+  --color-orange-500: var(--smwa-button);
+  --color-orange-400: var(--smwa-brand-light);
+  --color-orange-300: var(--smwa-brand-light);
+  --color-orange-200: var(--smwa-soft-border);
+  --color-orange-100: var(--smwa-soft-bg);
+  --color-orange-50: var(--smwa-bg);
 }
 
+/* ============================================================================
+   OFFICIAL SMWA TEAL CORAL PALETTE (Shared CSS Variables)
+   Navy #0B1B3A | Teal #0F766E | Light Teal #5EEAD4 | Coral #FF6B5E | Bg #F5FBFA
+   ============================================================================ */
 :root {
-  --background: #eff3fa;
-  --foreground: #0f172a;
-  --color-primary: #0b1b3d;
-  --color-primary-hover: #132752;
-  --color-accent: #ff6b00;
-  --color-accent-hover: #ea580c;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
+  --smwa-navy: #0b1b3a;
+  --smwa-navy-elevated: #122954;
+  --smwa-brand: #0f766e;
+  --smwa-brand-hover: #0d645d;
+  --smwa-brand-light: #5eead4;
+  --smwa-button: #ff6b5e;
+  --smwa-button-hover: #f05244;
+  --smwa-bg: #f5fbfa;
+  --smwa-soft-bg: #e6f7f5;
+  --smwa-soft-border: #99f6e4;
+
+  --smwa-teal: var(--smwa-brand);
+  --smwa-teal-hover: var(--smwa-brand-hover);
+  --smwa-teal-light: var(--smwa-brand-light);
+  --smwa-coral: var(--smwa-button);
+  --smwa-coral-hover: var(--smwa-button-hover);
+
+  /* Core Theme Tokens (Light Mode Defaults) */
+  --smwa-page: #f5fbfa;
+  --smwa-card: #ffffff;
+  --smwa-text: #0b1b3a;
+  --smwa-text-secondary: #475569;
+  --smwa-link: #0f766e;
+  --smwa-border: #cbd5e1;
+
+  --background: var(--smwa-page);
+  --foreground: var(--smwa-text);
+  --color-primary: var(--smwa-navy);
+  --color-primary-hover: var(--smwa-navy-elevated);
+  --color-secondary: var(--smwa-brand);
+  --color-secondary-hover: var(--smwa-brand-hover);
+  --color-accent: var(--smwa-button);
+  --color-accent-hover: var(--smwa-button-hover);
+  --color-text: var(--smwa-text);
+  --color-text-muted: var(--smwa-text-secondary);
   --radius-card: 1.5rem;
   --radius-control: 0.75rem;
   --radius-pill: 9999px;
-  --glass-light-bg: rgba(255, 255, 255, 0.86);
-  --glass-elevated-bg: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-outer-stroke: rgba(11, 27, 61, 0.08);
+  --glass-light-bg: rgba(255, 255, 255, 0.9);
+  --glass-elevated-bg: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(15, 118, 110, 0.16);
+  --glass-outer-stroke: rgba(11, 27, 58, 0.08);
 }
 
 /* Unified Liquid Glass Design System Utilities */
@@ -81,11 +125,12 @@
 
 .glass-input:focus {
   outline: none;
-  border-color: var(--color-accent);
+  border-color: var(--smwa-teal);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
 }
 
+/* Primary Coral CTA — Navy text on Coral for crisp accessible contrast */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -95,17 +140,21 @@
   border-radius: var(--radius-control);
   font-family: var(--font-heading);
   font-size: 0.8125rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
-  box-shadow: 0 10px 22px -8px rgba(255, 107, 0, 0.45);
+  font-weight: 800;
+  color: var(--smwa-navy);
+  background: linear-gradient(135deg, var(--smwa-coral) 0%, var(--smwa-coral-hover) 100%);
+  box-shadow: 0 10px 22px -8px rgba(255, 107, 94, 0.45);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px -8px rgba(255, 107, 0, 0.52);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -8px rgba(255, 107, 94, 0.55);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-primary:disabled {
@@ -113,6 +162,7 @@
   cursor: not-allowed;
 }
 
+/* Secondary Teal CTA / Active Item — White text on Teal */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -124,15 +174,19 @@
   font-size: 0.8125rem;
   font-weight: 700;
   color: #ffffff;
-  background: var(--color-primary);
-  box-shadow: 0 8px 18px -8px rgba(11, 27, 61, 0.35);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  background: var(--smwa-teal);
+  box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.42);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  transform: translateY(-1px);
+  background: var(--smwa-teal-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-glass {
@@ -204,16 +258,16 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   font-family: var(--font-cert-serif), "Cinzel", "Times New Roman", Georgia, serif;
 }
 
-/* Signature brand orange gradient text */
+/* Signature brand teal-coral gradient text */
 .text-gradient-orange {
-  background: linear-gradient(135deg, #ff6b00 0%, #ff8533 50%, #ffa566 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #5eead4 55%, #ff6b5e 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Glowing brand accent */
 .brand-glow {
-  filter: drop-shadow(0 0 16px rgba(255, 107, 0, 0.45));
+  filter: drop-shadow(0 0 16px rgba(15, 118, 110, 0.35));
 }
 
 /* Custom scrollbar for modern dashboards */
@@ -263,12 +317,12 @@ h1, h2, h3, h4, h5, h6, .font-heading {
    Balanced translucency, specular rim highlights, and high-contrast legibility
    ============================================================================ */
 .liquid-mesh-bg {
-  background-color: #eef3fb;
+  background-color: #f5fbfa;
   background-image:
-    radial-gradient(at 8% 12%, rgba(255, 107, 0, 0.085) 0px, transparent 42%),
-    radial-gradient(at 92% 10%, rgba(59, 102, 184, 0.13) 0px, transparent 48%),
-    radial-gradient(at 78% 88%, rgba(11, 27, 61, 0.06) 0px, transparent 45%),
-    radial-gradient(at 15% 85%, rgba(255, 133, 51, 0.065) 0px, transparent 40%);
+    radial-gradient(at 8% 12%, rgba(15, 118, 110, 0.08) 0px, transparent 42%),
+    radial-gradient(at 92% 10%, rgba(94, 234, 212, 0.14) 0px, transparent 48%),
+    radial-gradient(at 78% 88%, rgba(11, 27, 58, 0.05) 0px, transparent 45%),
+    radial-gradient(at 15% 85%, rgba(255, 107, 94, 0.06) 0px, transparent 40%);
   background-attachment: fixed;
 }
 
@@ -509,8 +563,8 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 
 .hover-glow-orange:hover {
-  box-shadow: 0 0 25px -5px rgba(255, 107, 0, 0.35);
-  border-color: rgba(255, 107, 0, 0.5);
+  box-shadow: 0 0 25px -5px rgba(15, 118, 110, 0.32);
+  border-color: rgba(15, 118, 110, 0.5);
 }
 
 .interactive-card {
@@ -521,13 +575,13 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 .interactive-card:hover {
   transform: translateY(-4px) scale(1.008);
-  box-shadow: 0 20px 30px -10px rgba(11, 27, 61, 0.12),
-              0 0 20px 0 rgba(255, 107, 0, 0.08);
+  box-shadow: 0 20px 30px -10px rgba(11, 27, 58, 0.12),
+              0 0 20px 0 rgba(15, 118, 110, 0.1);
 }
 
 /* Accessibility: High-contrast focus rings for keyboard navigation (WCAG 2.1 AA) */
 :focus-visible {
-  outline: 2px solid #ff6b00;
+  outline: 2px solid #0f766e;
   outline-offset: 2px;
 }
 
@@ -536,7 +590,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #ff6b00;
+  outline: 2px solid #0f766e;
   outline-offset: 2px;
 }
 
@@ -601,67 +655,309 @@ textarea:focus-visible {
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #B87B1A 0%, #E5A93C 50%, #9C630D 100%);
+  background: linear-gradient(135deg, #0b1b3a 0%, #0f766e 55%, #0d645d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* ============================================================================
-   DARK MODE & URDU RTL SUPPORT (High-Contrast Accessible Overrides)
+   DARK MODE & HIGH-CONTRAST ACCESSIBLE THEME OVERRIDES
+   Light: page #F5FBFA | card #FFFFFF | text #0B1B3A | muted #475569 | link #0F766E | border #CBD5E1
+   Dark:  page #0B1B3A | card #152A52 | text #F8FAFC | muted #CBD5E1 | link #5EEAD4 | border #334B78
+   Certificates (.smwa-keep-light / .print-certificate-container) always stay light.
    ============================================================================ */
+html.dark,
 html[data-theme="dark"] {
-  --background: #060e1e;
-  --foreground: #f1f5f9;
-  --color-text: #f1f5f9;
-  --color-text-muted: #cbd5e1;
+  --smwa-page: #0b1b3a;
+  --smwa-card: #152a52;
+  --smwa-text: #f8fafc;
+  --smwa-text-secondary: #cbd5e1;
+  --smwa-link: #5eead4;
+  --smwa-border: #334b78;
+
+  --background: var(--smwa-page);
+  --foreground: var(--smwa-text);
+  --color-text: var(--smwa-text);
+  --color-text-muted: var(--smwa-text-secondary);
   color-scheme: dark;
 }
 
+html.dark body,
 html[data-theme="dark"] body {
-  background-color: #060e1e;
-  color: #f1f5f9;
+  background-color: var(--smwa-page);
+  color: var(--smwa-text);
+}
+
+/* Global accessible button text enforcement (both light & dark modes) */
+a[class~="bg-[#FF6B5E]"],
+button[class~="bg-[#FF6B5E]"],
+.btn-primary {
+  color: #0b1b3a !important;
+}
+
+a[class~="bg-[#0F766E]"],
+button[class~="bg-[#0F766E]"],
+.btn-secondary {
+  color: #ffffff !important;
+}
+
+/* Dark mode: remap hardcoded light surfaces, text, borders, inputs & tables */
+html.dark .bg-white:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .bg-white:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark [class*="bg-white/"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] [class*="bg-white/"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .bg-slate-50:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .bg-slate-50:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .bg-slate-100:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .bg-slate-100:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark [class*="bg-[#F8FAFC]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] [class*="bg-[#F8FAFC]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark [class*="bg-[#F5FBFA]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] [class*="bg-[#F5FBFA]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *) {
+  background-color: var(--smwa-card);
+}
+
+html.dark [class*="text-[#0B1B3A]"]:not([class~="bg-[#FF6B5E]"]):not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] [class*="text-[#0B1B3A]"]:not([class~="bg-[#FF6B5E]"]):not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-slate-900:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-900:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-slate-800:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-800:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-slate-700:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-700:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-black:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-black:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *) {
+  color: var(--smwa-text);
+}
+
+html.dark .text-slate-600:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-600:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-slate-500:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-500:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html.dark .text-slate-400:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] .text-slate-400:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *) {
+  color: var(--smwa-text-secondary);
+}
+
+html.dark [class*="text-[#0F766E]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *),
+html[data-theme="dark"] [class*="text-[#0F766E]"]:not(.smwa-keep-light):not(.smwa-keep-light *):not(.print-certificate-container *) {
+  color: var(--smwa-link);
+}
+
+html.dark .border-slate-100:not(.smwa-keep-light):not(.smwa-keep-light *),
+html[data-theme="dark"] .border-slate-100:not(.smwa-keep-light):not(.smwa-keep-light *),
+html.dark .border-slate-200:not(.smwa-keep-light):not(.smwa-keep-light *),
+html[data-theme="dark"] .border-slate-200:not(.smwa-keep-light):not(.smwa-keep-light *),
+html.dark .border-slate-300:not(.smwa-keep-light):not(.smwa-keep-light *),
+html[data-theme="dark"] .border-slate-300:not(.smwa-keep-light):not(.smwa-keep-light *),
+html.dark [class*="border-slate-200/"]:not(.smwa-keep-light):not(.smwa-keep-light *),
+html[data-theme="dark"] [class*="border-slate-200/"]:not(.smwa-keep-light):not(.smwa-keep-light *) {
+  border-color: var(--smwa-border);
+}
+
+/* Keep form controls, placeholders, dropdown options, and disabled buttons readable */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not(.smwa-keep-light *),
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not(.smwa-keep-light *),
+html.dark select:not(.smwa-keep-light *),
+html[data-theme="dark"] select:not(.smwa-keep-light *),
+html.dark textarea:not(.smwa-keep-light *),
+html[data-theme="dark"] textarea:not(.smwa-keep-light *) {
+  background-color: var(--smwa-card);
+  color: var(--smwa-text);
+  border-color: var(--smwa-border);
+}
+
+html.dark input::placeholder,
+html[data-theme="dark"] input::placeholder,
+html.dark textarea::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+html.dark button:disabled,
+html[data-theme="dark"] button:disabled {
+  opacity: 0.6;
+}
+
+/* Shared School (1-12) class mode buttons: Online, Recorded, Practical */
+.smwa-mode-btn {
+  background-color: #ffffff;
+  color: #0b1b3a;
+  border: 1px solid #cbd5e1;
+}
+
+.smwa-mode-btn:hover,
+.smwa-mode-btn:focus-visible,
+.smwa-mode-btn[aria-pressed="true"],
+.smwa-mode-btn[data-selected="true"] {
+  background-color: #ff6b5e !important;
+  color: #0b1b3a !important;
+  border-color: #ff6b5e !important;
+}
+
+html.dark .smwa-mode-btn,
+html[data-theme="dark"] .smwa-mode-btn {
+  background-color: transparent !important;
+  color: #f8fafc !important;
+  border-color: #334b78 !important;
+}
+
+html.dark .smwa-mode-btn:hover,
+html[data-theme="dark"] .smwa-mode-btn:hover,
+html.dark .smwa-mode-btn:focus-visible,
+html[data-theme="dark"] .smwa-mode-btn:focus-visible,
+html.dark .smwa-mode-btn[aria-pressed="true"],
+html[data-theme="dark"] .smwa-mode-btn[aria-pressed="true"],
+html.dark .smwa-mode-btn[data-selected="true"],
+html[data-theme="dark"] .smwa-mode-btn[data-selected="true"] {
+  background-color: #ff6b5e !important;
+  color: #0b1b3a !important;
+  border-color: #ff6b5e !important;
+}
+
+/* Preserve light mode readability inside certificates & PDF previews */
+.smwa-keep-light {
+  color-scheme: light;
+  color: #0b1b3a;
 }
 
 html[data-theme="dark"] .liquid-mesh-bg {
-  background-color: #060e1e;
+  background-color: var(--smwa-page);
   background-image:
-    radial-gradient(at 10% 12%, rgba(255, 107, 0, 0.14) 0px, transparent 42%),
-    radial-gradient(at 90% 10%, rgba(59, 102, 184, 0.22) 0px, transparent 48%),
-    radial-gradient(at 80% 88%, rgba(15, 23, 42, 0.5) 0px, transparent 45%);
+    radial-gradient(at 10% 12%, rgba(94, 234, 212, 0.12) 0px, transparent 42%),
+    radial-gradient(at 90% 10%, rgba(15, 118, 110, 0.24) 0px, transparent 48%),
+    radial-gradient(at 80% 88%, rgba(255, 107, 94, 0.08) 0px, transparent 45%);
 }
 
 html[data-theme="dark"] .liquid-glass,
 html[data-theme="dark"] .glass-card,
 html[data-theme="dark"] .glass-panel,
 html[data-theme="dark"] .liquid-glass-elevated {
-  background: linear-gradient(145deg, rgba(15, 29, 58, 0.9) 0%, rgba(10, 20, 42, 0.88) 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f1f5f9;
+  background: var(--smwa-card);
+  border-color: var(--smwa-border);
+  color: var(--smwa-text);
 }
 
 html[data-theme="dark"] .liquid-glass-pill {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f1f5f9;
+  background: rgba(15, 118, 110, 0.28);
+  border-color: rgba(94, 234, 212, 0.3);
+  color: var(--smwa-link);
 }
 
 html[data-theme="dark"] .glass-input {
-  background: rgba(15, 29, 58, 0.95);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #f8fafc;
+  background: var(--smwa-card);
+  border-color: var(--smwa-border);
+  color: var(--smwa-text);
 }
 
 html[data-theme="dark"] .glass-input::placeholder {
   color: #94a3b8;
+  opacity: 1;
 }
 
 html[data-theme="dark"] .glass-label {
-  color: #f1f5f9;
+  color: var(--smwa-link);
 }
 
 html[data-theme="dark"] header {
-  background-color: rgba(6, 14, 30, 0.88) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: #0b1b3a !important;
+  border-bottom-color: rgba(94, 234, 212, 0.22) !important;
+}
+
+/* Official SMWA Solid Navbar: White #FFFFFF in light mode, Navy #0B1B3A in dark mode */
+.smwa-navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1.5px solid rgba(11, 27, 58, 0.1);
+}
+
+html[data-theme="dark"] .smwa-navbar {
+  background-color: #0b1b3a !important;
+  border-bottom: 1.5px solid rgba(94, 234, 212, 0.22);
+}
+
+.smwa-brand-title {
+  color: #0b1b3a;
+}
+
+.smwa-brand-sub {
+  color: #0f766e;
+}
+
+html[data-theme="dark"] .smwa-brand-title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .smwa-brand-sub {
+  color: #5eead4 !important;
+}
+
+.smwa-nav-link {
+  color: #0b1b3a;
+}
+
+.smwa-nav-link:hover {
+  background-color: #d9f3ef;
+  color: #0b1b3a;
+}
+
+html.dark .smwa-nav-link,
+html[data-theme="dark"] .smwa-nav-link {
+  color: #ffffff;
+}
+
+html.dark .smwa-nav-link:hover,
+html[data-theme="dark"] .smwa-nav-link:hover {
+  background-color: rgba(94, 234, 212, 0.2);
+  color: #5eead4;
+}
+
+/* Tactile interactions: smooth card lift, button press, sliding active menu & clear focus rings */
+.glass-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 34px -14px rgba(11, 27, 58, 0.16);
+}
+
+button:not(:disabled),
+a[role="button"] {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active,
+a[role="button"]:active {
+  transform: scale(0.97);
+}
+
+nav a,
+aside a {
+  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--smwa-teal);
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--smwa-teal-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-card:hover,
+  button,
+  a,
+  .btn-primary,
+  .btn-secondary {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 html[lang="ur"] body {

@@ -88,16 +88,21 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       return null;
     }
 
-    // Enforce global logout by checking DB sessionVersion
+    // Enforce global logout by checking DB sessionVersion and return fresh profile photo/name/role
     const dbUser = await db.user.findUnique({
       where: { id: session.id },
-      select: { sessionVersion: true },
+      select: { sessionVersion: true, avatar: true, name: true, role: true },
     });
     if (!dbUser || !isSessionVersionValid(session.sessionVersion, dbUser.sessionVersion)) {
       return null;
     }
 
-    return session;
+    return {
+      ...session,
+      name: dbUser.name,
+      role: dbUser.role as "STUDENT" | "TRAINER" | "ADMIN" | "PARENT",
+      avatar: dbUser.avatar,
+    };
   } catch {
     return null;
   }

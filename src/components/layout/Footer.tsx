@@ -1,16 +1,24 @@
 import React from "react";
 import Link from "next/link";
 import { SkillNovaLogo } from "@/components/brand/SkillNovaLogo";
-import { GraduationCap, Mail, Phone, MapPin, Shield, Award, Sparkles } from "lucide-react";
+import { GraduationCap, Mail, Phone, MapPin, MessageCircle, Shield, Award } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  getAcademyProfile,
+  hasContactDetails,
+} from "@/lib/academy-profile";
 
-export function Footer() {
+export async function Footer() {
+  const profile = await getAcademyProfile();
+  const showContact = hasContactDetails(profile);
+  const whatsappHref = buildWhatsAppHref(profile.whatsapp);
   return (
-    <footer className="bg-[#0B1B3D] text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#0B1B3A] text-slate-300 border-t border-slate-800">
       {/* Top Banner Feature Strip */}
       <div className="border-b border-white/10 bg-[#060E1E]/65 backdrop-blur-xl py-7">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
-            <div className="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-[#FF6B00] shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#0F766E]/25 border border-[#5EEAD4]/30 flex items-center justify-center text-[#5EEAD4] shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
@@ -47,14 +55,14 @@ export function Footer() {
         <div className="lg:col-span-2 space-y-4">
           <SkillNovaLogo variant="light" size="lg" />
           <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-            SkillNova Academy is a next-generation web-based learning management ecosystem
+            Shaheed Muhammad Wazir Academy is a next-generation web-based learning management ecosystem
             designed to empower developers, computer science undergraduates, and tech professionals with cutting-edge technical skills.
           </p>
-          <div className="flex items-center gap-3 pt-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#132752] text-[#FF6B00] border border-[#1B376F]">
-              <Sparkles className="w-3.5 h-3.5" /> Final Year Project (FYP)
+          <div className="flex items-center gap-3 pt-2 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0F766E]/25 text-[#5EEAD4] border border-[#5EEAD4]/30">
+              SMWA
             </span>
-            <span className="text-xs text-slate-400">BS Computer Science</span>
+            <span className="text-xs text-slate-300">Online · Recorded · Practical · School (1–12)</span>
           </div>
         </div>
 
@@ -65,23 +73,33 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href="/" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/" className="hover:text-[#FF6B5E] transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link href="/courses" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/courses" className="hover:text-[#FF6B5E] transition-colors">
                 All Courses
               </Link>
             </li>
             <li>
-              <Link href="/login" className="hover:text-[#FF6B00] transition-colors">
-                Student Login
+              <Link href="/about" className="hover:text-[#5EEAD4] transition-colors">
+                About Us
               </Link>
             </li>
             <li>
-              <Link href="/register" className="hover:text-[#FF6B00] transition-colors">
-                Create Account
+              <Link href="/contact" className="hover:text-[#5EEAD4] transition-colors">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link href="/admission-policy" className="hover:text-[#5EEAD4] transition-colors">
+                Admission Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/fee-refund-policy" className="hover:text-[#5EEAD4] transition-colors">
+                Fee &amp; Refund Policy
               </Link>
             </li>
           </ul>
@@ -94,66 +112,98 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href="/dashboard/student" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/dashboard/student" className="hover:text-[#FF6B5E] transition-colors">
                 Student Dashboard
               </Link>
             </li>
             <li>
-              <Link href="/dashboard/trainer" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/dashboard/trainer" className="hover:text-[#FF6B5E] transition-colors">
                 Trainer Studio
               </Link>
             </li>
             <li>
-              <Link href="/dashboard/admin" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/dashboard/admin" className="hover:text-[#FF6B5E] transition-colors">
                 Admin Console
               </Link>
             </li>
             <li>
-              <Link href="/verify" className="hover:text-[#FF6B00] transition-colors">
+              <Link href="/verify" className="hover:text-[#FF6B5E] transition-colors">
                 Verify Certificate
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Contact info */}
-        <div>
-          <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-            Support & Contact
-          </h3>
-          <ul className="space-y-3 text-xs text-slate-400">
-            <li className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
-                SN
-              </div>
-              <span className="font-semibold text-white">SkillNova Academy Support</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <a href="mailto:support@skillnova.edu" className="hover:text-[#FF6B00] transition-colors">
-                support@skillnova.edu
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <span>Official helpline configured in Admin</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
-              <span>Online · Recorded · Practical Campuses</span>
-            </li>
-          </ul>
-        </div>
+        {/* Contact info — only shown when configured in Admin Settings */}
+        {showContact && (
+          <div>
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+              Support &amp; Contact
+            </h3>
+            <ul className="space-y-3 text-xs text-slate-300">
+              {profile.email && (
+                <li className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="hover:text-[#5EEAD4] transition-colors break-all"
+                  >
+                    {profile.email}
+                  </a>
+                </li>
+              )}
+              {profile.phone && (
+                <li className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                    className="hover:text-[#5EEAD4] transition-colors"
+                  >
+                    {profile.phone}
+                  </a>
+                </li>
+              )}
+              {profile.whatsapp && whatsappHref && (
+                <li className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#5EEAD4] transition-colors"
+                  >
+                    WhatsApp: {profile.whatsapp}
+                  </a>
+                </li>
+              )}
+              {profile.address && (
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#5EEAD4] shrink-0 mt-0.5" />
+                  <span>{profile.address}</span>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* Bottom Copyright */}
       <div className="border-t border-slate-800 py-6 bg-[#060E1E]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 SkillNova Academy. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Academic Integrity Code</span>
+          <p>© 2026 Shaheed Muhammad Wazir Academy. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-[#5EEAD4] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#5EEAD4] transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/admission-policy" className="hover:text-[#5EEAD4] transition-colors">
+              Admission Policy
+            </Link>
+            <Link href="/fee-refund-policy" className="hover:text-[#5EEAD4] transition-colors">
+              Fee &amp; Refund Policy
+            </Link>
           </div>
         </div>
       </div>

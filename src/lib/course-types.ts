@@ -26,8 +26,8 @@ export const LEARNING_TYPE_META: Record<CourseLearningType, LearningTypeMeta> = 
     href: "/online-courses",
     description:
       "Live, instructor-led interactive cohorts with scheduled classes, real-time Q&A, and guided peer learning.",
-    badgeClass: "bg-orange-50/95 text-[#EA580C] border-orange-200/80",
-    pillActiveClass: "bg-[#FF6B00] text-white border-[#FF6B00] shadow-xs",
+    badgeClass: "bg-orange-50/95 text-[#0F766E] border-orange-200/80",
+    pillActiveClass: "bg-[#FF6B5E] text-[#0B1B3A] border-[#FF6B5E] shadow-xs",
   },
   RECORDED: {
     value: "RECORDED",

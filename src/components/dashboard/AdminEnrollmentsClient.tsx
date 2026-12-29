@@ -197,7 +197,7 @@ export function AdminEnrollmentsClient({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="text-xs font-bold text-slate-500 mb-1">Total Enrolled Records</div>
-          <div className="text-2xl font-black text-[#0B1B3D]">{metrics.total}</div>
+          <div className="text-2xl font-black text-[#0B1B3A]">{metrics.total}</div>
           <div className="text-[11px] text-slate-400 mt-0.5">Across catalog tracks</div>
         </div>
 
@@ -215,7 +215,7 @@ export function AdminEnrollmentsClient({
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="text-xs font-bold text-slate-500 mb-1">Average Progress</div>
-          <div className="text-2xl font-black text-[#FF6B00]">{metrics.avgProgress}%</div>
+          <div className="text-2xl font-black text-[#FF6B5E]">{metrics.avgProgress}%</div>
           <div className="text-[11px] text-slate-400 mt-0.5">Institutional learning velocity</div>
         </div>
       </div>
@@ -233,7 +233,7 @@ export function AdminEnrollmentsClient({
                 setCurrentPage(1);
               }}
               placeholder="Search by student name, email, or course..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
             />
           </div>
 
@@ -260,7 +260,7 @@ export function AdminEnrollmentsClient({
             <button
               type="button"
               onClick={() => setIsManualModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-colors"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>Manual Student Enrollment</span>
@@ -279,7 +279,7 @@ export function AdminEnrollmentsClient({
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white shadow-xs"
+                  ? "bg-[#0B1B3A] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -342,7 +342,7 @@ export function AdminEnrollmentsClient({
                     {/* Student Info */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
+                        <div className="w-8 h-8 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
                           {enr.studentAvatar ? (
                             <img src={enr.studentAvatar} alt={enr.studentName} className="w-full h-full object-cover" />
                           ) : (
@@ -350,7 +350,7 @@ export function AdminEnrollmentsClient({
                           )}
                         </div>
                         <div className="overflow-hidden">
-                          <div className="font-bold text-[#0B1B3D] truncate">{enr.studentName}</div>
+                          <div className="font-bold text-[#0B1B3A] truncate">{enr.studentName}</div>
                           <div className="text-[11px] text-slate-400 font-mono truncate">{enr.studentEmail}</div>
                         </div>
                       </div>
@@ -358,7 +358,7 @@ export function AdminEnrollmentsClient({
 
                     {/* Course */}
                     <td className="py-3.5 px-4 max-w-xs">
-                      <div className="font-bold text-[#0B1B3D] truncate">{enr.courseTitle}</div>
+                      <div className="font-bold text-[#0B1B3A] truncate">{enr.courseTitle}</div>
                       <div className="text-[11px] text-slate-400 mt-0.5">
                         Tuition: {formatPrice(enr.coursePrice)}
                       </div>
@@ -385,7 +385,7 @@ export function AdminEnrollmentsClient({
                         <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                           <div
                             className={`h-1.5 rounded-full ${
-                              enr.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B00]"
+                              enr.progress >= 100 ? "bg-emerald-500" : "bg-[#FF6B5E]"
                             }`}
                             style={{ width: `${Math.max(4, enr.progress)}%` }}
                           />
@@ -465,8 +465,8 @@ export function AdminEnrollmentsClient({
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <PlusCircle className="w-5 h-5 text-[#FF6B00]" />
-                <h3 className="text-sm font-extrabold text-[#0B1B3D]">
+                <PlusCircle className="w-5 h-5 text-[#FF6B5E]" />
+                <h3 className="text-sm font-extrabold text-[#0B1B3A]">
                   Manual Student Course Enrollment
                 </h3>
               </div>
@@ -481,12 +481,12 @@ export function AdminEnrollmentsClient({
 
             <form onSubmit={handleManualEnroll} className="space-y-4 text-xs">
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Select Student *</label>
+                <label className="font-bold text-[#0B1B3A]">Select Student *</label>
                 <select
                   required
                   value={manualStudent}
                   onChange={(e) => setManualStudent(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00] bg-white cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E] bg-white cursor-pointer"
                 >
                   <option value="">-- Choose student learner --</option>
                   {students.map((s) => (
@@ -503,17 +503,17 @@ export function AdminEnrollmentsClient({
                   placeholder="Or enter student email / ID..."
                   value={manualStudent}
                   onChange={(e) => setManualStudent(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00] mt-1"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E] mt-1"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#0B1B3D]">Select Course Track *</label>
+                <label className="font-bold text-[#0B1B3A]">Select Course Track *</label>
                 <select
                   required
                   value={manualCourse}
                   onChange={(e) => setManualCourse(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B00] bg-white cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E] bg-white cursor-pointer"
                 >
                   <option value="">-- Choose curriculum track --</option>
                   {courses.map((c) => (
@@ -540,7 +540,7 @@ export function AdminEnrollmentsClient({
                 <button
                   type="submit"
                   disabled={isProcessing || !manualStudent || !manualCourse}
-                  className="px-5 py-2 rounded-xl font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white disabled:opacity-50 transition-all"
+                  className="px-5 py-2 rounded-xl font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white disabled:opacity-50 transition-all"
                 >
                   {isProcessing ? "Granting Access..." : "Grant Enrollment"}
                 </button>
@@ -564,13 +564,13 @@ export function AdminEnrollmentsClient({
               <ShieldAlert className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-extrabold text-[#0B1B3D]">
+            <h3 className="text-base font-extrabold text-[#0B1B3A]">
               Confirm Enrollment Revocation
             </h3>
 
             <p className="text-xs text-slate-500 leading-relaxed">
               Are you sure you want to revoke{" "}
-              <span className="font-bold text-[#0B1B3D]">{revokeTarget.studentName}</span>&apos;s enrollment
+              <span className="font-bold text-[#0B1B3A]">{revokeTarget.studentName}</span>&apos;s enrollment
               from the course &quot;{revokeTarget.courseTitle}&quot;?
             </p>
 

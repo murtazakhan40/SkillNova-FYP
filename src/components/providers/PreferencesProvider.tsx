@@ -20,6 +20,7 @@ export function getDirectionForLang(lang: LanguageMode): "ltr" | "rtl" {
 export const UI_STRINGS: Record<LanguageMode, Record<string, string>> = {
   en: {
     home: "Home",
+    programs: "Programs",
     online: "Online",
     recorded: "Recorded",
     practical: "Practical",
@@ -33,6 +34,7 @@ export const UI_STRINGS: Record<LanguageMode, Record<string, string>> = {
   },
   ur: {
     home: "ہوم",
+    programs: "پروگرامز",
     online: "آن لائن",
     recorded: "ریکارڈ شدہ",
     practical: "پریکٹیکل",
@@ -80,6 +82,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     try {
       const savedTheme = normalizeTheme(localStorage.getItem("sn_theme"));
       const savedLang = normalizeLang(localStorage.getItem("sn_lang"));
+      localStorage.removeItem("sn_palette");
       setTheme(savedTheme);
       setLang(savedLang);
       applyToDocument(savedTheme, savedLang);

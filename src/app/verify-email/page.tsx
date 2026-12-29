@@ -25,17 +25,17 @@ export default async function VerifyEmailPage({
           {result.success ? (
             <>
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h1 className="text-xl font-heading font-extrabold text-[#0B1B3D]">
+              <h1 className="text-xl font-heading font-extrabold text-[#0B1B3A]">
                 Email Verified!
               </h1>
               <p className="text-xs text-slate-600">
-                Your SkillNova Academy email address is now verified.
+                Your Shaheed Muhammad Wazir Academy email address is now verified.
               </p>
             </>
           ) : (
             <>
               <AlertCircle className="w-12 h-12 text-rose-600 mx-auto" />
-              <h1 className="text-xl font-heading font-extrabold text-[#0B1B3D]">
+              <h1 className="text-xl font-heading font-extrabold text-[#0B1B3A]">
                 Verification Failed
               </h1>
               <p className="text-xs text-slate-600">{result.error}</p>

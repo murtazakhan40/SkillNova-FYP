@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   submitAdmissionApplicationAction,
@@ -41,6 +41,8 @@ interface AdmissionApplicationFormProps {
   student: StudentDefaults;
 }
 
+const DRAFT_STORAGE_KEY = "smwa_admission_draft_v1";
+
 export function AdmissionApplicationForm({
   courses,
   defaultCourseId,
@@ -50,6 +52,7 @@ export function AdmissionApplicationForm({
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [successCode, setSuccessCode] = useState<string | null>(null);
+  const [draftSaved, setDraftSaved] = useState(false);
 
   const [courseId, setCourseId] = useState(
     defaultCourseId || courses[0]?.id || ""
@@ -63,6 +66,44 @@ export function AdmissionApplicationForm({
   const [parentConsentGiven, setParentConsentGiven] = useState<boolean>(
     Boolean(student.parentConsentGiven)
   );
+
+  // Restore saved progress on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as {
+        courseId?: string;
+        idType?: "CNIC" | "B_FORM";
+        age?: string;
+        parentConsentGiven?: boolean;
+      };
+      if (saved.courseId && courses.some((c) => c.id === saved.courseId)) {
+        setCourseId(saved.courseId);
+      }
+      if (saved.idType === "CNIC" || saved.idType === "B_FORM") {
+        setIdType(saved.idType);
+      }
+      if (typeof saved.age === "string") {
+        setAge(saved.age);
+      }
+      if (typeof saved.parentConsentGiven === "boolean") {
+        setParentConsentGiven(saved.parentConsentGiven);
+      }
+      setDraftSaved(true);
+    } catch {}
+  }, [courses]);
+
+  // Save draft automatically as the user updates fields
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({ courseId, idType, age, parentConsentGiven })
+      );
+      setDraftSaved(true);
+    } catch {}
+  }, [courseId, idType, age, parentConsentGiven]);
 
   const numericAge = age ? Number(age) : null;
   const isMinor = numericAge !== null && !Number.isNaN(numericAge) && numericAge < 18;
@@ -80,9 +121,13 @@ export function AdmissionApplicationForm({
     startTransition(async () => {
       const result = await submitAdmissionApplicationAction(formData);
       if (!result.success) {
-        setError(result.error || "Please review the form and try again.");
+        setError(result.error || "Please check your details and try again.");
         return;
       }
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {}
+      setDraftSaved(false);
       setSuccessCode(result.applicationCode || "Submitted");
       form.reset();
       router.refresh();
@@ -92,8 +137,8 @@ export function AdmissionApplicationForm({
   if (courses.length === 0) {
     return (
       <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-slate-200/80 text-center space-y-2">
-        <AlertCircle className="w-8 h-8 text-[#FF6B00] mx-auto" />
-        <h3 className="text-sm font-bold text-[#0B1B3D]">
+        <AlertCircle className="w-8 h-8 text-[#FF6B5E] mx-auto" />
+        <h3 className="text-sm font-bold text-[#0B1B3A]">
           No Online or Practical Courses Open Right Now
         </h3>
         <p className="text-xs text-slate-500">
@@ -110,29 +155,36 @@ export function AdmissionApplicationForm({
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
         <div>
-          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
-            New Admission Application
+          <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
+            Admission Form
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Required for Online Live and Practical In-Person programs. Recorded courses allow direct enrollment.
+            Apply for Online Live or Practical classes. Your progress saves automatically on this device.
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0">
-          <Lock className="w-3.5 h-3.5" />
-          <span>Documents Stored Privately</span>
+        <div className="flex items-center gap-2 shrink-0">
+          {draftSaved && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F7F5] border border-[#99F6E4] text-[#0F766E] text-[11px] font-bold">
+              Progress saved
+            </span>
+          )}
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+            <Lock className="w-3.5 h-3.5" />
+            <span>Documents Private</span>
+          </div>
         </div>
       </div>
 
       {/* Simple 3-Step Indicator */}
       <div className="grid grid-cols-3 gap-2 text-[10px] sm:text-[11px] font-bold">
-        <div className="px-3 py-2 rounded-xl bg-[#0B1B3D] text-white text-center">
-          1. Select Program
+        <div className="px-3 py-2 rounded-xl bg-[#0B1B3A] text-white text-center">
+          1. Choose Program
         </div>
-        <div className="px-3 py-2 rounded-xl bg-orange-50 text-[#FF6B00] border border-orange-200 text-center">
-          2. CNIC / B-Form
+        <div className="px-3 py-2 rounded-xl bg-[#E6F7F5] text-[#0F766E] border border-[#99F6E4] text-center">
+          2. Your ID
         </div>
         <div className="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 text-center">
-          3. Upload &amp; Submit
+          3. Send Form
         </div>
       </div>
 
@@ -157,7 +209,7 @@ export function AdmissionApplicationForm({
         <div className="sm:col-span-2 space-y-1.5">
           <label
             htmlFor="courseId"
-            className="text-xs font-bold text-[#0B1B3D]"
+            className="text-xs font-bold text-[#0B1B3A]"
           >
             Select Program (Online or Practical) *
           </label>
@@ -167,7 +219,7 @@ export function AdmissionApplicationForm({
             required
             value={courseId}
             onChange={(e) => setCourseId(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           >
             {courses.map((c) => {
               const meta = getLearningTypeMeta(c.learningType);
@@ -181,7 +233,7 @@ export function AdmissionApplicationForm({
           {selectedCourse && (
             <p className="text-[11px] text-slate-500">
               Selected Mode:{" "}
-              <span className="font-bold text-[#FF6B00]">
+              <span className="font-bold text-[#FF6B5E]">
                 {getLearningTypeMeta(selectedCourse.learningType).label}
               </span>
             </p>
@@ -190,7 +242,7 @@ export function AdmissionApplicationForm({
 
         {/* Full Name */}
         <div className="space-y-1.5">
-          <label htmlFor="fullName" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="fullName" className="text-xs font-bold text-[#0B1B3A]">
             Applicant Full Name (per CNIC / B-Form) *
           </label>
           <input
@@ -200,13 +252,13 @@ export function AdmissionApplicationForm({
             required
             defaultValue={student.name}
             placeholder="e.g. Ayesha Khan"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           />
         </div>
 
         {/* Phone */}
         <div className="space-y-1.5">
-          <label htmlFor="phone" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="phone" className="text-xs font-bold text-[#0B1B3A]">
             Phone / WhatsApp Number *
           </label>
           <input
@@ -216,13 +268,13 @@ export function AdmissionApplicationForm({
             required
             defaultValue={student.phone || ""}
             placeholder="e.g. 0300-1234567"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           />
         </div>
 
         {/* Age */}
         <div className="space-y-1.5">
-          <label htmlFor="age" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="age" className="text-xs font-bold text-[#0B1B3A]">
             Age (years) *
           </label>
           <input
@@ -239,13 +291,13 @@ export function AdmissionApplicationForm({
               if (val > 0 && val < 18) setIdType("B_FORM");
             }}
             placeholder="e.g. 19"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           />
         </div>
 
         {/* City */}
         <div className="space-y-1.5">
-          <label htmlFor="city" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="city" className="text-xs font-bold text-[#0B1B3A]">
             City *
           </label>
           <input
@@ -254,13 +306,13 @@ export function AdmissionApplicationForm({
             type="text"
             required
             placeholder="e.g. Peshawar, Lahore, Islamabad"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           />
         </div>
 
         {/* Identity Type */}
         <div className="space-y-1.5">
-          <label htmlFor="idType" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="idType" className="text-xs font-bold text-[#0B1B3A]">
             Identity Document Type *
           </label>
           <select
@@ -268,7 +320,7 @@ export function AdmissionApplicationForm({
             name="idType"
             value={idType}
             onChange={(e) => setIdType(e.target.value as "CNIC" | "B_FORM")}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           >
             <option value="CNIC">CNIC (18+ years)</option>
             <option value="B_FORM">B-Form / CRC (Under 18)</option>
@@ -277,7 +329,7 @@ export function AdmissionApplicationForm({
 
         {/* Identity Number */}
         <div className="space-y-1.5">
-          <label htmlFor="idNumber" className="text-xs font-bold text-[#0B1B3D]">
+          <label htmlFor="idNumber" className="text-xs font-bold text-[#0B1B3A]">
             {idType === "B_FORM" ? "B-Form Number" : "CNIC Number"} (13 digits) *
           </label>
           <input
@@ -286,7 +338,7 @@ export function AdmissionApplicationForm({
             type="text"
             required
             placeholder="XXXXX-XXXXXXX-X"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           />
         </div>
 
@@ -294,7 +346,7 @@ export function AdmissionApplicationForm({
         <div className="sm:col-span-2 space-y-1.5">
           <label
             htmlFor="educationLevel"
-            className="text-xs font-bold text-[#0B1B3D]"
+            className="text-xs font-bold text-[#0B1B3A]"
           >
             Current Education Level *
           </label>
@@ -303,7 +355,7 @@ export function AdmissionApplicationForm({
             name="educationLevel"
             required
             defaultValue="Undergraduate / Bachelor's"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
           >
             <option value="Matric / O-Levels">Matric / O-Levels</option>
             <option value="Intermediate / A-Levels">Intermediate / A-Levels</option>
@@ -324,7 +376,7 @@ export function AdmissionApplicationForm({
                 Parent / Guardian Consent Required (Under 18)
               </h3>
               <p className="text-[11px] text-amber-800/90 mt-0.5">
-                Students under 18 must provide guardian contact details and consent. These details are synced with SkillNova&apos;s parent academic progress reporting.
+                Students under 18 must provide guardian contact details and consent. These details are synced with Shaheed Muhammad Wazir Academy&apos;s parent academic progress reporting.
               </p>
             </div>
           </div>
@@ -370,7 +422,7 @@ export function AdmissionApplicationForm({
               required={isMinor}
               checked={parentConsentGiven}
               onChange={(e) => setParentConsentGiven(e.target.checked)}
-              className="mt-0.5 rounded border-amber-400 text-[#FF6B00] focus:ring-[#FF6B00]"
+              className="mt-0.5 rounded border-amber-400 text-[#FF6B5E] focus:ring-[#FF6B5E]"
             />
             <span>
               I confirm my parent/legal guardian has reviewed and consented to my admission application and progress reporting.
@@ -384,9 +436,9 @@ export function AdmissionApplicationForm({
         <div className="space-y-1.5">
           <label
             htmlFor="idDocument"
-            className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5"
+            className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5"
           >
-            <FileUp className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <FileUp className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>
               Upload {idType === "B_FORM" ? "B-Form" : "CNIC"} Scan (Required) *
             </span>
@@ -397,7 +449,7 @@ export function AdmissionApplicationForm({
             type="file"
             required
             accept=".pdf,.jpg,.jpeg,.png,.webp"
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B1B3D] file:text-white file:text-[11px] file:font-bold hover:file:bg-[#132752]"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B1B3A] file:text-white file:text-[11px] file:font-bold hover:file:bg-[#132752]"
           />
           <p className="text-[10px] text-slate-400">
             PDF, JPG, PNG, or WebP • Max 5 MB • Visible only to you & admissions admins
@@ -407,7 +459,7 @@ export function AdmissionApplicationForm({
         <div className="space-y-1.5">
           <label
             htmlFor="academicDocument"
-            className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5"
+            className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5"
           >
             <FileUp className="w-3.5 h-3.5 text-slate-500" />
             <span>Academic Transcript / Certificate (Optional)</span>
@@ -427,7 +479,7 @@ export function AdmissionApplicationForm({
 
       {/* Short Motivation */}
       <div className="space-y-1.5">
-        <label htmlFor="motivation" className="text-xs font-bold text-[#0B1B3D]">
+        <label htmlFor="motivation" className="text-xs font-bold text-[#0B1B3A]">
           Why do you want to join this program? (Optional)
         </label>
         <textarea
@@ -436,7 +488,7 @@ export function AdmissionApplicationForm({
           rows={3}
           maxLength={1000}
           placeholder="Briefly share your goals or prior experience..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
         />
       </div>
 

@@ -36,17 +36,17 @@ export default async function AdminSafetyPage() {
     <DashboardShell user={admin} notifications={notifications}>
       <div className="space-y-8 max-w-6xl mx-auto">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] tracking-tight">
             Safety &amp; Q&amp;A Moderation
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Review child-safety reports and moderate flagged Q&amp;A comments. No private unmonitored chat exists on SkillNova.
+            Review child-safety reports and moderate flagged Q&amp;A comments. No private unmonitored chat exists on Shaheed Muhammad Wazir Academy.
           </p>
         </div>
 
         {/* Safety Reports */}
         <section className="space-y-3">
-          <h2 className="text-base font-extrabold text-[#0B1B3D] flex items-center gap-2">
+          <h2 className="text-base font-extrabold text-[#0B1B3A] flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 text-rose-600" />
             <span>Safety Reports ({reports.length})</span>
           </h2>
@@ -89,8 +89,8 @@ export default async function AdminSafetyPage() {
 
         {/* Reported Q&A Moderation */}
         <section className="space-y-3">
-          <h2 className="text-base font-extrabold text-[#0B1B3D] flex items-center gap-2">
-            <MessageSquareWarning className="w-5 h-5 text-[#FF6B00]" />
+          <h2 className="text-base font-extrabold text-[#0B1B3A] flex items-center gap-2">
+            <MessageSquareWarning className="w-5 h-5 text-[#FF6B5E]" />
             <span>Reported Q&amp;A Comments ({reportedDiscussions.length})</span>
           </h2>
           {reportedDiscussions.length === 0 ? (
@@ -102,7 +102,7 @@ export default async function AdminSafetyPage() {
               {reportedDiscussions.map((d) => (
                 <div key={d.id} className="glass-card p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-bold text-[#0B1B3D]">
+                    <div className="text-xs font-bold text-[#0B1B3A]">
                       {d.user.name} ({d.user.role}) • Lesson: {d.lesson.title}
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700">{d.content}</p>

@@ -42,7 +42,7 @@ export interface PaymentAccountDetail {
 }
 
 /**
- * Returns SkillNova Academy receiving account details for JazzCash, Easypaisa, and Bank Transfer.
+ * Returns Shaheed Muhammad Wazir Academy receiving account details for JazzCash, Easypaisa, and Bank Transfer.
  * Override values cleanly using environment variables without changing code.
  */
 export function getPaymentAccounts(): PaymentAccountDetail[] {
@@ -50,7 +50,7 @@ export function getPaymentAccounts(): PaymentAccountDetail[] {
     {
       method: "JAZZCASH",
       title: "JazzCash",
-      accountTitle: process.env.JAZZCASH_ACCOUNT_TITLE || "SkillNova Academy",
+      accountTitle: process.env.JAZZCASH_ACCOUNT_TITLE || "Shaheed Muhammad Wazir Academy",
       accountNumber: process.env.JAZZCASH_ACCOUNT_NUMBER || "Configure JAZZCASH_ACCOUNT_NUMBER in .env",
       instructions:
         "Send the exact course fee to our JazzCash mobile account, copy the TID / Transaction ID from the SMS confirmation, and upload a screenshot or PDF receipt below.",
@@ -59,7 +59,7 @@ export function getPaymentAccounts(): PaymentAccountDetail[] {
     {
       method: "EASYPAISA",
       title: "Easypaisa",
-      accountTitle: process.env.EASYPAISA_ACCOUNT_TITLE || "SkillNova Academy",
+      accountTitle: process.env.EASYPAISA_ACCOUNT_TITLE || "Shaheed Muhammad Wazir Academy",
       accountNumber: process.env.EASYPAISA_ACCOUNT_NUMBER || "Configure EASYPAISA_ACCOUNT_NUMBER in .env",
       instructions:
         "Transfer the exact fee via Easypaisa app or USSD, note the Transaction ID (TID), and attach the payment screenshot or receipt PDF below.",
@@ -69,7 +69,7 @@ export function getPaymentAccounts(): PaymentAccountDetail[] {
       method: "BANK_TRANSFER",
       title: "Bank Transfer",
       bankName: process.env.BANK_NAME || "Meezan Bank / HBL (Update in .env)",
-      accountTitle: process.env.BANK_ACCOUNT_TITLE || "SkillNova Academy",
+      accountTitle: process.env.BANK_ACCOUNT_TITLE || "Shaheed Muhammad Wazir Academy",
       accountNumber: process.env.BANK_ACCOUNT_NUMBER || "0000-0000000000",
       iban: process.env.BANK_IBAN || "PK00MEZN0000000000000000",
       instructions:

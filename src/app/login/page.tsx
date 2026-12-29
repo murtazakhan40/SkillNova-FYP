@@ -15,10 +15,10 @@ export default async function LoginPage({
   const errorParam = params?.error;
 
   return (
-    <div className="min-h-screen bg-[#0B1B3D] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0B1B3A] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background ambient particles & glows */}
       <HeroParticles particleCount={25} />
-      <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#FF6B5E]/10 blur-3xl pointer-events-none animate-pulse-glow" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none animate-pulse-glow" style={{ animationDelay: "2s" }} />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
@@ -34,7 +34,7 @@ export default async function LoginPage({
 
         {redirect && (
           <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-[11px] border border-blue-400/30">
-            <GraduationCap className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <GraduationCap className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Sign in required to access protected learning module</span>
           </div>
         )}
@@ -56,7 +56,7 @@ export default async function LoginPage({
             Don&apos;t have an account yet?{" "}
             <Link
               href="/register"
-              className="font-bold text-[#FF6B00] hover:text-[#EA580C] hover:underline"
+              className="font-bold text-[#FF6B5E] hover:text-[#0F766E] hover:underline"
             >
               Sign Up for Free
             </Link>
@@ -69,7 +69,7 @@ export default async function LoginPage({
             href="/"
             className="text-xs text-slate-400 hover:text-white transition-colors"
           >
-            ← Back to SkillNova Academy Home
+            ← Back to Shaheed Muhammad Wazir Academy Home
           </Link>
         </div>
       </div>

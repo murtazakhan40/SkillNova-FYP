@@ -82,7 +82,7 @@ export function CertificateGalleryClient({
     const verifyUrl = `${origin}/verify?code=${encodeURIComponent(cert.certificateCode)}`;
     return `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(
       cert.course.title
-    )}&organizationName=SkillNova+Academy&issueYear=2026&certUrl=${encodeURIComponent(
+    )}&organizationName=Shaheed Muhammad Wazir Academy+Academy&issueYear=2026&certUrl=${encodeURIComponent(
       verifyUrl
     )}&certId=${encodeURIComponent(cert.certificateCode)}`;
   };
@@ -91,8 +91,8 @@ export function CertificateGalleryClient({
     <div className="space-y-8">
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#0B1B3D] via-[#132752] to-[#1E3A8A] text-white shadow-lg flex items-center justify-between border border-white/10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B00]/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#0B1B3A] via-[#132752] to-[#1E3A8A] text-white shadow-lg flex items-center justify-between border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B5E]/15 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10">
             <div className="text-xs font-bold text-orange-300 uppercase tracking-wider flex items-center gap-1.5">
               <Award className="w-4 h-4 text-orange-400" />
@@ -114,7 +114,7 @@ export function CertificateGalleryClient({
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Verification Ledger</span>
             </div>
-            <div className="text-sm sm:text-base font-extrabold text-[#0B1B3D] mt-1 font-heading">
+            <div className="text-sm sm:text-base font-extrabold text-[#0B1B3A] mt-1 font-heading">
               Cryptographic Registry
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
@@ -129,17 +129,17 @@ export function CertificateGalleryClient({
         <div className="liquid-glass p-6 rounded-[24px] flex items-center justify-between">
           <div>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4 text-[#FF6B00]" />
+              <BookOpen className="w-4 h-4 text-[#FF6B5E]" />
               <span>In-Progress Milestones</span>
             </div>
-            <div className="text-sm sm:text-base font-extrabold text-[#FF6B00] mt-1 font-heading">
+            <div className="text-sm sm:text-base font-extrabold text-[#FF6B5E] mt-1 font-heading">
               {inProgressCourses.length} Track{inProgressCourses.length === 1 ? "" : "s"} In Progress
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
               Complete modules to unlock next diploma
             </div>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-orange-500/12 text-[#FF6B00] flex items-center justify-center border border-orange-500/15 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-orange-500/12 text-[#FF6B5E] flex items-center justify-center border border-orange-500/15 shadow-xs">
             <BookOpen className="w-7 h-7" />
           </div>
         </div>
@@ -149,8 +149,8 @@ export function CertificateGalleryClient({
       <div id="certificates" className="scroll-mt-6">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0B1B3D] flex items-center gap-2 font-heading">
-              <Award className="w-6 h-6 text-[#FF6B00]" />
+            <h2 className="text-xl sm:text-2xl font-black text-[#0B1B3A] flex items-center gap-2 font-heading">
+              <Award className="w-6 h-6 text-[#FF6B5E]" />
               <span>Official Verified Credentials</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -192,13 +192,13 @@ export function CertificateGalleryClient({
                           className={`w-12 h-12 rounded-2xl ${
                             cert.isRevoked
                               ? "bg-red-100 text-red-700 border border-red-200"
-                              : "bg-gradient-to-br from-amber-100 to-orange-100 text-[#0B1B3D] border border-amber-300"
+                              : "bg-gradient-to-br from-amber-100 to-orange-100 text-[#0B1B3A] border border-amber-300"
                           } flex items-center justify-center shrink-0 shadow-xs`}
                         >
                           {cert.isRevoked ? (
                             <ShieldAlert className="w-6 h-6" />
                           ) : (
-                            <Award className="w-6 h-6 text-[#FF6B00]" />
+                            <Award className="w-6 h-6 text-[#FF6B5E]" />
                           )}
                         </div>
                         <div>
@@ -234,11 +234,11 @@ export function CertificateGalleryClient({
                     </div>
 
                     {/* Course Title */}
-                    <h3 className="text-lg font-black text-[#0B1B3D] mb-1 leading-snug font-heading group-hover:text-[#FF6B00] transition-colors">
+                    <h3 className="text-lg font-black text-[#0B1B3A] mb-1 leading-snug font-heading group-hover:text-[#FF6B5E] transition-colors">
                       {cert.course.title}
                     </h3>
                     <div className="text-xs text-slate-500 mb-3">
-                      Awarded to <span className="font-bold text-[#0B1B3D]">{cert.studentName}</span> •
+                      Awarded to <span className="font-bold text-[#0B1B3A]">{cert.studentName}</span> •
                       Faculty: {cert.course.instructorName}
                     </div>
 
@@ -246,7 +246,7 @@ export function CertificateGalleryClient({
                     {cert.grade !== null && cert.grade !== undefined && !cert.isRevoked && (
                       <div className="mb-4">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-amber-950">
-                          <Award className="w-3.5 h-3.5 text-[#FF6B00]" />
+                          <Award className="w-3.5 h-3.5 text-[#FF6B5E]" />
                           <span>Verified Assessment Grade: {Math.round(cert.grade)}%</span>
                         </span>
                       </div>
@@ -265,7 +265,7 @@ export function CertificateGalleryClient({
                         <button
                           type="button"
                           onClick={() => handleCopyLink(cert.certificateCode)}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#0B1B3D] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 transition-colors shadow-2xs"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#0B1B3A] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 transition-colors shadow-2xs"
                         >
                           {copiedLinkCode === cert.certificateCode ? (
                             <>
@@ -274,7 +274,7 @@ export function CertificateGalleryClient({
                             </>
                           ) : (
                             <>
-                              <Share2 className="w-3.5 h-3.5 text-[#FF6B00]" />
+                              <Share2 className="w-3.5 h-3.5 text-[#FF6B5E]" />
                               <span>Copy Link</span>
                             </>
                           )}
@@ -300,9 +300,9 @@ export function CertificateGalleryClient({
                     <div className="flex items-center gap-3">
                       <Link
                         href={`/verify?code=${encodeURIComponent(cert.certificateCode)}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0B1B3D] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0B1B3A] transition-colors"
                       >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#FF6B00]" />
+                        <ExternalLink className="w-3.5 h-3.5 text-[#FF6B5E]" />
                         <span>Public Registry</span>
                       </Link>
 
@@ -325,7 +325,7 @@ export function CertificateGalleryClient({
                           download
                           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition-colors shadow-xs"
                         >
-                          <Download className="w-3.5 h-3.5 text-[#FF6B00]" />
+                          <Download className="w-3.5 h-3.5 text-[#FF6B5E]" />
                           <span>PDF</span>
                         </a>
                       )}
@@ -333,7 +333,7 @@ export function CertificateGalleryClient({
                       <button
                         type="button"
                         onClick={() => setSelectedCert(cert)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer group-hover:bg-[#FF6B00]"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-xs cursor-pointer group-hover:bg-[#FF6B5E]"
                       >
                         <Award className="w-3.5 h-3.5 text-amber-400 group-hover:text-white" />
                         <span>View Diploma</span>
@@ -347,13 +347,13 @@ export function CertificateGalleryClient({
         ) : (
           <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center max-w-lg mx-auto">
             <Award className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-[#0B1B3D]">No Certificates Earned Yet</h3>
+            <h3 className="text-base font-bold text-[#0B1B3A]">No Certificates Earned Yet</h3>
             <p className="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
               Complete your coursework modules and score at least 70% on course assessments to earn your official digital certificate.
             </p>
             <Link
               href="/dashboard/student/courses"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white shadow-md btn-lift"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] shadow-md btn-lift"
             >
               Resume Coursework
             </Link>
@@ -366,8 +366,8 @@ export function CertificateGalleryClient({
         {inProgressCourses.length > 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
             <div className="mb-4">
-              <h3 className="text-base font-bold text-[#0B1B3D] flex items-center gap-2 font-heading">
-                <Sparkles className="w-4 h-4 text-[#FF6B00]" />
+              <h3 className="text-base font-bold text-[#0B1B3A] flex items-center gap-2 font-heading">
+                <Sparkles className="w-4 h-4 text-[#FF6B5E]" />
                 <span>Upcoming Certificate Qualifications (Status)</span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -383,12 +383,12 @@ export function CertificateGalleryClient({
                 >
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#0B1B3D]">{c.title}</span>
-                      <span className="font-extrabold text-[#FF6B00]">{c.progress}%</span>
+                      <span className="font-bold text-[#0B1B3A]">{c.title}</span>
+                      <span className="font-extrabold text-[#FF6B5E]">{c.progress}%</span>
                     </div>
                     <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-[#FF6B00] to-amber-400 h-2 rounded-full"
+                        className="bg-gradient-to-r from-[#FF6B5E] to-amber-400 h-2 rounded-full"
                         style={{ width: `${c.progress}%` }}
                       />
                     </div>
@@ -410,14 +410,14 @@ export function CertificateGalleryClient({
         ) : (
           <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs text-center">
             <ShieldCheck className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-            <h3 className="text-sm font-bold text-[#0B1B3D]">All Enrolled Courses Certified or Ready</h3>
+            <h3 className="text-sm font-bold text-[#0B1B3A]">All Enrolled Courses Certified or Ready</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
               You currently have no active courses pending certification. Enroll in new technical courses to earn more accredited certificates!
             </p>
             <div className="mt-3">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-400" />
                 <span>Explore Course Catalog</span>
@@ -429,13 +429,13 @@ export function CertificateGalleryClient({
 
       {/* Certificate Information & Academic Ledger Details */}
       <div className="bg-slate-50 rounded-3xl border border-slate-200/90 p-6 sm:p-7 space-y-4">
-        <div className="flex items-center gap-2.5 text-[#0B1B3D]">
-          <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#FF6B00] flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-2.5 text-[#0B1B3A]">
+          <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#FF6B5E] flex items-center justify-center shrink-0">
             <Info className="w-4 h-4" />
           </div>
           <div>
             <h3 className="text-sm font-bold font-heading">
-              About SkillNova Academic Certifications & Verification Ledger
+              About Shaheed Muhammad Wazir Academy Academic Certifications & Verification Ledger
             </h3>
             <p className="text-xs text-slate-500">
               Essential information on credential validity, verification standards, and portfolio sharing.
@@ -445,18 +445,18 @@ export function CertificateGalleryClient({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3D]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3A]">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Cryptographic Integrity</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
-              Every credential is generated with a unique 48-bit cryptographic code (e.g., <code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded font-mono text-[#0B1B3D]">SN-2026-XXXX-XXXX</code>) and a public QR code that anyone or prospective employers can verify instantly on the public registry.
+              Every credential is generated with a unique 48-bit cryptographic code (e.g., <code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded font-mono text-[#0B1B3A]">SN-2026-XXXX-XXXX</code>) and a public QR code that anyone or prospective employers can verify instantly on the public registry.
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3D]">
-              <Sparkles className="w-4 h-4 text-[#FF6B00] shrink-0" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3A]">
+              <Sparkles className="w-4 h-4 text-[#FF6B5E] shrink-0" />
               <span>Completion Standards</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -465,7 +465,7 @@ export function CertificateGalleryClient({
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3D]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B1B3A]">
               <Download className="w-4 h-4 text-blue-600 shrink-0" />
               <span>Sharing & Portfolio Exports</span>
             </div>
@@ -487,10 +487,10 @@ export function CertificateGalleryClient({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Controls */}
-            <div className="bg-[#0B1B3D] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div className="bg-[#0B1B3A] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 no-print">
               <div className="flex items-center gap-2 text-xs font-bold">
-                <Award className="w-4 h-4 text-[#FF6B00]" />
-                <span>SkillNova Verified Certificate • Official Credential Preview</span>
+                <Award className="w-4 h-4 text-[#FF6B5E]" />
+                <span>Shaheed Muhammad Wazir Academy Verified Certificate • Official Credential Preview</span>
               </div>
               <div className="flex items-center gap-2">
                 {!selectedCert.isRevoked && (
@@ -507,7 +507,7 @@ export function CertificateGalleryClient({
                   <a
                     href={`/api/certificates/${encodeURIComponent(selectedCert.certificateCode)}/download`}
                     download
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#EA580C] text-xs font-bold text-white transition-colors shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF6B5E] hover:bg-[#0F766E] text-xs font-bold text-white transition-colors shadow-xs"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF</span>
@@ -543,10 +543,10 @@ export function CertificateGalleryClient({
                 qrCodeDataUrl={selectedCert.qrCodeDataUrl}
                 isRevoked={selectedCert.isRevoked}
                 revokedReason={selectedCert.revokedReason}
-                academyName="SKILLNOVA ACADEMY"
+                academyName="SHAHEED MUHAMMAD WAZIR ACADEMY"
                 tagline="THE DIGITAL LEARNING PLATFORM"
                 signerTitle="ACADEMIC DIRECTOR"
-                signerName="SkillNova Academy"
+                signerName="Shaheed Muhammad Wazir Academy"
               />
             </div>
           </div>

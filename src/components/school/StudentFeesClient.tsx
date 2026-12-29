@@ -6,6 +6,7 @@ import { submitFeeReceiptAction } from "@/app/actions/school-fees";
 import { getFeeStatusMeta } from "@/lib/school-fees";
 import { PaymentAccountDetail } from "@/lib/manual-payments";
 import { formatPrice } from "@/lib/utils";
+import { SMWALogo } from "@/components/brand/SkillNovaLogo";
 import { AlertCircle, CheckCircle2, Download, Loader2, Upload, Bell } from "lucide-react";
 
 export interface StudentFeeItem {
@@ -74,9 +75,9 @@ export function StudentFeesClient({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {accounts.map((a) => (
           <div key={a.method} className="glass-card p-4 text-xs space-y-1">
-            <div className="font-extrabold text-[#0B1B3D]">{a.title}</div>
+            <div className="font-extrabold text-[#0B1B3A]">{a.title}</div>
             <div className="text-slate-600">{a.accountTitle}</div>
-            <div className="font-mono font-bold text-[#FF6B00]">{a.accountNumber}</div>
+            <div className="font-mono font-bold text-[#FF6B5E]">{a.accountNumber}</div>
           </div>
         ))}
       </div>
@@ -102,6 +103,12 @@ export function StudentFeesClient({
             const canSubmit = inv.status === "UNPAID" || inv.status === "REJECTED";
             return (
               <div key={inv.id} className="glass-card p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
+                  <SMWALogo size="sm" variant="dark" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Official Fee Receipt
+                  </span>
+                </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[11px] font-bold text-slate-500">{inv.invoiceNumber}</span>
@@ -114,7 +121,7 @@ export function StudentFeesClient({
                       </span>
                     )}
                   </div>
-                  <div className="text-sm font-black text-[#0B1B3D]">{formatPrice(inv.netAmount)}</div>
+                  <div className="text-sm font-black text-[#0B1B3A]">{formatPrice(inv.netAmount)}</div>
                 </div>
 
                 <div className="text-xs text-slate-600">
@@ -133,7 +140,7 @@ export function StudentFeesClient({
                 )}
 
                 {inv.hasReceipt && (
-                  <a href={`/api/school-fees/${inv.id}/receipt`} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1B3D] underline">
+                  <a href={`/api/school-fees/${inv.id}/receipt`} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1B3A] underline">
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Receipt {inv.transactionId ? `(TID: ${inv.transactionId})` : ""}</span>
                   </a>

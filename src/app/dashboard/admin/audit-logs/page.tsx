@@ -22,8 +22,8 @@ export default async function AdminAuditLogsPage() {
     <DashboardShell user={admin} notifications={notifications}>
       <div className="space-y-6 max-w-7xl mx-auto">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D] flex items-center gap-2">
-            <ShieldCheck className="w-7 h-7 text-[#FF6B00]" />
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A] flex items-center gap-2">
+            <ShieldCheck className="w-7 h-7 text-[#FF6B5E]" />
             <span>Admin Audit Logs</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -44,7 +44,7 @@ export default async function AdminAuditLogsPage() {
             <tbody className="divide-y divide-slate-100">
               {logs.map((log) => (
                 <tr key={log.id} className="hover:bg-slate-50/70">
-                  <td className="py-3 px-4 font-mono font-bold text-[#0B1B3D]">
+                  <td className="py-3 px-4 font-mono font-bold text-[#0B1B3A]">
                     {log.action}
                   </td>
                   <td className="py-3 px-4 text-slate-600">{log.entity}</td>

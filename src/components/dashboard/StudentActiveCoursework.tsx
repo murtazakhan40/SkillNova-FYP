@@ -79,7 +79,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
       {/* Section Header with Search & Filter Tabs */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-[#0B1B3D]">
+          <h2 className="text-lg font-bold text-[#0B1B3A]">
             Enrolled Curricula & Modules
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -95,8 +95,8 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
               onClick={() => setStatusFilter("ALL")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
                 statusFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white"
-                  : "text-slate-600 hover:text-[#0B1B3D]"
+                  ? "bg-[#0B1B3A] text-white"
+                  : "text-slate-600 hover:text-[#0B1B3A]"
               }`}
             >
               All ({counts.total})
@@ -106,8 +106,8 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
               onClick={() => setStatusFilter("IN_PROGRESS")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
                 statusFilter === "IN_PROGRESS"
-                  ? "bg-[#FF6B00] text-white"
-                  : "text-slate-600 hover:text-[#0B1B3D]"
+                  ? "bg-[#FF6B5E] text-[#0B1B3A]"
+                  : "text-slate-600 hover:text-[#0B1B3A]"
               }`}
             >
               In Progress ({counts.inProgress})
@@ -118,7 +118,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
                 statusFilter === "COMPLETED"
                   ? "bg-emerald-600 text-white"
-                  : "text-slate-600 hover:text-[#0B1B3D]"
+                  : "text-slate-600 hover:text-[#0B1B3A]"
               }`}
             >
               Completed ({counts.completed})
@@ -133,7 +133,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter course title..."
-              className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
             />
             {searchQuery && (
               <button
@@ -170,7 +170,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                       className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                         progress >= 100
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-orange-50 text-[#FF6B00] border border-orange-200"
+                          : "bg-orange-50 text-[#FF6B5E] border border-orange-200"
                       }`}
                     >
                       {progress >= 100 ? "Completed ✓" : `${progress}% Complete`}
@@ -178,7 +178,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                   </div>
 
                   {/* Course Title & Subtitle */}
-                  <h3 className="text-base font-bold text-[#0B1B3D] group-hover:text-[#FF6B00] transition-colors leading-snug mb-1.5">
+                  <h3 className="text-base font-bold text-[#0B1B3A] group-hover:text-[#FF6B5E] transition-colors leading-snug mb-1.5">
                     {course.title}
                   </h3>
                   {course.subtitle && (
@@ -200,7 +200,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                         className={`h-2 rounded-full transition-[width] duration-500 ${
                           progress >= 100
                             ? "bg-emerald-500"
-                            : "bg-gradient-to-r from-[#FF6B00] to-amber-400"
+                            : "bg-gradient-to-r from-[#FF6B5E] to-amber-400"
                         }`}
                         style={{ width: `${progress}%` }}
                       />
@@ -210,7 +210,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                   {/* Up Next / Last Lesson Preview Box */}
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 mb-4 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 overflow-hidden">
-                      <div className="w-7 h-7 rounded-lg bg-orange-100 text-[#FF6B00] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-orange-100 text-[#FF6B5E] flex items-center justify-center shrink-0">
                         {progress >= 100 ? (
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         ) : (
@@ -221,7 +221,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">
                           {progress >= 100 ? "Curriculum Status" : "Up Next in Course"}
                         </span>
-                        <span className="text-xs font-semibold text-[#0B1B3D] truncate block">
+                        <span className="text-xs font-semibold text-[#0B1B3A] truncate block">
                           {course.nextLessonTitle || "Interactive Curriculum Material"}
                         </span>
                       </div>
@@ -259,10 +259,10 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
                         ? `/courses/${course.slug}/learn/${targetLessonId}`
                         : `/courses/${course.slug}`
                     }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shrink-0 shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shrink-0 shadow-2xs"
                   >
                     <span>{progress >= 100 ? "Review Material" : "Continue Learning"}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF6B5E]" />
                   </Link>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
       ) : (
         <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center">
           <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-sm font-bold text-[#0B1B3D]">No Courses Found</h3>
+          <h3 className="text-sm font-bold text-[#0B1B3A]">No Courses Found</h3>
           <p className="text-xs text-slate-500 mt-1 mb-3">
             No enrolled courses match your search or filter criteria.
           </p>
@@ -282,7 +282,7 @@ export function StudentActiveCoursework({ courses }: StudentActiveCourseworkProp
               setSearchQuery("");
               setStatusFilter("ALL");
             }}
-            className="text-xs font-bold text-[#FF6B00] hover:underline"
+            className="text-xs font-bold text-[#FF6B5E] hover:underline"
           >
             Clear Filters
           </button>

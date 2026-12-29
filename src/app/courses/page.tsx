@@ -12,7 +12,7 @@ import { isValidLearningType, normalizeLearningType } from "@/lib/course-types";
 import { BookOpen, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Academic Course Catalog | SkillNova Academy",
+  title: "Academic Course Catalog | Shaheed Muhammad Wazir Academy",
   description:
     "Explore rigorous computer science, web development, cloud computing, and AI engineering courses with verified certification.",
   alternates: {
@@ -135,12 +135,12 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
       <Navbar />
 
       {/* Header Banner */}
-      <section className="bg-[#0B1B3D] text-white py-14 border-b border-slate-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none" />
+      <section className="bg-[#0B1B3A] text-white py-14 border-b border-slate-800 relative overflow-hidden">
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#FF6B5E]/10 blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#132752] border border-[#1B376F] text-[#FF8533] mb-4 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#132752] border border-[#1B376F] text-[#5EEAD4] mb-4 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#FF6B5E]" />
               <span>Academic Curriculum Catalog</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight">
@@ -216,7 +216,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
                         href={buildPageHref(pageNum)}
                         className={`w-9 h-9 rounded-xl text-xs font-bold flex items-center justify-center transition-colors ${
                           isCurrent
-                            ? "bg-[#0B1B3D] text-white shadow-xs"
+                            ? "bg-[#0B1B3A] text-white shadow-xs"
                             : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
                         }`}
                       >
@@ -245,16 +245,16 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           </div>
         ) : (
           <div className="text-center py-20 bg-white rounded-2xl border border-slate-200 p-8">
-            <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto text-[#FF6B00] mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto text-[#FF6B5E] mb-4">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-[#0B1B3D] mb-1">No Courses Found</h3>
+            <h3 className="text-lg font-bold text-[#0B1B3A] mb-1">No Courses Found</h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto mb-6">
               We couldn&apos;t find any courses matching your filter criteria. Try resetting the filters or searching with different keywords.
             </p>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors"
             >
               Reset Filters
             </Link>

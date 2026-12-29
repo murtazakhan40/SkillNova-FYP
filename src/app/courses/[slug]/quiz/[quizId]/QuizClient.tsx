@@ -163,9 +163,9 @@ export function QuizClient({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs">
         <Link
           href={returnUrl}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-all shadow-sm group w-fit cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-all shadow-sm group w-fit cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#FF6B00] group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#FF6B5E] group-hover:-translate-x-1 transition-transform" />
           <span>{isEnrolled ? "Back to Enrolled Course" : "Back to Course"}</span>
         </Link>
 
@@ -188,11 +188,11 @@ export function QuizClient({
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 text-[#FF6B00] border border-orange-200">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 text-[#FF6B5E] border border-orange-200">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Course Assessment & Questions</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D]">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A]">
               {quiz.title}
             </h1>
             <p className="text-xs text-slate-500">
@@ -226,7 +226,7 @@ export function QuizClient({
                 <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                   Questions
                 </span>
-                <span className="text-lg font-extrabold text-[#0B1B3D]">
+                <span className="text-lg font-extrabold text-[#0B1B3A]">
                   {answeredCount} / {questions.length}
                 </span>
               </div>
@@ -244,7 +244,7 @@ export function QuizClient({
               </div>
               <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#FF6B00] to-amber-400 transition-all duration-300 rounded-full"
+                  className="h-full bg-gradient-to-r from-[#FF6B5E] to-amber-400 transition-all duration-300 rounded-full"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -272,11 +272,11 @@ export function QuizClient({
                       }
                       className={`relative w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                         isFocused
-                          ? "ring-2 ring-[#FF6B00] ring-offset-1 bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          ? "ring-2 ring-[#FF6B5E] ring-offset-1 bg-[#0B1B3A] text-white border-[#0B1B3A]"
                           : isFlagged
                           ? "bg-amber-100 text-amber-900 border-amber-400"
                           : isAnswered
-                          ? "bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          ? "bg-[#0B1B3A] text-white border-[#0B1B3A]"
                           : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -291,7 +291,7 @@ export function QuizClient({
                   type="button"
                   onClick={() => setViewMode("ALL")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                    viewMode === "ALL" ? "bg-white text-[#0B1B3D] shadow-2xs" : "text-slate-500 hover:text-slate-800"
+                    viewMode === "ALL" ? "bg-white text-[#0B1B3A] shadow-2xs" : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
                   <LayoutList className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export function QuizClient({
                   type="button"
                   onClick={() => setViewMode("FOCUS")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                    viewMode === "FOCUS" ? "bg-white text-[#0B1B3D] shadow-2xs" : "text-slate-500 hover:text-slate-800"
+                    viewMode === "FOCUS" ? "bg-white text-[#0B1B3A] shadow-2xs" : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
@@ -385,10 +385,10 @@ export function QuizClient({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href={returnUrl}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift cursor-pointer"
               >
                 <span>{isEnrolled ? "Back to Enrolled Course" : "Back to Course"}</span>
-                <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
+                <ArrowRight className="w-4 h-4 text-[#FF6B5E]" />
               </Link>
 
               <button
@@ -439,12 +439,12 @@ export function QuizClient({
                         ? qResult?.isCorrect
                           ? "bg-emerald-600 text-white"
                           : "bg-red-600 text-white"
-                        : "bg-[#0B1B3D] text-white"
+                        : "bg-[#0B1B3A] text-white"
                     }`}
                   >
                     {qIndex + 1}
                   </span>
-                  <h3 className="text-sm font-heading font-bold text-[#0B1B3D] pt-0.5 leading-snug">
+                  <h3 className="text-sm font-heading font-bold text-[#0B1B3A] pt-0.5 leading-snug">
                     {q.text}
                   </h3>
                 </div>
@@ -507,7 +507,7 @@ export function QuizClient({
                       optionStyle = "border-slate-200 text-slate-400 opacity-60";
                     }
                   } else if (isSelected) {
-                    optionStyle = "border-[#FF6B00] bg-orange-50/60 font-semibold text-[#0B1B3D] shadow-xs";
+                    optionStyle = "border-[#FF6B5E] bg-orange-50/60 font-semibold text-[#0B1B3A] shadow-xs";
                   }
 
                   return (
@@ -525,7 +525,7 @@ export function QuizClient({
                           checked={isSelected}
                           onChange={() => handleSelect(q.id, optIndex)}
                           disabled={isEvaluated}
-                          className="accent-[#FF6B00] shrink-0"
+                          className="accent-[#FF6B5E] shrink-0"
                         />
                         <span>{option}</span>
                       </div>
@@ -556,7 +556,7 @@ export function QuizClient({
               {result && (qResult?.explanation || q.explanation) && (
                 <div className="mt-4 sm:ml-10 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
                   <div className="font-bold flex items-center gap-1.5 text-slate-900">
-                    <HelpCircle className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <HelpCircle className="w-3.5 h-3.5 text-[#FF6B5E]" />
                     <span>Academic Explanation & Rationale:</span>
                   </div>
                   <p className="leading-relaxed pl-5 text-slate-600">
@@ -587,10 +587,10 @@ export function QuizClient({
               type="button"
               disabled={focusedIndex >= questions.length - 1}
               onClick={() => setFocusedIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
               <span>Next Question</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FF6B5E]" />
             </button>
           </div>
         )}
@@ -605,7 +605,7 @@ export function QuizClient({
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Assessment Outcome
             </span>
-            <div className="text-base font-extrabold text-[#0B1B3D] flex items-center gap-2 mt-0.5">
+            <div className="text-base font-extrabold text-[#0B1B3A] flex items-center gap-2 mt-0.5">
               <span>Final Grade: {result.score}%</span>
               <span
                 className={`px-2 py-0.5 rounded text-xs ${
@@ -622,10 +622,10 @@ export function QuizClient({
           <div className="flex items-center gap-3">
             <Link
               href={returnUrl}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift cursor-pointer"
             >
               <span>{isEnrolled ? "Back to Enrolled Course" : "Back to Course"}</span>
-              <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
+              <ArrowRight className="w-4 h-4 text-[#FF6B5E]" />
             </Link>
 
             <button
@@ -644,14 +644,14 @@ export function QuizClient({
             href={returnUrl}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-heading font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer w-fit"
           >
-            <ArrowLeft className="w-4 h-4 text-[#FF6B00]" />
+            <ArrowLeft className="w-4 h-4 text-[#FF6B5E]" />
             <span>Cancel & Back to Course</span>
           </Link>
 
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-heading font-bold text-xs text-white bg-[#FF6B00] hover:bg-[#EA580C] shadow-lg shadow-orange-500/25 transition-all hover:scale-105 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-heading font-bold text-xs text-[#0B1B3A] bg-[#FF6B5E] hover:bg-[#0F766E] shadow-lg shadow-orange-500/25 transition-all hover:scale-105 disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (
               <>

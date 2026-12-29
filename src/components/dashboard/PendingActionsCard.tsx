@@ -24,7 +24,7 @@ export function PendingActionsCard({
   emptyMessage = "Nothing needs your attention right now.",
 }: PendingActionsCardProps) {
   const badgeClasses = {
-    orange: "bg-orange-50 text-[#FF6B00] border-orange-200",
+    orange: "bg-orange-50 text-[#FF6B5E] border-orange-200",
     blue: "bg-blue-50 text-blue-700 border-blue-200",
     purple: "bg-purple-50 text-[#7C3AED] border-purple-200",
     emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -34,11 +34,11 @@ export function PendingActionsCard({
     <div className="liquid-glass rounded-[24px] p-6 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-[0_18px_40px_-14px_rgba(11,27,61,0.14)]">
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
+          <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight">
             Pending actions
           </h2>
           {actions.length > 0 && (
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100/80 text-[#FF6B00] border border-orange-200/70">
+            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100/80 text-[#FF6B5E] border border-orange-200/70">
               {actions.length} action{actions.length > 1 ? "s" : ""}
             </span>
           )}
@@ -66,7 +66,7 @@ export function PendingActionsCard({
                         {item.badge}
                       </span>
                     )}
-                    <h3 className="text-xs font-bold text-[#0B1B3D] truncate">
+                    <h3 className="text-xs font-bold text-[#0B1B3A] truncate">
                       {item.title}
                     </h3>
                   </div>
@@ -79,7 +79,7 @@ export function PendingActionsCard({
 
                 <Link
                   href={item.actionHref}
-                  className="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-sm shadow-orange-500/20 btn-lift transition-all"
+                  className="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-sm shadow-orange-500/20 btn-lift transition-all"
                 >
                   <span>{item.actionLabel}</span>
                   <ArrowRight className="w-3 h-3" />

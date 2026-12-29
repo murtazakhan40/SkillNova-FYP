@@ -65,7 +65,7 @@ export function AdminSchoolBatchesClient({
             type="button"
             onClick={() => { setTab(k); setMsg(null); }}
             className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-              tab === k ? "bg-[#0B1B3D] text-white" : "text-slate-600 hover:bg-slate-100"
+              tab === k ? "bg-[#0B1B3A] text-white" : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             {label}
@@ -108,7 +108,7 @@ export function AdminSchoolBatchesClient({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {batches.map((b) => (
               <div key={b.id} className="glass-card p-4 space-y-1">
-                <div className="text-sm font-extrabold text-[#0B1B3D]">{b.name}</div>
+                <div className="text-sm font-extrabold text-[#0B1B3A]">{b.name}</div>
                 <div className="text-xs text-slate-600">{b.timing} • {b.medium}</div>
                 <div className="text-[11px] text-slate-500">{b.slotCount} timetable slots • {b.hwCount} homework items</div>
               </div>
@@ -238,11 +238,11 @@ export function AdminSchoolBatchesClient({
               <tbody className="divide-y divide-slate-100">
                 {results.map((r) => (
                   <tr key={r.id}>
-                    <td className="py-3 px-4 font-bold text-[#0B1B3D]">{r.studentName}</td>
+                    <td className="py-3 px-4 font-bold text-[#0B1B3A]">{r.studentName}</td>
                     <td className="py-3 px-4">{r.className} • {r.subjectName}</td>
                     <td className="py-3 px-4">{r.title} ({r.examType === "MONTHLY_EXAM" ? "Monthly" : "Chapter"})</td>
                     <td className="py-3 px-4 font-mono">{r.marksObtained}/{r.totalMarks}</td>
-                    <td className="py-3 px-4 font-extrabold text-[#FF6B00]">{r.grade}</td>
+                    <td className="py-3 px-4 font-extrabold text-[#FF6B5E]">{r.grade}</td>
                   </tr>
                 ))}
               </tbody>

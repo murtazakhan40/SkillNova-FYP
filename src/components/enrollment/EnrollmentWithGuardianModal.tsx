@@ -128,7 +128,7 @@ export function EnrollmentWithGuardianModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Playful Top Header */}
-        <div className="bg-gradient-to-r from-[#0B1B3D] via-[#132752] to-[#FF6B00] text-white p-6 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#0B1B3A] via-[#132752] to-[#FF6B5E] text-white p-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 -mr-6 -mt-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
           <div className="flex items-center justify-between relative z-10">
             <div className="flex items-center gap-2.5">
@@ -170,8 +170,8 @@ export function EnrollmentWithGuardianModal({
           {/* 1. Age Picker with Kid-Friendly Quick Select */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[#0B1B3D] flex items-center gap-1.5">
-                <Smile className="w-4 h-4 text-[#FF6B00]" />
+              <label className="text-xs font-bold text-[#0B1B3A] flex items-center gap-1.5">
+                <Smile className="w-4 h-4 text-[#FF6B5E]" />
                 <span>How old are you? (Student Age)</span>
               </label>
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
@@ -192,7 +192,7 @@ export function EnrollmentWithGuardianModal({
                   onClick={() => setAge(a)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     numericAge === a
-                      ? "bg-[#FF6B00] text-white shadow-md shadow-orange-500/30 scale-105 ring-2 ring-orange-400"
+                      ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-md shadow-orange-500/30 scale-105 ring-2 ring-orange-400"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -207,7 +207,7 @@ export function EnrollmentWithGuardianModal({
                   max={120}
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  className="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold text-center text-[#0B1B3D] focus:ring-1 focus:ring-[#FF6B00] focus:outline-hidden"
+                  className="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold text-center text-[#0B1B3A] focus:ring-1 focus:ring-[#FF6B5E] focus:outline-hidden"
                 />
               </div>
             </div>
@@ -217,11 +217,11 @@ export function EnrollmentWithGuardianModal({
           {isMinor ? (
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50/90 to-orange-50/60 border-2 border-orange-200/90 space-y-4 animate-in fade-in duration-300">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-[#0B1B3D]">
+                  <h4 className="text-xs font-extrabold text-[#0B1B3A]">
                     Parent / Guardian Details Required
                   </h4>
                   <p className="text-[11px] text-slate-600 leading-relaxed mt-0.5">
@@ -243,7 +243,7 @@ export function EnrollmentWithGuardianModal({
                     value={parentName}
                     onChange={(e) => setParentName(e.target.value)}
                     placeholder="e.g. Mom, Dad, or Guardian"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                   />
                 </div>
 
@@ -256,7 +256,7 @@ export function EnrollmentWithGuardianModal({
                   <select
                     value={parentRelationship}
                     onChange={(e) => setParentRelationship(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E]"
                   >
                     <option value="Father">Father</option>
                     <option value="Mother">Mother</option>
@@ -268,7 +268,7 @@ export function EnrollmentWithGuardianModal({
                 {/* Parent Email */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-[#FF6B00]" />
+                    <Mail className="w-3 h-3 text-[#FF6B5E]" />
                     <span>Parent Email (For Reports) *</span>
                   </label>
                   <input
@@ -277,7 +277,7 @@ export function EnrollmentWithGuardianModal({
                     value={parentEmail}
                     onChange={(e) => setParentEmail(e.target.value)}
                     placeholder="parent@example.com"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                   />
                   <p className="text-[10px] text-slate-500">
                     Where we send your progress reports and certificates.
@@ -296,7 +296,7 @@ export function EnrollmentWithGuardianModal({
                     value={parentPhone}
                     onChange={(e) => setParentPhone(e.target.value)}
                     placeholder="+92 300 1234567"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white text-slate-900 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
                   />
                   <p className="text-[10px] text-slate-500">
                     For course milestones and academic alerts.
@@ -336,7 +336,7 @@ export function EnrollmentWithGuardianModal({
             <button
               type="submit"
               disabled={isPending}
-              className="px-6 py-2.5 rounded-xl text-xs font-heading font-extrabold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] hover:opacity-95 text-white shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl text-xs font-heading font-extrabold bg-gradient-to-r from-[#FF6B5E] to-[#0F766E] hover:opacity-95 text-white shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
             >
               {isPending ? (
                 <>

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
-import { SkillNovaLogo } from "@/components/brand/SkillNovaLogo";
+import { SMWALogo } from "@/components/brand/SkillNovaLogo";
 import {
   Sparkles,
   LogOut,
@@ -12,6 +12,15 @@ import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
 import { DesktopNavLinks } from "@/components/layout/DesktopNavLinks";
 import { PreferencesToggle } from "@/components/layout/PreferencesToggle";
 
+function getInitials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("") || "U";
+}
+
 export async function Navbar() {
   const user = await getCurrentUser();
 
@@ -19,86 +28,106 @@ export async function Navbar() {
     if (!user) return "/login";
     if (user.role === "ADMIN") return "/dashboard/admin";
     if (user.role === "TRAINER") return "/dashboard/trainer";
+    if (user.role === "PARENT") return "/dashboard/parent";
     return "/dashboard/student";
   };
 
-  return (
-    <header className="sticky top-0 z-50 w-full overflow-x-clip bg-white/82 backdrop-blur-2xl saturate-180 border-b border-white/80 shadow-[0_8px_32px_-8px_rgba(11,27,61,0.08)] transition-all">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Brand Logo */}
-        <div className="flex-shrink-0">
-          <SkillNovaLogo size="md" />
-        </div>
+  const portalLabel =
+    user?.role === "ADMIN"
+      ? "Admin Console"
+      : user?.role === "TRAINER"
+      ? "Trainer Studio"
+      : user?.role === "PARENT"
+      ? "Parent Portal"
+      : "My Portal";
 
-        {/* Desktop Liquid Glass Segmented Navigation Pill with Active Highlight */}
+  const hasValidAvatar =
+    user?.avatar &&
+    (user.avatar.startsWith("http://") ||
+      user.avatar.startsWith("https://") ||
+      user.avatar.startsWith("/"));
+
+  return (
+    <header className="sticky top-0 z-50 w-full smwa-navbar shadow-sm transition-colors">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[74px] sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        {/* SMWA Brand Logo */}
+        <Link href="/" className="shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2">
+          <SMWALogo size="md" />
+        </Link>
+
+        {/* Desktop Menu Bar Pill (#F5FBFA light / #0F1F42 dark) */}
         <DesktopNavLinks />
 
-        {/* Right CTA / User Status */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           <PreferencesToggle />
+
           {user ? (
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden xl:flex items-center gap-2">
+              {/* Profile Photo + Portal CTA (Teal #0F766E with white text) */}
               <Link
                 href={getDashboardLink()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] btn-lift shadow-md shadow-slate-900/15 border border-white/15 whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#0F766E] text-white hover:bg-[#0D645D] shadow-sm whitespace-nowrap transition-colors"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#FF6B00]" />
-                <span>
-                  {user.role === "ADMIN"
-                    ? "Admin Console"
-                    : user.role === "TRAINER"
-                    ? "Trainer Studio"
-                    : "Student Portal"}
-                </span>
+                {hasValidAvatar ? (
+                  <img
+                    src={user.avatar!}
+                    alt={`${user.name} profile photo`}
+                    className="w-6 h-6 rounded-full object-cover border border-white/40 shrink-0 bg-white"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="w-6 h-6 rounded-full bg-white text-[#0F766E] text-[10px] font-bold flex items-center justify-center shrink-0"
+                  >
+                    {getInitials(user.name)}
+                  </span>
+                )}
+                <LayoutDashboard className="w-3.5 h-3.5 shrink-0 text-[#5EEAD4]" />
+                <span>{portalLabel}</span>
               </Link>
 
-              <div className="flex items-center gap-1.5 p-1 rounded-full liquid-glass-pill">
-                <div className="w-8 h-8 rounded-full bg-amber-400/90 flex items-center justify-center text-[#0B1B3D] font-extrabold text-xs overflow-hidden shadow-xs ring-1 ring-white">
-                  {user.avatar ? (
-                    <img
-                      src={user.avatar}
-                      alt={user.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    user.name.charAt(0).toUpperCase()
-                  )}
-                </div>
-
-                <form action={logoutAction} className="inline">
-                  <button
-                    type="submit"
-                    title="Sign Out"
-                    className="p-2 text-slate-500 hover:text-red-600 transition-colors rounded-full hover:bg-white/90 cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                </form>
-              </div>
+              {/* Labeled Logout Button */}
+              <form action={logoutAction} className="inline">
+                <button
+                  type="submit"
+                  aria-label="Sign Out"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border border-[#0B1B3A]/25 dark:border-[#5EEAD4]/40 bg-white dark:bg-[#0B1B3A] text-[#0B1B3A] dark:text-white hover:bg-[#F5FBFA] dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <LogOut className="w-3.5 h-3.5 shrink-0" />
+                  <span>Logout</span>
+                </button>
+              </form>
             </div>
           ) : (
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden xl:flex items-center gap-2">
               <Link
                 href="/login"
-                className="text-xs font-bold text-slate-700 hover:text-[#0B1B3D] px-3.5 py-2 rounded-full hover:bg-slate-900/[0.05] transition-all whitespace-nowrap"
+                className="text-xs font-bold border border-[#0B1B3A]/25 dark:border-[#5EEAD4]/40 text-[#0B1B3A] dark:text-white hover:bg-[#F5FBFA] dark:hover:bg-white/10 px-3.5 py-2 rounded-full whitespace-nowrap transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 text-xs font-bold bg-gradient-to-r from-[#FF6B00] to-[#EA580C] text-white px-4 py-2.5 rounded-full shadow-lg shadow-orange-500/25 btn-lift group border border-orange-300/40 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold bg-[#FF6B5E] hover:bg-[#F05244] text-[#0B1B3A] px-4 py-2 rounded-full shadow-sm whitespace-nowrap transition-colors"
               >
-                <Sparkles className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" />
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Apply Now</span>
               </Link>
             </div>
           )}
 
-          {/* Mobile & Tablet Hamburger Drawer */}
-          <MobileNavMenu
-            user={user ? { name: user.name, role: user.role } : null}
-            dashboardLink={getDashboardLink()}
-          />
+          {/* Mobile & Tablet Drawer */}
+          <div className="xl:hidden">
+            <MobileNavMenu
+              user={
+                user
+                  ? { name: user.name, role: user.role, avatar: user.avatar ?? null }
+                  : null
+              }
+              dashboardLink={getDashboardLink()}
+            />
+          </div>
         </div>
       </div>
     </header>

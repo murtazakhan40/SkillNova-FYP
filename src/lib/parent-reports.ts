@@ -292,7 +292,7 @@ export async function sendParentAcademicReport(params: {
 
   const reportData = await generateStudentAcademicReport(studentId, courseId, prismaClient);
 
-  const courseTitle = reportData.course?.title || "SkillNova Academy Curriculum";
+  const courseTitle = reportData.course?.title || "Shaheed Muhammad Wazir Academy Curriculum";
   const parentSalutation = student.parentName ? student.parentName : "Parent / Guardian";
   const progressText = reportData.course
     ? `${reportData.course.progressPercent}% syllabus completed (${reportData.course.completedLessons}/${reportData.course.totalLessons} lectures)`

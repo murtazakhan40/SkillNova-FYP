@@ -132,7 +132,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
         <div>
           <label 
             htmlFor={emailInputId} 
-            className="block text-xs font-heading font-bold text-[#0B1B3D] mb-1.5"
+            className="block text-xs font-heading font-bold text-[#0B1B3A] mb-1.5"
           >
             Email Address
           </label>
@@ -153,7 +153,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
               placeholder="e.g. you@skillnova.edu"
               disabled={isPending}
               aria-invalid={!!errorMessage}
-              className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed bg-white"
+              className="w-full pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed bg-white"
             />
           </div>
         </div>
@@ -173,7 +173,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
                 setResetEmail(email);
                 setShowForgotModal(true);
               }}
-              className="text-[11px] font-semibold text-[#FF6B00] hover:text-[#EA580C] hover:underline cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#FF6B00] rounded px-1 transition-colors"
+              className="text-[11px] font-semibold text-[#FF6B5E] hover:text-[#0F766E] hover:underline cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#FF6B5E] rounded px-1 transition-colors"
             >
               Forgot password?
             </button>
@@ -197,7 +197,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
               placeholder="••••••••••••"
               disabled={isPending}
               aria-invalid={!!errorMessage}
-              className="w-full pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00] focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed bg-white"
+              className="w-full pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E] focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed bg-white"
             />
             <button
               type="button"
@@ -231,7 +231,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               disabled={isPending}
-              className="w-3.5 h-3.5 rounded text-[#FF6B00] focus:ring-[#FF6B00] border-slate-300 cursor-pointer"
+              className="w-3.5 h-3.5 rounded text-[#FF6B5E] focus:ring-[#FF6B5E] border-slate-300 cursor-pointer"
             />
             <span>Remember this device</span>
           </label>
@@ -245,17 +245,17 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-heading font-bold text-white bg-[#0B1B3D] hover:bg-[#132752] active:scale-[0.99] shadow-md btn-lift cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-all mt-3"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-heading font-bold text-white bg-[#0B1B3A] hover:bg-[#132752] active:scale-[0.99] shadow-md btn-lift cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-all mt-3"
         >
           {isPending ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#FF6B00]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#FF6B5E]" />
               <span>Authenticating Credentials...</span>
             </>
           ) : (
             <>
-              <span>Sign In to SkillNova</span>
-              <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
+              <span>Sign In to Shaheed Muhammad Wazir Academy</span>
+              <ArrowRight className="w-4 h-4 text-[#FF6B5E]" />
             </>
           )}
         </button>
@@ -281,17 +281,17 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2 mb-3 text-[#0B1B3D]">
-              <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#FF6B00] flex items-center justify-center">
+            <div className="flex items-center gap-2 mb-3 text-[#0B1B3A]">
+              <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#FF6B5E] flex items-center justify-center">
                 <KeyRound className="w-4 h-4" />
               </div>
-              <h3 id="forgot-modal-title" className="text-sm font-heading font-bold text-[#0B1B3D]">
+              <h3 id="forgot-modal-title" className="text-sm font-heading font-bold text-[#0B1B3A]">
                 Account Password Recovery
               </h3>
             </div>
 
             <p className="text-xs text-slate-500 mb-4 leading-relaxed">
-              Enter your registered SkillNova email address. A cryptographically signed token will be generated to safely reset your password.
+              Enter your registered Shaheed Muhammad Wazir Academy email address. A cryptographically signed token will be generated to safely reset your password.
             </p>
 
             {resetResult?.message && (
@@ -327,7 +327,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     placeholder="student@skillnova.edu"
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                   />
                 </div>
               </div>
@@ -343,7 +343,7 @@ export function LoginForm({ initialRedirect }: LoginFormProps) {
                 <button
                   type="submit"
                   disabled={resetPending}
-                  className="flex-1 py-2 px-3 text-xs font-bold text-white bg-[#FF6B00] hover:bg-[#EA580C] rounded-xl flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-60"
+                  className="flex-1 py-2 px-3 text-xs font-bold text-[#0B1B3A] bg-[#FF6B5E] hover:bg-[#0F766E] rounded-xl flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-60"
                 >
                   {resetPending ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

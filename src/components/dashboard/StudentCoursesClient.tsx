@@ -115,19 +115,19 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
   if (initialCourses.length === 0) {
     return (
       <div className="bg-white rounded-3xl border border-slate-200/90 p-12 text-center max-w-2xl mx-auto shadow-sm">
-        <div className="w-16 h-16 rounded-2xl bg-orange-50 text-[#FF6B00] flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-orange-50 text-[#FF6B5E] flex items-center justify-center mx-auto mb-4">
           <BookOpen className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-extrabold text-[#0B1B3D]">
+        <h2 className="text-xl font-extrabold text-[#0B1B3A]">
           You Haven&apos;t Enrolled in Any Courses Yet
         </h2>
         <p className="text-xs text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
-          SkillNova offers comprehensive technical curricula in web engineering, distributed systems,
+          Shaheed Muhammad Wazir Academy offers comprehensive technical curricula in web engineering, distributed systems,
           deep learning, and cloud architectures.
         </p>
         <Link
           href="/courses"
-          className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md shadow-orange-500/25 transition-all"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md shadow-orange-500/25 transition-all"
         >
           <BookOpen className="w-4 h-4" />
           <span>Browse Full Course Catalog</span>
@@ -150,7 +150,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by course title, topic, or instructor..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E] transition-all"
             />
             {searchQuery && (
               <button
@@ -172,7 +172,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="pl-8 pr-7 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+                className="pl-8 pr-7 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
               >
                 <option value="ALL">All Categories</option>
                 {categories.map((c) => (
@@ -190,7 +190,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as "RECENT" | "PROGRESS" | "TITLE")}
                 aria-label="Sort courses"
-                className="pl-8 pr-7 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-hidden focus:border-[#FF6B00] transition-colors"
+                className="pl-8 pr-7 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-hidden focus:border-[#FF6B5E] transition-colors"
               >
                 <option value="RECENT">Sort: Most Recent</option>
                 <option value="PROGRESS">Sort: Highest Progress</option>
@@ -208,7 +208,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
               onClick={() => setStatusFilter("ALL")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "ALL"
-                  ? "bg-[#0B1B3D] text-white shadow-xs"
+                  ? "bg-[#0B1B3A] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -219,7 +219,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
               onClick={() => setStatusFilter("IN_PROGRESS")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 statusFilter === "IN_PROGRESS"
-                  ? "bg-[#FF6B00] text-white shadow-xs"
+                  ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -267,7 +267,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0B1B3D] to-[#1E3A8A] flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#0B1B3A] to-[#1E3A8A] flex items-center justify-center">
                         <BookOpen className="w-10 h-10 text-white/30" />
                       </div>
                     )}
@@ -275,14 +275,14 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
 
                     {/* Category & Status Pill on top of image */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B1B3D] shadow-xs">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B1B3A] shadow-xs">
                         {course.category.name}
                       </span>
                       <span
                         className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow-xs ${
                           progress >= 100
                             ? "bg-emerald-500 text-white"
-                            : "bg-[#FF6B00] text-white"
+                            : "bg-[#FF6B5E] text-[#0B1B3A]"
                         }`}
                       >
                         {progress >= 100 ? "Completed ✓" : `${progress}%`}
@@ -300,7 +300,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
 
                   {/* Body Content */}
                   <div className="p-5 space-y-3">
-                    <h3 className="text-base font-bold text-[#0B1B3D] group-hover:text-[#FF6B00] transition-colors leading-snug line-clamp-2">
+                    <h3 className="text-base font-bold text-[#0B1B3A] group-hover:text-[#FF6B5E] transition-colors leading-snug line-clamp-2">
                       {course.title}
                     </h3>
 
@@ -314,14 +314,14 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
                         <span className="text-slate-500">
                           {course.completedLessons} of {course.totalLessons} Completed
                         </span>
-                        <span className="font-bold text-[#0B1B3D]">{progress}%</span>
+                        <span className="font-bold text-[#0B1B3A]">{progress}%</span>
                       </div>
                       <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                         <div
                           className={`h-2 rounded-full transition-all duration-500 ${
                             progress >= 100
                               ? "bg-emerald-500"
-                              : "bg-gradient-to-r from-[#FF6B00] to-amber-400"
+                              : "bg-gradient-to-r from-[#FF6B5E] to-amber-400"
                           }`}
                           style={{ width: `${progress}%` }}
                         />
@@ -352,7 +352,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
 
                     <Link
                       href={`/courses/${course.slug}`}
-                      className="text-[11px] font-semibold text-slate-500 hover:text-[#0B1B3D] inline-flex items-center gap-1 shrink-0"
+                      className="text-[11px] font-semibold text-slate-500 hover:text-[#0B1B3A] inline-flex items-center gap-1 shrink-0"
                     >
                       <span>Syllabus</span>
                       <ExternalLink className="w-3 h-3 text-slate-400" />
@@ -369,7 +369,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
                     className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all shadow-xs ${
                       progress >= 100
                         ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
-                        : "bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-orange-500/20"
+                        : "bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-orange-500/20"
                     }`}
                   >
                     <span>
@@ -386,7 +386,7 @@ export function StudentCoursesClient({ initialCourses }: StudentCoursesClientPro
         /* Empty Filter State */
         <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center max-w-md mx-auto">
           <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-sm font-bold text-[#0B1B3D]">No Courses Found</h3>
+          <h3 className="text-sm font-bold text-[#0B1B3A]">No Courses Found</h3>
           <p className="text-xs text-slate-500 mt-1 mb-4">
             No enrolled courses match your current search and filter settings.
           </p>

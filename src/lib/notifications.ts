@@ -234,7 +234,7 @@ export async function getStudentNotifications(
     id: "academic-fyp-notice",
     type: "ACADEMIC",
     title: "FYP Academic Milestone Verification",
-    message: "SkillNova digital credentials are authenticated via SHA-256 cryptographic verification.",
+    message: "Shaheed Muhammad Wazir Academy digital credentials are authenticated via SHA-256 cryptographic verification.",
     timestamp: "Active Term",
     link: "/verify",
     unread: false,

@@ -69,16 +69,16 @@ export async function CourseTypePage({
       <Navbar />
 
       {/* Liquid Glass Hero */}
-      <section className="relative overflow-hidden bg-[#0B1B3D] text-white py-16 border-b border-white/10">
+      <section className="relative overflow-hidden bg-[#0B1B3A] text-white py-16 border-b border-white/10">
         <div
           className={`absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-35 pointer-events-none ${accentGradient}`}
         />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#FF6B00]/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#FF6B5E]/15 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 backdrop-blur-md border border-white/20 text-[#FF8533] mb-5 shadow-sm">
-              <Icon className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 backdrop-blur-md border border-white/20 text-[#5EEAD4] mb-5 shadow-sm">
+              <Icon className="w-3.5 h-3.5 text-[#FF6B5E]" />
               <span>{meta.label}</span>
             </div>
 
@@ -95,7 +95,7 @@ export async function CourseTypePage({
                   key={item}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white/95"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6B5E] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -165,10 +165,10 @@ export async function CourseTypePage({
           </div>
         ) : (
           <div className="text-center py-20 bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xs p-8">
-            <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto text-[#FF6B00] mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto text-[#FF6B5E] mb-4">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h2 className="text-lg font-bold text-[#0B1B3D] mb-1">
+            <h2 className="text-lg font-bold text-[#0B1B3A] mb-1">
               New {meta.shortLabel} Cohorts Coming Soon
             </h2>
             <p className="text-xs text-slate-500 max-w-md mx-auto mb-6">
@@ -177,13 +177,13 @@ export async function CourseTypePage({
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors"
               >
                 Browse All Courses
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B00] text-white hover:bg-[#EA580C] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E] transition-colors"
               >
                 Apply Now
               </Link>

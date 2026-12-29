@@ -379,8 +379,8 @@ export function TrainerDashboardActionCenter({
       {/* QUICK FACULTY ACTION BAR */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-extrabold text-[#0B1B3D] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <span className="text-xs font-extrabold text-[#0B1B3A] uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Curriculum Studio Actions:</span>
           </span>
         </div>
@@ -395,7 +395,7 @@ export function TrainerDashboardActionCenter({
               }
             }}
             disabled={courses.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#FF6B00] transition-colors disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#FF6B5E] transition-colors disabled:opacity-40 cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Create Assignment</span>
@@ -435,7 +435,7 @@ export function TrainerDashboardActionCenter({
 
           <Link
             href="/dashboard/trainer/new-course"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-xs transition-all hover:scale-102"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-xs transition-all hover:scale-102"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>New Course</span>
@@ -448,13 +448,13 @@ export function TrainerDashboardActionCenter({
         <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-transparent rounded-2xl border border-orange-200 p-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center font-bold">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-[#0B1B3D] flex items-center gap-2">
+                <h2 className="text-sm font-extrabold text-[#0B1B3A] flex items-center gap-2">
                   <span>Action Required: Deliverables Awaiting Your Grading</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#FF6B5E] text-[#0B1B3A] text-[10px] font-bold">
                     {pendingReviews.length} Pending
                   </span>
                 </h2>
@@ -466,7 +466,7 @@ export function TrainerDashboardActionCenter({
 
             <Link
               href="/dashboard/trainer/assessments"
-              className="text-xs font-bold text-[#FF6B00] hover:underline inline-flex items-center gap-1 shrink-0"
+              className="text-xs font-bold text-[#FF6B5E] hover:underline inline-flex items-center gap-1 shrink-0"
             >
               <span>View All Assessments</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -489,12 +489,12 @@ export function TrainerDashboardActionCenter({
                     </span>
                   </div>
 
-                  <h3 className="text-xs font-bold text-[#0B1B3D] line-clamp-1">
+                  <h3 className="text-xs font-bold text-[#0B1B3A] line-clamp-1">
                     {sub.assignmentTitle}
                   </h3>
 
                   <div className="flex items-center gap-2 text-xs">
-                    <div className="w-6 h-6 rounded-full bg-[#0B1B3D] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-[#0B1B3A] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
                       {sub.studentAvatar ? (
                         <img src={sub.studentAvatar} alt={sub.studentName} className="w-full h-full rounded-full object-cover" />
                       ) : (
@@ -527,7 +527,7 @@ export function TrainerDashboardActionCenter({
                       setGradeFeedback("");
                       setGradingError(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white transition-all shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white transition-all shadow-xs cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Grade & Feedback</span>
@@ -543,8 +543,8 @@ export function TrainerDashboardActionCenter({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div>
-            <h2 className="text-base font-extrabold text-[#0B1B3D] flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#FF6B00]" />
+            <h2 className="text-base font-extrabold text-[#0B1B3A] flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#FF6B5E]" />
               <span>Assigned Teaching Tracks ({courses.length})</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -560,7 +560,7 @@ export function TrainerDashboardActionCenter({
                 value={courseSearch}
                 onChange={(e) => setCourseSearch(e.target.value)}
                 placeholder="Search tracks..."
-                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
                 aria-label="Search courses"
               />
             </div>
@@ -597,13 +597,13 @@ export function TrainerDashboardActionCenter({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0B1B3D] to-[#1E3A8A] flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#0B1B3A] to-[#1E3A8A] flex items-center justify-center">
                         <BookOpen className="w-10 h-10 text-white/30" />
                       </div>
                     )}
 
                     <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/95 text-[#0B1B3D]">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/95 text-[#0B1B3A]">
                         {c.categoryName}
                       </span>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500 text-white shadow-xs">
@@ -624,7 +624,7 @@ export function TrainerDashboardActionCenter({
                   </div>
 
                   <div className="p-4 space-y-2">
-                    <h3 className="text-sm font-bold text-[#0B1B3D] leading-snug line-clamp-1">
+                    <h3 className="text-sm font-bold text-[#0B1B3A] leading-snug line-clamp-1">
                       {c.title}
                     </h3>
                     <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
@@ -632,7 +632,7 @@ export function TrainerDashboardActionCenter({
                     </p>
 
                     <div className="flex items-center justify-between text-xs font-bold pt-1">
-                      <span className="text-[#0B1B3D]">{formatPrice(c.price)}</span>
+                      <span className="text-[#0B1B3A]">{formatPrice(c.price)}</span>
                       <span className="text-emerald-600 text-[11px]">
                         {c.completedLearnersCount} Certified
                       </span>
@@ -658,7 +658,7 @@ export function TrainerDashboardActionCenter({
                         setAssignCourseId(c.id);
                         setShowCreateAssignment(true);
                       }}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-50 hover:bg-orange-100 text-[#FF6B00] border border-orange-200 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-50 hover:bg-orange-100 text-[#FF6B5E] border border-orange-200 cursor-pointer"
                       title="Add assignment to this course"
                     >
                       + Assignment
@@ -679,7 +679,7 @@ export function TrainerDashboardActionCenter({
 
                   <Link
                     href={`/courses/${c.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0B1B3D]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0B1B3A]"
                   >
                     <span>Preview</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -691,7 +691,7 @@ export function TrainerDashboardActionCenter({
         ) : (
           <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center max-w-md mx-auto space-y-3">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="text-sm font-bold text-[#0B1B3D]">No Courses Found</h3>
+            <h3 className="text-sm font-bold text-[#0B1B3A]">No Courses Found</h3>
             <p className="text-xs text-slate-500">
               {courses.length === 0
                 ? "You currently have no assigned courses. Create your first course to begin teaching."
@@ -700,7 +700,7 @@ export function TrainerDashboardActionCenter({
             {courses.length === 0 && (
               <Link
                 href="/dashboard/trainer/new-course"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B00] text-white hover:bg-[#EA580C] shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E] shadow-xs"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Create First Course</span>
@@ -714,8 +714,8 @@ export function TrainerDashboardActionCenter({
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-extrabold text-[#0B1B3D] flex items-center gap-2">
-              <FileCheck className="w-4 h-4 text-[#FF6B00]" />
+            <h2 className="text-sm font-extrabold text-[#0B1B3A] flex items-center gap-2">
+              <FileCheck className="w-4 h-4 text-[#FF6B5E]" />
               <span>Submissions & Assessment Ledger</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -734,7 +734,7 @@ export function TrainerDashboardActionCenter({
                   setSubPage(1);
                 }}
                 placeholder="Search student or assessment..."
-                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00]"
+                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E]"
                 aria-label="Search submissions"
               />
             </div>
@@ -748,7 +748,7 @@ export function TrainerDashboardActionCenter({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   submissionFilter === "ALL"
-                    ? "bg-[#0B1B3D] text-white"
+                    ? "bg-[#0B1B3A] text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -762,7 +762,7 @@ export function TrainerDashboardActionCenter({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   submissionFilter === "PENDING"
-                    ? "bg-[#FF6B00] text-white"
+                    ? "bg-[#FF6B5E] text-[#0B1B3A]"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -803,7 +803,7 @@ export function TrainerDashboardActionCenter({
                 {paginatedSubmissions.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="py-3.5 px-6 flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-[#0B1B3D] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/20">
+                      <div className="w-7 h-7 rounded-full bg-[#0B1B3A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden ring-1 ring-orange-500/20">
                         {item.studentAvatar ? (
                           <img src={item.studentAvatar} alt={item.studentName} className="w-full h-full object-cover" />
                         ) : (
@@ -811,7 +811,7 @@ export function TrainerDashboardActionCenter({
                         )}
                       </div>
                       <div>
-                        <div className="font-bold text-[#0B1B3D]">{item.studentName}</div>
+                        <div className="font-bold text-[#0B1B3A]">{item.studentName}</div>
                         <div className="text-[10px] text-slate-400">{item.studentEmail}</div>
                       </div>
                     </td>
@@ -850,7 +850,7 @@ export function TrainerDashboardActionCenter({
                             <span>Revision Needed</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#FF6B00] border border-orange-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#FF6B5E] border border-orange-200">
                             <Clock className="w-3 h-3" />
                             <span>Pending Review</span>
                           </span>
@@ -883,7 +883,7 @@ export function TrainerDashboardActionCenter({
                             setGradeFeedback("");
                             setGradingError(null);
                           }}
-                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white transition-all shadow-xs cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white transition-all shadow-xs cursor-pointer"
                         >
                           {item.status === "GRADED" ? "Regrade" : "Grade"}
                         </button>
@@ -949,9 +949,9 @@ export function TrainerDashboardActionCenter({
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="bg-[#0B1B3D] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   Faculty Evaluation Studio
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -977,7 +977,7 @@ export function TrainerDashboardActionCenter({
 
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-bold text-[#0B1B3D]">{gradingModalItem.studentName}</span>
+                  <span className="font-bold text-[#0B1B3A]">{gradingModalItem.studentName}</span>
                   <span className="text-slate-400 ml-1.5">({gradingModalItem.studentEmail})</span>
                 </div>
                 <span className="text-slate-500 font-mono text-[11px]">
@@ -1002,7 +1002,7 @@ export function TrainerDashboardActionCenter({
                   <div className="pt-1.5">
                     <a
                       href={`/api/courses/${gradingModalItem.courseSlug}/assignments/${gradingModalItem.id}/download`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B00] text-white hover:bg-[#EA580C] shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF6B5E] text-[#0B1B3A] hover:bg-[#0F766E] shadow-xs"
                       download
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -1024,7 +1024,7 @@ export function TrainerDashboardActionCenter({
                     max={gradingModalItem.maxScore}
                     value={gradeScore}
                     onChange={(e) => setGradeScore(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                     required
                   />
                 </div>
@@ -1036,7 +1036,7 @@ export function TrainerDashboardActionCenter({
                   <select
                     value={gradeStatus}
                     onChange={(e) => setGradeStatus(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden focus:border-[#FF6B00] bg-white"
+                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E] bg-white"
                   >
                     <option value="GRADED">Approved & Graded</option>
                     <option value="RESUBMIT_REQUESTED">Request Resubmission</option>
@@ -1054,7 +1054,7 @@ export function TrainerDashboardActionCenter({
                   value={gradeFeedback}
                   onChange={(e) => setGradeFeedback(e.target.value)}
                   placeholder="Detail strengths, code review points, and actionable guidance..."
-                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   required
                 />
               </div>
@@ -1070,7 +1070,7 @@ export function TrainerDashboardActionCenter({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Evaluation</span>
@@ -1089,9 +1089,9 @@ export function TrainerDashboardActionCenter({
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="bg-[#0B1B3D] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   Curriculum Project Authoring
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -1122,7 +1122,7 @@ export function TrainerDashboardActionCenter({
                 <select
                   value={assignCourseId}
                   onChange={(e) => setAssignCourseId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden bg-white"
+                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden bg-white"
                   required
                 >
                   {courses.map((c) => (
@@ -1142,7 +1142,7 @@ export function TrainerDashboardActionCenter({
                   value={assignTitle}
                   onChange={(e) => setAssignTitle(e.target.value)}
                   placeholder="e.g. Capstone Project: Deploy Secure Multi-Tier Cloud API"
-                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   required
                 />
               </div>
@@ -1158,7 +1158,7 @@ export function TrainerDashboardActionCenter({
                     max={1000}
                     value={assignMaxScore}
                     onChange={(e) => setAssignMaxScore(parseInt(e.target.value, 10) || 100)}
-                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                     required
                   />
                 </div>
@@ -1171,7 +1171,7 @@ export function TrainerDashboardActionCenter({
                     type="date"
                     value={assignDueDate}
                     onChange={(e) => setAssignDueDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   />
                 </div>
               </div>
@@ -1185,7 +1185,7 @@ export function TrainerDashboardActionCenter({
                   value={assignDesc}
                   onChange={(e) => setAssignDesc(e.target.value)}
                   placeholder="Detail the technical specifications, acceptance criteria, submission format (code repo or PDF), and evaluation grading rubric..."
-                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   required
                 />
               </div>
@@ -1201,7 +1201,7 @@ export function TrainerDashboardActionCenter({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Publish Assignment</span>
@@ -1220,9 +1220,9 @@ export function TrainerDashboardActionCenter({
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
         >
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl my-8 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="bg-[#0B1B3D] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   Assessment Builder
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -1254,7 +1254,7 @@ export function TrainerDashboardActionCenter({
                   <select
                     value={quizCourseId}
                     onChange={(e) => setQuizCourseId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden bg-white"
+                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden bg-white"
                     required
                   >
                     {courses.map((c) => (
@@ -1275,7 +1275,7 @@ export function TrainerDashboardActionCenter({
                     max={100}
                     value={quizPassingScore}
                     onChange={(e) => setQuizPassingScore(parseInt(e.target.value, 10) || 70)}
-                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                     required
                   />
                 </div>
@@ -1290,7 +1290,7 @@ export function TrainerDashboardActionCenter({
                   value={quizTitle}
                   onChange={(e) => setQuizTitle(e.target.value)}
                   placeholder="e.g. Module 1 Comprehensive Knowledge Assessment"
-                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   required
                 />
               </div>
@@ -1298,7 +1298,7 @@ export function TrainerDashboardActionCenter({
               {/* Questions Builder */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-[#0B1B3D] uppercase tracking-wider">
+                  <span className="text-xs font-extrabold text-[#0B1B3A] uppercase tracking-wider">
                     Questions ({quizQuestions.length})
                   </span>
                   <button
@@ -1314,7 +1314,7 @@ export function TrainerDashboardActionCenter({
                         },
                       ]);
                     }}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#FF6B00] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#FF6B5E] hover:underline"
                   >
                     <PlusCircle className="w-3.5 h-3.5" />
                     <span>Add Another Question</span>
@@ -1327,7 +1327,7 @@ export function TrainerDashboardActionCenter({
                     className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#0B1B3D]">
+                      <span className="text-xs font-bold text-[#0B1B3A]">
                         Question #{qIndex + 1}
                       </span>
                       {quizQuestions.length > 1 && (
@@ -1352,7 +1352,7 @@ export function TrainerDashboardActionCenter({
                         setQuizQuestions(newQuestions);
                       }}
                       placeholder="Enter question prompt..."
-                      className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 bg-white focus:outline-hidden focus:border-[#FF6B00]"
+                      className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 bg-white focus:outline-hidden focus:border-[#FF6B5E]"
                       required
                     />
 
@@ -1371,7 +1371,7 @@ export function TrainerDashboardActionCenter({
                               newQuestions[qIndex].correctIndex = optIndex;
                               setQuizQuestions(newQuestions);
                             }}
-                            className="text-[#FF6B00] focus:ring-[#FF6B00]"
+                            className="text-[#FF6B5E] focus:ring-[#FF6B5E]"
                           />
                           <input
                             type="text"
@@ -1382,7 +1382,7 @@ export function TrainerDashboardActionCenter({
                               setQuizQuestions(newQuestions);
                             }}
                             placeholder={`Option ${String.fromCharCode(65 + optIndex)}`}
-                            className="flex-1 px-3 py-1.5 rounded-lg text-xs border border-slate-200 bg-white focus:outline-hidden focus:border-[#FF6B00]"
+                            className="flex-1 px-3 py-1.5 rounded-lg text-xs border border-slate-200 bg-white focus:outline-hidden focus:border-[#FF6B5E]"
                             required
                           />
                         </div>
@@ -1415,7 +1415,7 @@ export function TrainerDashboardActionCenter({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Publish Quiz</span>
@@ -1434,9 +1434,9 @@ export function TrainerDashboardActionCenter({
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="bg-[#0B1B3D] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B5E]">
                   Syllabus Authoring
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -1472,7 +1472,7 @@ export function TrainerDashboardActionCenter({
                     const selCourse = courses.find((c) => c.id === newCourseId);
                     setLessonSectionId(selCourse?.sections[0]?.id || "");
                   }}
-                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden bg-white"
+                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden bg-white"
                   required
                 >
                   {courses.map((c) => (
@@ -1490,7 +1490,7 @@ export function TrainerDashboardActionCenter({
                 <select
                   value={lessonSectionId}
                   onChange={(e) => setLessonSectionId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3D] border border-slate-200 focus:outline-hidden bg-white"
+                  className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0B1B3A] border border-slate-200 focus:outline-hidden bg-white"
                   required
                 >
                   {availableSections.length > 0 ? (
@@ -1514,7 +1514,7 @@ export function TrainerDashboardActionCenter({
                   value={lessonTitle}
                   onChange={(e) => setLessonTitle(e.target.value)}
                   placeholder="e.g. Asynchronous Event Streams with Kafka"
-                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   required
                 />
               </div>
@@ -1529,7 +1529,7 @@ export function TrainerDashboardActionCenter({
                     value={lessonDuration}
                     onChange={(e) => setLessonDuration(e.target.value)}
                     placeholder="e.g. 15 mins"
-                    className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   />
                 </div>
 
@@ -1542,7 +1542,7 @@ export function TrainerDashboardActionCenter({
                     value={lessonVideoUrl}
                     onChange={(e) => setLessonVideoUrl(e.target.value)}
                     placeholder="https://www.youtube.com/embed/..."
-                    className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                    className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                   />
                 </div>
               </div>
@@ -1556,7 +1556,7 @@ export function TrainerDashboardActionCenter({
                   value={lessonContent}
                   onChange={(e) => setLessonContent(e.target.value)}
                   placeholder="Lecture notes, terminal commands, or external documentation references..."
-                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B00]"
+                  className="w-full p-3 rounded-xl text-xs text-slate-700 border border-slate-200 focus:outline-hidden focus:border-[#FF6B5E]"
                 />
               </div>
 
@@ -1566,7 +1566,7 @@ export function TrainerDashboardActionCenter({
                   id="lessonIsFree"
                   checked={lessonIsFree}
                   onChange={(e) => setLessonIsFree(e.target.checked)}
-                  className="rounded text-[#FF6B00] focus:ring-[#FF6B00]"
+                  className="rounded text-[#FF6B5E] focus:ring-[#FF6B5E]"
                 />
                 <label htmlFor="lessonIsFree" className="text-xs font-semibold text-slate-700 cursor-pointer">
                   Allow Free Preview (accessible to un-enrolled students)
@@ -1584,7 +1584,7 @@ export function TrainerDashboardActionCenter({
                 <button
                   type="submit"
                   disabled={isPending || !lessonSectionId}
-                  className="px-5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#FF6B5E] hover:bg-[#0F766E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Lesson</span>

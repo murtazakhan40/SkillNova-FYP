@@ -124,7 +124,7 @@ export function TrainerPracticalsClient({
             <Plus className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+            <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
               Create Practical Session
             </h2>
             <p className="text-xs text-slate-500">
@@ -155,14 +155,14 @@ export function TrainerPracticalsClient({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="ps-courseId" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-courseId" className="text-xs font-bold text-[#0B1B3A]">
                   Course *
                 </label>
                 <select
                   id="ps-courseId"
                   name="courseId"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3D] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -173,7 +173,7 @@ export function TrainerPracticalsClient({
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="ps-title" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-title" className="text-xs font-bold text-[#0B1B3A]">
                   Session Title *
                 </label>
                 <input
@@ -182,12 +182,12 @@ export function TrainerPracticalsClient({
                   type="text"
                   required
                   placeholder="e.g. Lab 2: Firewall Configuration & Packet Inspection"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="ps-venue" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-venue" className="text-xs font-bold text-[#0B1B3A]">
                   Venue / Lab Room *
                 </label>
                 <input
@@ -196,12 +196,12 @@ export function TrainerPracticalsClient({
                   type="text"
                   required
                   placeholder="e.g. CS Block B, Networking Lab 204"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ps-date" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-date" className="text-xs font-bold text-[#0B1B3A]">
                   Date *
                 </label>
                 <input
@@ -209,12 +209,12 @@ export function TrainerPracticalsClient({
                   name="date"
                   type="date"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ps-time" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-time" className="text-xs font-bold text-[#0B1B3A]">
                   Start Time *
                 </label>
                 <input
@@ -222,12 +222,12 @@ export function TrainerPracticalsClient({
                   name="time"
                   type="time"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ps-duration" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-duration" className="text-xs font-bold text-[#0B1B3A]">
                   Duration (minutes) *
                 </label>
                 <input
@@ -238,12 +238,12 @@ export function TrainerPracticalsClient({
                   max={480}
                   defaultValue={120}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ps-seats" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-seats" className="text-xs font-bold text-[#0B1B3A]">
                   Seat Limit *
                 </label>
                 <input
@@ -254,12 +254,12 @@ export function TrainerPracticalsClient({
                   max={500}
                   defaultValue={25}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <label htmlFor="ps-desc" className="text-xs font-bold text-[#0B1B3D]">
+                <label htmlFor="ps-desc" className="text-xs font-bold text-[#0B1B3A]">
                   Lab Instructions / Prep Notes (Optional)
                 </label>
                 <textarea
@@ -268,7 +268,7 @@ export function TrainerPracticalsClient({
                   rows={2}
                   maxLength={600}
                   placeholder="Bring laptop, charger, or required software..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
             </div>
@@ -298,14 +298,14 @@ export function TrainerPracticalsClient({
 
       {/* Existing Sessions */}
       <section className="space-y-4">
-        <h2 className="text-lg font-heading font-extrabold text-[#0B1B3D]">
+        <h2 className="text-lg font-heading font-extrabold text-[#0B1B3A]">
           Practical Sessions ({sessions.length})
         </h2>
 
         {sessions.length === 0 ? (
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-10 text-center">
             <Wrench className="w-9 h-9 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-[#0B1B3D]">
+            <h3 className="text-sm font-bold text-[#0B1B3A]">
               No Practical Sessions Yet
             </h3>
             <p className="text-xs text-slate-500 mt-1">
@@ -335,7 +335,7 @@ export function TrainerPracticalsClient({
                           {s.bookedCount}/{s.seatLimit} booked ({seatsLeft} left)
                         </span>
                       </div>
-                      <h3 className="text-base font-extrabold text-[#0B1B3D]">
+                      <h3 className="text-base font-extrabold text-[#0B1B3A]">
                         {s.title}
                       </h3>
                       <p className="text-xs text-slate-600 font-medium">{s.courseTitle}</p>
@@ -345,7 +345,7 @@ export function TrainerPracticalsClient({
                           {s.venue}
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#FF6B5E]" />
                           {s.scheduledAtLabel}
                         </span>
                         <span className="inline-flex items-center gap-1">
@@ -359,7 +359,7 @@ export function TrainerPracticalsClient({
                       <button
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : s.id)}
-                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#0B1B3D] hover:bg-[#132752] text-white text-[11px] font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#0B1B3A] hover:bg-[#132752] text-white text-[11px] font-bold cursor-pointer"
                       >
                         <Users className="w-3.5 h-3.5" />
                         <span>Roster &amp; Attendance ({s.roster.length})</span>
@@ -390,7 +390,7 @@ export function TrainerPracticalsClient({
 
                   {isExpanded && (
                     <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                      <h4 className="text-xs font-extrabold text-[#0B1B3D]">
+                      <h4 className="text-xs font-extrabold text-[#0B1B3A]">
                         Booked Students ({s.roster.length})
                       </h4>
                       {s.roster.length === 0 ? (
@@ -409,7 +409,7 @@ export function TrainerPracticalsClient({
                                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50/90 border border-slate-200/70"
                               >
                                 <div className="min-w-0">
-                                  <div className="text-xs font-bold text-[#0B1B3D]">
+                                  <div className="text-xs font-bold text-[#0B1B3A]">
                                     {item.name}{" "}
                                     <span className="font-normal text-slate-500">
                                       ({item.email})

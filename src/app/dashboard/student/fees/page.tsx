@@ -24,7 +24,7 @@ export default async function StudentFeesPage() {
     <DashboardShell user={user} notifications={notifications}>
       <div className="space-y-6 max-w-5xl mx-auto">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3D]">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B1B3A]">
             Monthly Fees &amp; History
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">

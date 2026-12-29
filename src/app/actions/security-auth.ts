@@ -10,6 +10,11 @@ import {
   hashOtp,
   verifyOtpHash,
 } from "@/lib/security-auth";
+import {
+  buildAdminOtpEmail,
+  buildVerificationEmail,
+  sendEmail,
+} from "@/lib/mailer";
 
 /**
  * Logout from ALL devices by incrementing `User.sessionVersion` in PostgreSQL,
@@ -54,9 +59,21 @@ export async function requestEmailVerificationAction() {
     },
   });
 
+  const appBase = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const verifyPath = `/verify-email?token=${token}`;
+  const fullUrl = `${appBase.replace(/\/$/, "")}${verifyPath}`;
+  const mail = buildVerificationEmail(fullUrl);
+  const emailResult = await sendEmail({
+    to: user.email,
+    subject: mail.subject,
+    html: mail.html,
+    text: mail.text,
+  });
+
   return {
     success: true,
-    verifyUrl: `/verify-email?token=${token}`,
+    emailSent: emailResult.delivered,
+    verifyUrl: verifyPath,
     demoToken: process.env.NODE_ENV !== "production" ? token : undefined,
   };
 }
@@ -120,8 +137,17 @@ export async function sendAdminTwoStepCodeAction() {
     },
   });
 
+  const mail = buildAdminOtpEmail(code);
+  const emailResult = await sendEmail({
+    to: admin.email,
+    subject: mail.subject,
+    html: mail.html,
+    text: mail.text,
+  });
+
   return {
     success: true,
+    emailSent: emailResult.delivered,
     demoCode: process.env.NODE_ENV !== "production" ? code : undefined,
   };
 }

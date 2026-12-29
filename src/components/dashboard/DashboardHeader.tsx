@@ -143,16 +143,16 @@ export function DashboardHeader({
             type="button"
             onClick={onToggleMobileSidebar}
             aria-label={isMobileSidebarOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden p-2 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3D] transition-all cursor-pointer"
+            className="lg:hidden p-2 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3A] transition-all cursor-pointer"
           >
             {isMobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
           <div className="min-w-0">
-            <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#FF6B00]">
+            <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#FF6B5E]">
               {headerTag}
             </div>
-            <h1 className="text-lg sm:text-xl font-black text-[#0B1B3D] tracking-tight leading-tight truncate">
+            <h1 className="text-lg sm:text-xl font-black text-[#0B1B3A] tracking-tight leading-tight truncate">
               Welcome, {user.name}
             </h1>
           </div>
@@ -166,11 +166,11 @@ export function DashboardHeader({
               type="button"
               onClick={() => setIsNotifOpen(!isNotifOpen)}
               aria-label="Notifications"
-              className="relative p-2.5 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3D] hover:bg-white/90 transition-all cursor-pointer"
+              className="relative p-2.5 rounded-full liquid-glass-pill text-slate-700 hover:text-[#0B1B3A] hover:bg-white/90 transition-all cursor-pointer"
             >
               <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
               {unreadCount > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-white shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF6B5E] text-[#0B1B3A] text-[10px] font-black flex items-center justify-center ring-2 ring-white shadow-xs">
                   {unreadCount}
                 </span>
               ) : (
@@ -185,7 +185,7 @@ export function DashboardHeader({
               <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-[24px] liquid-glass-elevated py-3 z-50 animate-in zoom-in-95">
                 <div className="px-4 py-2.5 border-b border-slate-200/70 flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-extrabold text-[#0B1B3D]">
+                    <h3 className="text-xs font-extrabold text-[#0B1B3A]">
                       Activity Alerts & Updates
                     </h3>
                     <p className="text-[10px] text-slate-500">
@@ -196,7 +196,7 @@ export function DashboardHeader({
                     <button
                       type="button"
                       onClick={markAllRead}
-                      className="text-[10px] font-bold text-[#FF6B00] hover:underline px-2 py-1 rounded-full hover:bg-orange-50/80 transition-colors cursor-pointer"
+                      className="text-[10px] font-bold text-[#FF6B5E] hover:underline px-2 py-1 rounded-full hover:bg-orange-50/80 transition-colors cursor-pointer"
                     >
                       Mark all read
                     </button>
@@ -208,11 +208,11 @@ export function DashboardHeader({
                     unreadList.map((item) => {
                       const icon = {
                         CERTIFICATE: <Award className="w-4 h-4 text-emerald-600" />,
-                        QUIZ: <CheckCircle2 className="w-4 h-4 text-[#FF6B00]" />,
+                        QUIZ: <CheckCircle2 className="w-4 h-4 text-[#FF6B5E]" />,
                         ENROLLMENT: <Clock className="w-4 h-4 text-blue-600" />,
                         ASSIGNMENT: <FileCheck2 className="w-4 h-4 text-emerald-600" />,
-                        ACADEMIC: <Sparkles className="w-4 h-4 text-[#FF6B00]" />,
-                        USER: <Users className="w-4 h-4 text-[#0B1B3D]" />,
+                        ACADEMIC: <Sparkles className="w-4 h-4 text-[#FF6B5E]" />,
+                        USER: <Users className="w-4 h-4 text-[#0B1B3A]" />,
                         SYSTEM: <ShieldCheck className="w-4 h-4 text-emerald-600" />,
                       }[item.type] || <Sparkles className="w-4 h-4 text-slate-600" />;
 
@@ -235,7 +235,7 @@ export function DashboardHeader({
                             <div className="flex items-center justify-between gap-1">
                               <span
                                 className={`text-xs font-bold truncate ${
-                                  item.unread ? "text-[#0B1B3D]" : "text-slate-700"
+                                  item.unread ? "text-[#0B1B3A]" : "text-slate-700"
                                 }`}
                               >
                                 {item.title}
@@ -264,9 +264,9 @@ export function DashboardHeader({
           {/* "View site" pill */}
           <Link
             href="/"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-pill text-xs font-bold text-[#0B1B3D] hover:bg-white/90 transition-all"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-pill text-xs font-bold text-[#0B1B3A] hover:bg-white/90 transition-all"
           >
-            <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <Globe className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>View site</span>
           </Link>
 

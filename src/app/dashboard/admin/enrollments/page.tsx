@@ -83,7 +83,7 @@ export default async function AdminEnrollmentsPage() {
         <div>
           <Link
             href="/dashboard/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3D] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B1B3A] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Platform Metrics</span>
@@ -92,7 +92,7 @@ export default async function AdminEnrollmentsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
                   Student Enrollment Oversight
                 </h1>
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
@@ -106,7 +106,7 @@ export default async function AdminEnrollmentsPage() {
             </div>
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-700 text-xs font-bold shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FF6B5E]" />
               <span>{enrollments.length} Active Records on Ledger</span>
             </div>
           </div>

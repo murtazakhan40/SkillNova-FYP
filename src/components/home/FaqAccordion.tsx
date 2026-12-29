@@ -10,7 +10,7 @@ export interface FaqItem {
 
 const DEFAULT_FAQS: FaqItem[] = [
   {
-    question: "What are the three ways I can learn at SkillNova Academy?",
+    question: "What are the three ways I can learn at Shaheed Muhammad Wazir Academy?",
     answer:
       "You can choose Online Academy (live interactive classes with instructors), Recorded Lectures (self-paced HD video lessons available 24/7 with downloadable materials), or Practical Classes (hands-on in-person lab sessions focused on real projects).",
   },
@@ -22,12 +22,12 @@ const DEFAULT_FAQS: FaqItem[] = [
   {
     question: "Do students receive verified certificates after completion?",
     answer:
-      "Yes. After completing 100% of required lessons, passing course quizzes (70% or higher), and clearing graded assignments, SkillNova automatically issues a tamper-proof digital certificate with a QR code and downloadable vector PDF verifiable at /verify.",
+      "Yes. After completing 100% of required lessons, passing course quizzes (70% or higher), and clearing graded assignments, Shaheed Muhammad Wazir Academy automatically issues a tamper-proof digital certificate with a QR code and downloadable vector PDF verifiable at /verify.",
   },
   {
     question: "How does Under-18 parent/guardian oversight work?",
     answer:
-      "Students under 18 can safely enroll by providing a parent or legal guardian's contact details during registration or checkout. SkillNova shares key milestones—such as enrollments, quiz scores, and earned certificates—directly with the guardian.",
+      "Students under 18 can safely enroll by providing a parent or legal guardian's contact details during registration or checkout. Shaheed Muhammad Wazir Academy shares key milestones—such as enrollments, quiz scores, and earned certificates—directly with the guardian.",
   },
   {
     question: "Can experienced engineers join as Trainers or Faculty?",
@@ -63,19 +63,19 @@ export function FaqAccordion({ items = DEFAULT_FAQS }: { items?: FaqItem[] }) {
                 <div
                   className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                     isOpen
-                      ? "bg-[#FF6B00] text-white shadow-sm shadow-orange-500/25"
-                      : "bg-[#0B1B3D]/[0.06] text-[#0B1B3D]"
+                      ? "bg-[#FF6B5E] text-[#0B1B3A] shadow-sm shadow-orange-500/25"
+                      : "bg-[#0B1B3A]/[0.06] text-[#0B1B3A]"
                   }`}
                 >
                   <HelpCircle className="w-4 h-4" />
                 </div>
-                <span className="font-heading font-bold text-sm sm:text-base text-[#0B1B3D] leading-snug">
+                <span className="font-heading font-bold text-sm sm:text-base text-[#0B1B3A] leading-snug">
                   {item.question}
                 </span>
               </div>
               <ChevronDown
                 className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
-                  isOpen ? "rotate-180 text-[#FF6B00]" : ""
+                  isOpen ? "rotate-180 text-[#FF6B5E]" : ""
                 }`}
               />
             </button>

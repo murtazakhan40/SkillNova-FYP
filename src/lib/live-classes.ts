@@ -79,7 +79,7 @@ export function getSessionStatusMeta(status: string) {
     default:
       return {
         label: "Scheduled",
-        badgeClass: "bg-orange-50 text-[#EA580C] border-orange-200",
+        badgeClass: "bg-orange-50 text-[#0F766E] border-orange-200",
       };
   }
 }

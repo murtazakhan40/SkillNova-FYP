@@ -477,7 +477,7 @@ export async function registerAction(prevState: unknown, formData: FormData) {
       data: {
         userId: newStudent.id,
         type: "SYSTEM",
-        title: "Welcome to SkillNova Academy!",
+        title: "Welcome to Shaheed Muhammad Wazir Academy!",
         message: `Welcome, ${newStudent.name}! Your student account is active. Browse our accredited curricula, enroll, and start building your project portfolio.`,
         link: "/courses",
       },
@@ -503,7 +503,7 @@ export async function registerAction(prevState: unknown, formData: FormData) {
       await sendParentAcademicReport({
         studentId: newStudent.id,
         reportType: "PROGRESS_UPDATE",
-        customNote: `Account Registration: ${newStudent.name} has enrolled in SkillNova Academy with guardian oversight enabled. You will receive progress reports as courses and quizzes are completed.`,
+        customNote: `Account Registration: ${newStudent.name} has enrolled in Shaheed Muhammad Wazir Academy with guardian oversight enabled. You will receive progress reports as courses and quizzes are completed.`,
       });
     }
   } catch {

@@ -60,11 +60,11 @@ export function SafetyReportButton() {
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#0B1B3D]">
+                  <h2 className="text-sm font-extrabold text-[#0B1B3A]">
                     Report a Safety Concern
                   </h2>
                   <p className="text-[11px] text-slate-500">
-                    Sent privately to SkillNova administrators.
+                    Sent privately to Shaheed Muhammad Wazir Academy administrators.
                   </p>
                 </div>
               </div>

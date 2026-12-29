@@ -18,16 +18,16 @@ export interface CertificatePdfPayload {
 
 /**
  * Generate a luxury, high-resolution, print-ready PDF certificate.
- * Mirrors the uploaded SkillNova Academy gold & deep-navy ribbon wave aesthetic.
+ * Mirrors the uploaded Shaheed Muhammad Wazir Academy gold & deep-navy ribbon wave aesthetic.
  * Includes:
  * - Fluid navy and gold corner wave ribbons
- * - Official SkillNova Academy branding & tagline
+ * - Official Shaheed Muhammad Wazir Academy branding & tagline
  * - Top-right gold medallion seal ("LEARN IMPLEMENT GROW")
  * - Cursive "Certificate OF APPRECIATION" heading
  * - Student name in regal gold serif with diamond divider
  * - Formal curriculum completion clause
  * - Verified assessment score (when applicable)
- * - Date line with "DATE" label & official SkillNova certified seal
+ * - Date line with "DATE" label & official Shaheed Muhammad Wazir Academy certified seal
  * - Founder & CEO digital signature with "FOUNDER & CEO" label
  * - Live dynamic QR code linking to cryptographic verification registry
  */
@@ -40,10 +40,10 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
     grade,
     verificationBaseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
     certificateType = "APPRECIATION",
-    academyName = "SKILLNOVA ACADEMY",
+    academyName = "SHAHEED MUHAMMAD WAZIR ACADEMY",
     tagline = "THE DIGITAL LEARNING PLATFORM",
     signerTitle = "ACADEMIC DIRECTOR",
-    signerName = "SkillNova Academy",
+    signerName = "Shaheed Muhammad Wazir Academy",
   } = payload;
 
   const formattedDate =
@@ -61,10 +61,10 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
 
   // Create A4 Landscape PDF Document (841.89 x 595.28 pt)
   const pdfDoc = await PDFDocument.create();
-  pdfDoc.setTitle(`SkillNova Certificate of ${certificateType} - ${studentName}`);
-  pdfDoc.setAuthor("SkillNova Academy");
+  pdfDoc.setTitle(`Shaheed Muhammad Wazir Academy Certificate of ${certificateType} - ${studentName}`);
+  pdfDoc.setAuthor("Shaheed Muhammad Wazir Academy");
   pdfDoc.setSubject(`Official Course Completion Certificate for ${studentName}`);
-  pdfDoc.setCreator("SkillNova Academic Registry Engine");
+  pdfDoc.setCreator("Shaheed Muhammad Wazir Academy Academic Registry Engine");
 
   const page = pdfDoc.addPage([841.89, 595.28]);
   const { width, height } = page.getSize();
@@ -75,21 +75,21 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
   const timesRomanBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const timesRomanItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
 
-  // Signature SkillNova Website Color Palette (Midnight Navy & Vibrant Energy Orange)
-  const navyDark = rgb(11 / 255, 27 / 255, 61 / 255);       // #0B1B3D (SkillNova Primary Navy)
-  const navyDeep = rgb(6 / 255, 14 / 255, 30 / 255);        // #060E1E (Midnight Navy Shadow)
-  const orangeBrand = rgb(255 / 255, 107 / 255, 0 / 255);   // #FF6B00 (Signature Brand Orange)
-  const orangeLight = rgb(255 / 255, 165 / 255, 102 / 255); // #FFA566 (Highlight Soft Orange)
-  const slateText = rgb(15 / 255, 23 / 255, 42 / 255);      // #0F172A
-  const slateMuted = rgb(100 / 255, 116 / 255, 139 / 255);  // #64748B
+  // Signature Shaheed Muhammad Wazir Academy Website Color Palette (Midnight Navy & Vibrant Energy Orange)
+  const navyDark = rgb(11 / 255, 27 / 255, 58 / 255);       // #0B1B3A
+  const navyDeep = rgb(6 / 255, 16 / 255, 36 / 255);        // #061024
+  const orangeBrand = rgb(15 / 255, 118 / 255, 110 / 255);  // #0F766E (SMWA Teal)
+  const orangeLight = rgb(94 / 255, 234 / 255, 212 / 255);  // #5EEAD4 (Light Teal)
+  const slateText = rgb(11 / 255, 27 / 255, 58 / 255);      // #0B1B3A
+  const slateMuted = rgb(51 / 255, 78 / 255, 104 / 255);    // #334E68
 
-  // 1. Base Canvas Background (Crisp Ivory)
+  // 1. Base Canvas Background (#F5FBFA)
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: rgb(253 / 255, 250 / 255, 245 / 255),
+    color: rgb(245 / 255, 251 / 255, 250 / 255),
   });
 
   // Double Regal Security Borders
@@ -195,26 +195,59 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
     });
   };
 
-  // 4. TOP-LEFT BRANDING: SkillNova Academy & Tagline
+  // 4. TOP-LEFT BRANDING: Shaheed Muhammad Wazir Academy & Tagline
   const brandX = 40;
   const brandY = height - 48;
 
-  // Mini Brand Hexagon Shield in Navy & Brand Orange
+  // Option 3 "The Modern Torch" vector badge (Navy #0B1B3A, Teal #5EEAD4, Coral #FF6B5E)
+  const smwaGreen = rgb(11 / 255, 27 / 255, 58 / 255);      // #0B1B3A
+  const smwaGold = rgb(94 / 255, 234 / 255, 212 / 255);     // #5EEAD4
+  const smwaGoldSoft = rgb(255 / 255, 107 / 255, 94 / 255); // #FF6B5E
+  const smwaIvory = rgb(245 / 255, 251 / 255, 250 / 255);   // #F5FBFA
+
   page.drawRectangle({
     x: brandX,
     y: brandY - 2,
-    width: 26,
-    height: 26,
-    color: navyDark,
-    borderColor: orangeBrand,
+    width: 28,
+    height: 28,
+    color: smwaGreen,
+    borderColor: smwaGold,
     borderWidth: 1.5,
   });
-  page.drawText("SN", {
-    x: brandX + 4.5,
-    y: brandY + 6,
-    size: 13,
-    font: helveticaBold,
-    color: orangeBrand,
+  // Rising sun arc
+  page.drawSvgPath("M 26 57 A 24 24 0 0 1 74 57", {
+    x: brandX + 2,
+    y: brandY + 24,
+    scale: 0.24,
+    borderColor: smwaGold,
+    borderWidth: 1.2,
+  });
+  // Open book wings
+  page.drawSvgPath("M 48.5 64 C 38 55 24 55 10 61 L 14 78 C 27 72 39 72 48.5 80 Z", {
+    x: brandX + 2,
+    y: brandY + 24,
+    scale: 0.24,
+    color: smwaIvory,
+  });
+  page.drawSvgPath("M 51.5 64 C 62 55 76 55 90 61 L 86 78 C 73 72 61 72 51.5 80 Z", {
+    x: brandX + 2,
+    y: brandY + 24,
+    scale: 0.24,
+    color: smwaIvory,
+  });
+  // Pen nib
+  page.drawSvgPath("M 50 40 L 57.5 55 L 53 66 L 47 66 L 42.5 55 Z", {
+    x: brandX + 2,
+    y: brandY + 24,
+    scale: 0.24,
+    color: smwaGold,
+  });
+  // Flame
+  page.drawSvgPath("M 50 18 C 57 26.5 58 33.5 50 41 C 42 33.5 43 26.5 50 18 Z", {
+    x: brandX + 2,
+    y: brandY + 24,
+    scale: 0.24,
+    color: smwaGoldSoft,
   });
 
   page.drawText(academyName, {
@@ -444,7 +477,7 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
       width: 140,
       margin: 1,
       color: {
-        dark: "#0B1B3D",
+        dark: "#0B1B3A",
         light: "#FFFFFF",
       },
       errorCorrectionLevel: "M",
@@ -460,7 +493,7 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
       height: qrSize,
     });
 
-    page.drawText("SKILLNOVA CERTIFIED", {
+    page.drawText("SMWA CERTIFIED", {
       x: qrX + 60,
       y: footerBaseY + 22,
       size: 8.5,
@@ -534,7 +567,7 @@ export async function generateCertificatePdf(payload: CertificatePdfPayload): Pr
     color: navyDark,
   });
 
-  const councilText = "SkillNova Academic Council";
+  const councilText = "Shaheed Muhammad Wazir Academy Academic Council";
   const councilWidth = helvetica.widthOfTextAtSize(councilText, 8);
   page.drawText(councilText, {
     x: sigCenterX - councilWidth / 2,

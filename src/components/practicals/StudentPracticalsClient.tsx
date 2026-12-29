@@ -90,7 +90,7 @@ export function StudentPracticalsClient({
     return (
       <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 p-12 text-center">
         <Wrench className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-        <h3 className="text-sm font-bold text-[#0B1B3D]">
+        <h3 className="text-sm font-bold text-[#0B1B3A]">
           No Practical Sessions Available Yet
         </h3>
         <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -152,7 +152,7 @@ export function StudentPracticalsClient({
                   </span>
                 )}
               </div>
-              <h3 className="text-base font-extrabold text-[#0B1B3D]">{s.title}</h3>
+              <h3 className="text-base font-extrabold text-[#0B1B3A]">{s.title}</h3>
               <p className="text-xs text-slate-600">
                 {s.courseTitle} • Instructor: <span className="font-semibold">{s.instructorName}</span>
               </p>
@@ -162,7 +162,7 @@ export function StudentPracticalsClient({
                   {s.venue}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#FF6B5E]" />
                   {s.scheduledAtLabel}
                 </span>
                 <span className="inline-flex items-center gap-1">

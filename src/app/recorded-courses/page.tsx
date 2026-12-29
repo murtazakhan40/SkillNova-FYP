@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { CourseTypePage } from "@/components/course/CourseTypePage";
 
 export const metadata: Metadata = {
-  title: "Recorded Lectures | SkillNova Academy",
+  title: "Recorded Lectures | Shaheed Muhammad Wazir Academy",
   description:
     "Learn at your own pace with 24/7 HD recorded lectures, downloadable resources, study notes, and verified certificates.",
   alternates: {

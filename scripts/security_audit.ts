@@ -155,7 +155,7 @@ function scanFile(filePath: string) {
 }
 
 console.log("=================================================================");
-console.log("         SkillNova Static Code Security & Hygiene Scan           ");
+console.log("            SMWA Static Code Security & Hygiene Scan              ");
 console.log("=================================================================");
 scanDirectory(path.join(process.cwd(), "src"));
 scanDirectory(path.join(process.cwd(), "scripts"));

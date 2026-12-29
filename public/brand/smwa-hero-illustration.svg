@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Original SMWA education illustration featuring an open book, rising sun, laptop, and lamp flame">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061024"/>
+      <stop offset="52%" stop-color="#0B1B3A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="40%" r="36%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0F766E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1B3A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF6B5E" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FF6B5E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep navy-to-teal backdrop -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="240" r="260" fill="url(#sunGlow)"/>
+
+  <!-- Subtle starry sky accents -->
+  <g fill="#5EEAD4" opacity="0.5">
+    <circle cx="110" cy="95" r="2.5"/>
+    <circle cx="195" cy="60" r="1.8"/>
+    <circle cx="660" cy="82" r="2.6"/>
+    <circle cx="715" cy="148" r="1.8"/>
+    <circle cx="585" cy="58" r="2"/>
+    <circle cx="150" cy="180" r="1.6"/>
+  </g>
+
+  <!-- Rising Sun & crisp geometric rays -->
+  <g stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" opacity="0.65">
+    <line x1="400" y1="68" x2="400" y2="98"/>
+    <line x1="292" y1="108" x2="314" y2="128"/>
+    <line x1="508" y1="108" x2="486" y2="128"/>
+    <line x1="226" y1="196" x2="254" y2="206"/>
+    <line x1="574" y1="196" x2="546" y2="206"/>
+  </g>
+  <path d="M275 268 A125 125 0 0 1 525 268 Z" fill="#5EEAD4" opacity="0.18"/>
+  <path d="M300 268 A100 100 0 0 1 500 268" fill="none" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Left floating card: School Education (Class 1-12) -->
+  <g transform="translate(68, 175)">
+    <rect width="166" height="92" rx="18" fill="#10254D" stroke="#5EEAD4" stroke-width="1.6" stroke-opacity="0.45"/>
+    <rect x="16" y="18" width="38" height="38" rx="10" fill="#0F766E"/>
+    <path d="M26 37 L35 30 L44 37 L35 44 Z" fill="#5EEAD4"/>
+    <rect x="64" y="22" width="84" height="9" rx="4.5" fill="#F5FBFA" opacity="0.9"/>
+    <rect x="64" y="38" width="58" height="7" rx="3.5" fill="#5EEAD4" opacity="0.7"/>
+    <text x="18" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5EEAD4">Class 1–12 School</text>
+  </g>
+
+  <!-- Right floating card: Skill Courses & Labs -->
+  <g transform="translate(566, 165)">
+    <rect width="166" height="92" rx="18" fill="#10254D" stroke="#FF6B5E" stroke-width="1.6" stroke-opacity="0.55"/>
+    <rect x="16" y="18" width="38" height="38" rx="10" fill="#FF6B5E"/>
+    <polygon points="31,29 31,45 45,37" fill="#0B1B3A"/>
+    <rect x="64" y="22" width="84" height="9" rx="4.5" fill="#F5FBFA" opacity="0.9"/>
+    <rect x="64" y="38" width="66" height="7" rx="3.5" fill="#FF6B5E" opacity="0.8"/>
+    <text x="18" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F5FBFA">Online &amp; Practical</text>
+  </g>
+
+  <!-- Horizon hills -->
+  <path d="M0 375 Q210 315 410 360 T800 345 L800 600 L0 600 Z" fill="#07152E" opacity="0.85"/>
+  <path d="M0 405 Q240 355 470 398 T800 380 L800 600 L0 600 Z" fill="#0D3B46" opacity="0.55"/>
+
+  <!-- Center Open Book (Education) -->
+  <g transform="translate(190, 295)">
+    <!-- Soft shadow beneath book -->
+    <ellipse cx="210" cy="148" rx="195" ry="20" fill="#040B1A" opacity="0.65"/>
+    <!-- Left wing -->
+    <path d="M206 132 C148 92 78 90 14 114 L30 34 C94 12 158 18 206 58 Z" fill="#F5FBFA"/>
+    <!-- Right wing -->
+    <path d="M214 132 C272 92 342 90 406 114 L390 34 C326 12 262 18 214 58 Z" fill="#CCFBF1"/>
+    <!-- Subtle page lines -->
+    <g stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" opacity="0.32">
+      <path d="M56 50 Q116 36 178 64" fill="none"/>
+      <path d="M52 70 Q114 56 178 84" fill="none"/>
+      <path d="M48 90 Q112 76 178 104" fill="none"/>
+      <path d="M364 50 Q304 36 242 64" fill="none"/>
+      <path d="M368 70 Q306 56 242 84" fill="none"/>
+      <path d="M372 90 Q308 76 242 104" fill="none"/>
+    </g>
+    <!-- Book spine ribbon -->
+    <path d="M200 132 Q210 142 220 132 L220 58 Q210 64 200 58 Z" fill="#0B1B3A"/>
+    <path d="M46 136 Q210 166 374 136" fill="none" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Central Rising Pen Nib forming Lamp Flame (Legacy lighting the way) -->
+  <circle cx="400" cy="186" r="68" fill="url(#flameGlow)"/>
+  <g>
+    <path d="M400 228 L424 274 L410 312 L390 312 L376 274 Z" fill="#5EEAD4" stroke="#0B1B3A" stroke-width="3"/>
+    <line x1="400" y1="244" x2="400" y2="286" stroke="#0B1B3A" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="400" cy="288" r="5" fill="#0B1B3A"/>
+    <path d="M400 140 C425 170 429 198 400 228 C371 198 375 170 400 140 Z" fill="#FF6B5E"/>
+    <path d="M400 168 C412 184 414 200 400 216 C386 200 388 184 400 168 Z" fill="#F5FBFA"/>
+  </g>
+
+  <!-- Subtle bottom learning mode pills -->
+  <g transform="translate(178, 496)" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="0" y="0" width="132" height="32" rx="16" fill="#0F766E"/>
+    <text x="66" y="21" text-anchor="middle" fill="#FFFFFF">Online Live</text>
+
+    <rect x="150" y="0" width="144" height="32" rx="16" fill="#10254D" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="222" y="21" text-anchor="middle" fill="#5EEAD4">Recorded</text>
+
+    <rect x="312" y="0" width="132" height="32" rx="16" fill="#FF6B5E"/>
+    <text x="378" y="21" text-anchor="middle" fill="#0B1B3A">Practical</text>
+  </g>
+</svg>

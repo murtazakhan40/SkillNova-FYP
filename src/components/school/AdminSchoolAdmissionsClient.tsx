@@ -98,13 +98,13 @@ export function AdminSchoolAdmissionsClient({
                     {meta.label}
                   </span>
                   {a.rollNumber && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0B1B3D] text-white">
-                      <Award className="w-3 h-3 text-[#FF6B00]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0B1B3A] text-white">
+                      <Award className="w-3 h-3 text-[#FF6B5E]" />
                       <span>Roll #: {a.rollNumber}</span>
                     </span>
                   )}
                 </div>
-                <h3 className="text-base font-extrabold text-[#0B1B3D]">{a.fullName}</h3>
+                <h3 className="text-base font-extrabold text-[#0B1B3A]">{a.fullName}</h3>
                 <p className="text-xs text-slate-600">
                   {a.className} {a.groupName ? `— ${a.groupName}` : ""} • {a.boardName} • {a.medium} • {a.classType}
                 </p>
@@ -114,7 +114,7 @@ export function AdminSchoolAdmissionsClient({
               </div>
 
               <div className="flex flex-wrap gap-2 shrink-0">
-                <a href={`/api/school-admissions/${a.id}/documents/id`} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1B3D] text-white text-[11px] font-bold">
+                <a href={`/api/school-admissions/${a.id}/documents/id`} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1B3A] text-white text-[11px] font-bold">
                   <Download className="w-3.5 h-3.5" />
                   <span>{a.idType}</span>
                 </a>

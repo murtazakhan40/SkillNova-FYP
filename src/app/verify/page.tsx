@@ -69,7 +69,7 @@ export default async function VerifyCertificatePage({
           width: 160,
           margin: 1,
           color: {
-            dark: "#0B1B3D",
+            dark: "#0B1B3A",
             light: "#FFFFFF",
           },
           errorCorrectionLevel: "M",
@@ -88,19 +88,19 @@ export default async function VerifyCertificatePage({
       <Navbar />
 
       {/* Header Banner */}
-      <section className="bg-[#0B1B3D] text-white py-16 border-b border-slate-800 relative overflow-hidden">
+      <section className="bg-[#0B1B3A] text-white py-16 border-b border-slate-800 relative overflow-hidden">
         <HeroParticles particleCount={20} />
-        <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none animate-pulse-glow" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#FF6B5E]/10 blur-3xl pointer-events-none animate-pulse-glow" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#132752] border border-[#1B376F] text-[#FF8533] mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#132752] border border-[#1B376F] text-[#5EEAD4] mb-4 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span>Cryptographic Credential Verification</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight">
-            Verify SkillNova Academy Certificate
+            Verify Shaheed Muhammad Wazir Academy Certificate
           </h1>
           <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed font-normal">
-            Validate the authenticity of completion certificates issued by SkillNova Academy.
+            Validate the authenticity of completion certificates issued by Shaheed Muhammad Wazir Academy.
             Enter the unique credential identifier below.
           </p>
 
@@ -113,13 +113,13 @@ export default async function VerifyCertificatePage({
                   type="text"
                   name="code"
                   defaultValue={searchCode || ""}
-                  placeholder="e.g. SN-2026-A8F2-7E91-C4B3"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-[#132752] text-white text-xs placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  placeholder="e.g. SMWA-2026-A8F2-7E91-C4B3 or legacy SN-2026-..."
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-[#132752] text-white text-xs placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6B5E]"
                 />
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md btn-lift shrink-0 cursor-pointer"
+                className="px-6 py-3 rounded-xl text-xs font-heading font-bold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md btn-lift shrink-0 cursor-pointer"
               >
                 Verify
               </button>
@@ -129,7 +129,7 @@ export default async function VerifyCertificatePage({
               <span>Try test code:</span>
               <Link
                 href="/verify?code=SN-2026-X89J21"
-                className="font-mono text-[#FF6B00] hover:underline"
+                className="font-mono text-[#FF6B5E] hover:underline"
               >
                 SN-2026-X89J21
               </Link>
@@ -158,7 +158,7 @@ export default async function VerifyCertificatePage({
                       <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                         Recipient Student
                       </span>
-                      <h2 className="text-2xl font-extrabold text-[#0B1B3D] mt-0.5">
+                      <h2 className="text-2xl font-extrabold text-[#0B1B3A] mt-0.5">
                         {certificate.user.name}
                       </h2>
                     </div>
@@ -194,7 +194,7 @@ export default async function VerifyCertificatePage({
                       {certificate.certificateCode}
                     </div>
                     <div className="text-[10px] text-slate-400 uppercase tracking-widest">
-                      SkillNova Academic Registry
+                      Shaheed Muhammad Wazir Academy Academic Registry
                     </div>
                     <div>
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">
@@ -216,7 +216,7 @@ export default async function VerifyCertificatePage({
                         Officially Verified & Authenticated Credential
                       </div>
                       <div className="text-xs text-slate-500 font-normal">
-                        Issued by SkillNova Academy Academic Registry • Tamper-proof cryptographic record
+                        Issued by Shaheed Muhammad Wazir Academy Academic Registry • Tamper-proof cryptographic record
                       </div>
                     </div>
                   </div>
@@ -226,9 +226,9 @@ export default async function VerifyCertificatePage({
                       <a
                         href={`/api/certificates/${encodeURIComponent(certificate.certificateCode)}/download`}
                         download
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-heading font-bold bg-[#0B1B3D] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-heading font-bold bg-[#0B1B3A] text-white hover:bg-[#132752] transition-colors shadow-md btn-lift"
                       >
-                        <Download className="w-4 h-4 text-[#FF6B00]" />
+                        <Download className="w-4 h-4 text-[#FF6B5E]" />
                         <span>Download Official PDF</span>
                       </a>
                     )}
@@ -246,10 +246,10 @@ export default async function VerifyCertificatePage({
                     grade={certificate.grade}
                     qrCodeDataUrl={qrCodeDataUrl}
                     isRevoked={false}
-                    academyName="SKILLNOVA ACADEMY"
+                    academyName="SHAHEED MUHAMMAD WAZIR ACADEMY"
                     tagline="THE DIGITAL LEARNING PLATFORM"
                     signerTitle="ACADEMIC DIRECTOR"
-                    signerName="SkillNova Academy"
+                    signerName="Shaheed Muhammad Wazir Academy"
                   />
                 </div>
 
@@ -294,7 +294,7 @@ export default async function VerifyCertificatePage({
               <div className="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-3">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#0B1B3D]">
+              <h3 className="text-base font-bold text-[#0B1B3A]">
                 Certificate Not Found
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -304,8 +304,8 @@ export default async function VerifyCertificatePage({
           )
         ) : (
           <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center max-w-lg mx-auto space-y-4">
-            <Award className="w-12 h-12 text-[#FF6B00] mx-auto" />
-            <h3 className="text-lg font-bold text-[#0B1B3D]">
+            <Award className="w-12 h-12 text-[#FF6B5E] mx-auto" />
+            <h3 className="text-lg font-bold text-[#0B1B3A]">
               Certificate Verification System
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -313,7 +313,7 @@ export default async function VerifyCertificatePage({
             </p>
             <Link
               href="/verify?code=SN-2026-X89J21"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#FF6B00] hover:underline"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#FF6B5E] hover:underline"
             >
               <span>Click here to test sample credential SN-2026-X89J21</span>
               <ArrowRight className="w-3.5 h-3.5" />

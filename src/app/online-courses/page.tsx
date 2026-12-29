@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { CourseTypePage } from "@/components/course/CourseTypePage";
 
 export const metadata: Metadata = {
-  title: "Online Academy (Live Classes) | SkillNova Academy",
+  title: "Online Academy (Live Classes) | Shaheed Muhammad Wazir Academy",
   description:
     "Join live, instructor-led online classes with real-time Q&A, structured cohorts, and verified certification.",
   alternates: {
@@ -22,7 +22,7 @@ export default async function OnlineCoursesPage() {
         "Structured cohorts & peer support",
         "Verified completion certificates",
       ]}
-      accentGradient="bg-[#FF6B00]"
+      accentGradient="bg-[#FF6B5E]"
     />
   );
 }

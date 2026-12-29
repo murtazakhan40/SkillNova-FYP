@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { dispatchStudentParentReportAction } from "@/app/actions/parent-report";
 import { StudentAcademicReportData } from "@/lib/parent-reports";
+import { SMWALogo } from "@/components/brand/SkillNovaLogo";
 
 interface ParentReportCardProps {
   student: {
@@ -87,15 +88,21 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
 
   return (
     <div className="p-6 rounded-3xl bg-gradient-to-br from-white via-orange-50/30 to-amber-50/40 border-2 border-orange-200/90 shadow-sm space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-orange-200/60">
+        <SMWALogo size="sm" variant="dark" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+          Parent Academic Report
+        </span>
+      </div>
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FF6B00] text-white flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#FF6B5E] text-[#0B1B3A] flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-extrabold text-[#0B1B3D]">
+              <h3 className="text-sm font-extrabold text-[#0B1B3A]">
                 Parent & Guardian Academic Reports
               </h3>
               {isMinor && (
@@ -140,7 +147,7 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
             Parent Email
           </span>
           <div className="font-semibold text-slate-800 flex items-center gap-1.5 truncate">
-            <Mail className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <Mail className="w-3.5 h-3.5 text-[#FF6B5E]" />
             <span className="truncate">{student.parentEmail || "No email registered"}</span>
           </div>
         </div>
@@ -181,14 +188,14 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
           onChange={(e) => setCustomNote(e.target.value)}
           placeholder="Optional cheerful message: e.g. 'Hey Mom, I finished my lesson today!' 😊"
           disabled={isPending || !hasParentDetails}
-          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00]"
+          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-[#FF6B5E] focus:ring-1 focus:ring-[#FF6B5E]"
         />
 
         <button
           type="button"
           onClick={handleSendReport}
           disabled={isPending || !hasParentDetails}
-          className="px-5 py-2.5 rounded-xl text-xs font-heading font-extrabold bg-[#FF6B00] hover:bg-[#EA580C] text-white shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
+          className="px-5 py-2.5 rounded-xl text-xs font-heading font-extrabold bg-[#FF6B5E] hover:bg-[#0F766E] text-white shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
         >
           {isPending ? (
             <>
@@ -210,7 +217,7 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
           <button
             type="button"
             onClick={() => setShowPreview(true)}
-            className="text-xs font-bold text-[#0B1B3D] hover:text-[#FF6B00] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="text-xs font-bold text-[#0B1B3A] hover:text-[#FF6B5E] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>View Sent Report Card Preview</span>
@@ -229,7 +236,7 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="bg-[#0B1B3D] text-white p-5 flex items-center justify-between">
+            <div className="bg-[#0B1B3A] text-white p-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-amber-400" />
                 <h4 className="text-sm font-extrabold">Official Parent Academic Report Card</h4>
@@ -246,7 +253,7 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
             <div className="p-6 space-y-5 text-xs text-slate-700 max-h-[80vh] overflow-y-auto">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-sm text-[#0B1B3D]">{previewReport.student.name}</span>
+                  <span className="font-extrabold text-sm text-[#0B1B3A]">{previewReport.student.name}</span>
                   <span className="font-bold text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                     Age {previewReport.student.age} • Junior Scholar
                   </span>
@@ -261,8 +268,8 @@ export function ParentReportCard({ student, course }: ParentReportCardProps) {
 
               {previewReport.course && (
                 <div className="space-y-3">
-                  <h5 className="font-bold text-[#0B1B3D] flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-[#FF6B00]" />
+                  <h5 className="font-bold text-[#0B1B3A] flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-[#FF6B5E]" />
                     <span>Curriculum Progress: {previewReport.course.title}</span>
                   </h5>
                   <div className="space-y-1">

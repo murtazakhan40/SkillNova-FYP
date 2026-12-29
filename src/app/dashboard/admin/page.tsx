@@ -159,9 +159,9 @@ export default async function AdminDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Total Users</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.totalUsers}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.totalUsers}</div>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B00] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-orange-500/12 border border-orange-500/15 text-[#FF6B5E] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -169,7 +169,7 @@ export default async function AdminDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Active Courses</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.courseCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.courseCount}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-blue-500/12 border border-blue-500/15 text-blue-600 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
@@ -179,7 +179,7 @@ export default async function AdminDashboardPage() {
           <div className="liquid-glass rounded-[22px] p-4 flex items-center justify-between transition-transform duration-200 hover:-translate-y-0.5">
             <div>
               <div className="text-[11px] font-bold text-slate-500">Enrollments</div>
-              <div className="text-xl font-black text-[#0B1B3D]">{analytics.enrollmentCount}</div>
+              <div className="text-xl font-black text-[#0B1B3A]">{analytics.enrollmentCount}</div>
             </div>
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/12 border border-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <Layers className="w-4 h-4" />
@@ -202,13 +202,13 @@ export default async function AdminDashboardPage() {
         {/* =================================================================== */}
         <div className="liquid-glass rounded-[24px] p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-extrabold text-[#0B1B3D] tracking-tight">
+            <h2 className="text-base font-extrabold text-[#0B1B3A] tracking-tight">
               Platform applications & programs
             </h2>
 
             <Link
               href="/dashboard/admin/courses"
-              className="text-xs font-bold text-[#FF6B00] hover:underline"
+              className="text-xs font-bold text-[#FF6B5E] hover:underline"
             >
               View all programs
             </Link>
@@ -241,7 +241,7 @@ export default async function AdminDashboardPage() {
                     >
                       {/* Program Title */}
                       <td className="py-4 pr-4">
-                        <div className="font-bold text-[#0B1B3D]">
+                        <div className="font-bold text-[#0B1B3A]">
                           {course.title}
                         </div>
                         <div className="text-[10px] text-slate-400 font-mono">
@@ -277,7 +277,7 @@ export default async function AdminDashboardPage() {
                       <td className="py-4 pl-4 text-right whitespace-nowrap">
                         <Link
                           href="/dashboard/admin/courses"
-                          className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3D]/[0.06] text-[#0B1B3D] hover:bg-[#FF6B00] hover:text-white transition-all"
+                          className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#0B1B3A]/[0.06] text-[#0B1B3A] hover:bg-[#FF6B5E] hover:text-[#0B1B3A] transition-all"
                         >
                           Inspect
                         </Link>
